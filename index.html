@@ -17474,6 +17474,23 @@ Object.assign(G, {
   rd12d(){ return rdQN(RD12,"【問4】大人のクラスについて 正しいものは？",'日曜日の午後に、2時間30分 行われる。',['土曜日の午前に、1時間30分 行われる。','1回 10ドルで 参加できる。','公民館の 大ホールで 行われる。'],'(For adults) の行を 読もう。','大人のクラスは日曜日の午後1時〜3時30分なので2時間30分。料金は1回15ドル、場所は3号室。'); },
   rd12e(){ return rdQN(RD12,"【問5】掲示の内容に 合っているものは？",'作ったピザは、家に 持ち帰ることができる。',['ピザを入れる箱は、教室で もらえる。','ピザ教室は、8月に 開かれる。','ロッシ先生は、今年 はじめて この町に来た。'],'選択肢を 1つずつ 掲示と比べよう。','You can take your pizza home とある。箱は自分で持ってくる。教室は7月、ロッシ先生がこの町に来たのは去年（last year）。'); },
 });
+const RD13 = `<div class="rdn"><h4>To All Students</h4>
+<p class="c">A new student is coming to our school! Her name is Jessica Brown, and she is from Seattle in America. She will study with us in Class 2-B for one year. She likes Japanese anime and wants to join the art club.<br>Let's have a welcome party for her!</p>
+<p style="padding-left:18%"><b>Date:</b> Thursday, May 14<br><b>Time:</b> 4:00 p.m. – 5:30 p.m.<br><b>Place:</b> Music room</p>
+<p class="c">At the party, Jessica will show us some pictures of her hometown. After that, we will play some games together. Please bring something to show her about Japan, like a book, a toy, or a picture.</p>
+<p class="c">If you want to join the party, please write your name on the paper in front of the teachers' room by Monday, May 11.</p></div>`;
+const RD13J = `<div class="rdj"><p><b>全校生徒のみなさんへ</b></p>
+<p>私たちの学校に新しい生徒がやって来ます！ 名前はジェシカ・ブラウンさんで、アメリカのシアトル出身です。2年B組で1年間、いっしょに勉強します。日本のアニメが好きで、美術部に入りたいと思っています。<br>ジェシカさんのためにウェルカムパーティーを開きましょう！</p>
+<p>日にち：5月14日（木）<br>時間：午後4時〜午後5時30分<br>場所：音楽室</p>
+<p>パーティーでは、ジェシカさんがふるさとの写真を見せてくれます。そのあと、みんなでゲームをします。本やおもちゃ、写真など、日本について彼女に見せるものを持ってきてください。</p>
+<p>パーティーに参加したい人は、5月11日（月）までに、職員室の前の紙に名前を書いてください。</p></div>`;
+Object.assign(G, {
+  rd13a(){ return rdQN(RD13,"【問1】次の問いの答えとして 最も適切なものは？<br><b>Where does Jessica come from?</b>",'From America.',['From Canada.','From Australia.','From England.'],'2文目の she is from 〜 を 読もう。','she is from Seattle in America とある。シアトルはアメリカの都市。',{ en:true }); },
+  rd13b(){ return rdQN(RD13,"【問2】次の問いの答えとして 最も適切なものは？<br><b>How long will Jessica study at the school?</b>",'For one year.',['For one month.','For two years.','For five months.'],'How long は「どのくらいの期間」。for 〜 を さがそう。','She will study with us in Class 2-B for one year. とある。2-B はクラスの名前で、2年間ではない。',{ en:true }); },
+  rd13c(){ return rdQN(RD13,"【問3】文を完成させるのに 最も適切なものは？<br><b>At the welcome party, students will</b>",'play some games with Jessica.',['watch Japanese anime together.','join the art club.','sing songs in the music room.'],'At the party, 〜. After that, 〜. の2文を 読もう。','After that, we will play some games together. とある。アニメが好きなことや美術部は、ジェシカの紹介に出てくるだけ。',{ en:true }); },
+  rd13d(){ return rdQN(RD13,"【問4】パーティーに 参加したい人が しなければならないことは？",'5月11日までに、職員室の前の紙に 名前を書く。',['5月14日に、担任の先生に 伝える。','5月11日までに、音楽室の前の紙に 名前を書く。','ジェシカに 手紙を送る。'],'最後の文 If you want to join the party, 〜 を 読もう。','write your name on the paper in front of the teachers\' room by Monday, May 11 とある。音楽室はパーティーの場所。'); },
+  rd13e(){ return rdQN(RD13,"【問5】掲示の内容に 合っているものは？",'日本について ジェシカに見せるものを 持ってくるように 言われている。',['パーティーは、音楽室で 2時間 行われる。','ジェシカは、すでに 美術部に 入っている。','パーティーでは、ジェシカが アメリカの料理を 作る。'],'選択肢を 1つずつ 掲示と比べよう。','Please bring something to show her about Japan とある。パーティーは4時〜5時30分の1時間30分。ジェシカは美術部に「入りたい」と思っているだけ。'); },
+});
 const RD1_LESSONS = [
   { id:'1-1', sec:'資料問題', t:'社会の宿題', sub:'お知らせ（掲示）を読む', plan:['rd11a','rd11b','rd11c','rd11d','rd11e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>社会科の先生が、アサヒ町の歴史を調べる 宿題について、お知らせを 出しました。</p>${RD11}<details class="rdd"><summary>全訳を見る</summary>${RD11J}</details></section>
   <section class="panel"><h3>語句</h3>${kmTbl([['notice','お知らせ、掲示'],['history','歴史'],['newspaper','新聞'],['following','次の'],['closed','閉まっている、休みの'],['old days','昔'],['town hall','町役場'],["teachers' room",'職員室']],['英語','意味'])}</section>
@@ -17481,6 +17498,9 @@ const RD1_LESSONS = [
   { id:'1-2', t:'料理教室のお知らせ', sub:'お知らせ（掲示）を読む', plan:['rd12a','rd12b','rd12c','rd12d','rd12e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>公民館に、ピザ教室の お知らせが はってあります。</p>${RD12}<details class="rdd"><summary>全訳を見る</summary>${RD12J}</details></section>
   <section class="panel"><h3>語句</h3>${kmTbl([['delicious','おいしい'],['hold','（会などを）開く'],['community center','公民館'],['special teacher','特別講師'],['apron','エプロン'],['towel','タオル'],['own','自分自身の'],['first prize','1位、1等賞']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① 見出し（Place・Classes など）を見て、どこに何が書いてあるかを つかむ<br>② 年れいや曜日で 分かれているときは、自分に合う行を さがす<br>③ 時間の長さは、始まりと終わりの時こくから 計算する')}</section>` },
+  { id:'1-3', t:'留学生ジェシカのウェルカムパーティー', sub:'お知らせ（掲示）を読む', plan:['rd13a','rd13b','rd13c','rd13d','rd13e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>学校の掲示板に、アメリカから来る 留学生ジェシカの ウェルカムパーティーの お知らせが はってあります。</p>${RD13}<details class="rdd"><summary>全訳を見る</summary>${RD13J}</details></section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['welcome party','歓迎会'],['hometown','ふるさと、故郷'],['join','（部活動などに）入る、参加する'],['together','いっしょに'],['something to 〜','〜するためのもの'],['like 〜','（例えば）〜のような'],['in front of 〜','〜の前に'],['by 〜','〜までに']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① Date・Time・Place は、日にち・時間・場所を まとめて 確かめる<br>② 「〜したい（wants to）」と「〜した・〜している」を 区別する<br>③ by 〜（〜までに）の しめ切りに 注意する')}</section>` },
 ];
 
 /* ===== 英語　読解 ステップ2 会話文 ===== */
