@@ -3,17 +3,20 @@
  *
  * ・生徒のアプリから届いた記録を「記録」シートに1行ずつ追加します（doPost）
  * ・先生用ページ（teacher.html）から、先生キーを付けて記録を読み出します（doGet）
+ *   先生は、自分が担当している生徒の記録だけを見られます。
  *
- * だれがどの生徒を見られるかは「先生」シートで決めます（最初に setup を実行すると作られます）。
- *   A列 先生キー　　　：先生用ページで入れる合言葉（先生ごとにちがうものを）
- *   B列 先生の名前　　：先生用ページに表示されます
- *   C列 見られる生徒　：学校の記号（例 A）か生徒番号（例 A101）を、スペースかカンマで区切って並べる。* はすべて
- *   D列 見られない生徒：C列のうち、見せたくない生徒番号（例 B205）
- *   例）A先生 → C列「A101 B205」　　D先生 → C列「B」、D列「B205」
+ * 最初に setup を1回実行すると、次の3つのシートができます。
+ *   「先生」シート … A列 先生キー（先生ごとの合言葉）、B列 先生の名前、C列 管理者（○を入れると全員を見られる）
+ *   「担当」シート … A列 生徒番号、B列 呼び名（メモ）、C列 担当の先生（先生の名前。2人以上はスペースで区切る）
+ *   「記録」シート … 生徒から届いた記録（自動でたまる）
+ *   例）「担当」シート　A101｜Bくん｜A先生　／　B205｜Cさん｜A先生　／　B206｜Eさん｜D先生
+ *       → A先生はBくんとCさん、D先生はEさんだけが見られる
  */
 const SHEET = '記録';
 const TSHEET = '先生';
-const THEAD = ['先生キー', '先生の名前', '見られる生徒（学校の記号・生徒番号）', '見られない生徒（生徒番号）'];
+const THEAD = ['先生キー', '先生の名前', '管理者（○で全員を見られる）'];
+const ASHEET = '担当';
+const AHEAD = ['生徒番号', '呼び名（メモ）', '担当の先生（2人以上はスペースで区切る）'];
 const HEAD = ['日時', '生徒番号', '呼び名', '学校', '教科', '単元', 'しずく', 'タイトル', '種類', '正答', '問題数', '正答率', '時間(秒)'];
 
 function sheet_() {
@@ -72,27 +75,29 @@ function doGet(e) {
   return json_({ rows: rows, teacher: t.name });
 }
 
-/* 「先生」シートから、キーに合う先生をさがす */
+/* 「先生」シートから、キーに合う先生をさがし、担当の生徒をまとめる */
 function teacher_(key) {
   key = key.trim();
   if (!key) return null;
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TSHEET);
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TSHEET);
   if (!sh) return null;
-  const list = sh.getDataRange().getValues().slice(1);
-  for (const r of list) {
-    if (String(r[0]).trim() && String(r[0]).trim() === key) {
-      return { name: String(r[1] || ''), allow: tokens_(r[2]), deny: tokens_(r[3]) };
+  const me = sh.getDataRange().getValues().slice(1).find(r => String(r[0]).trim() && String(r[0]).trim() === key);
+  if (!me) return null;
+  const name = String(me[1] || '').trim(), admin = /[○〇◯oO1]/.test(String(me[2] || ''));
+  const codes = {};
+  const ash = ss.getSheetByName(ASHEET);
+  if (ash && name) {
+    for (const r of ash.getDataRange().getValues().slice(1)) {
+      const code = String(r[0] || '').trim().toUpperCase();
+      const ts = String(r[2] || '').split(/[\s,、，・\/]+/).map(x => x.trim()).filter(Boolean);
+      if (code && ts.indexOf(name) >= 0) codes[code] = true;
     }
   }
-  return null;
+  return { name: name, admin: admin, codes: codes };
 }
-function tokens_(v) { return String(v || '').toUpperCase().split(/[\s,、，・\/]+/).filter(Boolean); }
 
-/* 見られる生徒かどうか（学校の記号＝生徒番号の1文字目、または生徒番号そのもの） */
-function canSee_(t, code) {
-  if (t.deny.indexOf(code) >= 0) return false;
-  return t.allow.some(a => a === '*' || a === code || (a.length === 1 && code.charAt(0) === a));
-}
+/* 見られる生徒かどうか */
+function canSee_(t, code) { return t.admin || !!t.codes[code]; }
 
 /* 最初に1回だけ実行：「記録」「先生」シートを作ります */
 function setup() {
@@ -101,10 +106,17 @@ function setup() {
   if (!ss.getSheetByName(TSHEET)) {
     const sh = ss.insertSheet(TSHEET);
     sh.appendRow(THEAD);
-    sh.appendRow(['（ここに管理者のキー）', '管理者', '*', '']);
+    sh.appendRow(['（ここに管理者のキー）', '管理者', '○']);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, THEAD.length).setFontWeight('bold').setBackground('#D3E8F3');
-    sh.setColumnWidths(1, 4, 220);
+    sh.setColumnWidths(1, 3, 220);
+  }
+  if (!ss.getSheetByName(ASHEET)) {
+    const sh = ss.insertSheet(ASHEET);
+    sh.appendRow(AHEAD);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, AHEAD.length).setFontWeight('bold').setBackground('#D3E8F3');
+    sh.setColumnWidths(1, 3, 220);
   }
 }
 
