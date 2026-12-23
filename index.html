@@ -163,8 +163,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .kv:first-child{border-top:0}
 
-input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
-input[type=text]:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+input[type=text],input[type=password]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input[type=text]:focus-visible,input[type=password]:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -1131,6 +1131,15 @@ const streak = () => { const set=new Set(R.days); let n=0; const d=new Date(); i
   while(set.has(dkey(d))){ n++; d.setDate(d.getDate()-1); } return n; };
 
 /* ===== 先生への送信（届かなければ次に開いたときに再送） ===== */
+function studentAuth(op, code, pw){ const u=new URL(GAS_URL); u.searchParams.set('op',op); u.searchParams.set('code',code); u.searchParams.set('pw',pw); return fetch(u.toString(),{cache:'no-store'}).then(r=>r.json()); }
+/* ログインの確認：IDが消されたりパスワードが変わったりしていたら、ログイン画面にもどす（記録は端末に残る） */
+function recheck(){
+  if(!GAS_URL||!R.code||navigator.onLine===false) return;
+  if(!R.pw){ R.code=''; save(); S.view='setup'; render(); return; }
+  if(Date.now()-(R.verified||0)<12*3600e3) return;
+  studentAuth('check',R.code,R.pw).then(d=>{ if(d.ok){ R.verified=Date.now(); if(d.name&&!R.name) R.name=d.name; save(); }
+    else if(d.reason==='ng'){ S.loginCode=R.code; R.code=''; R.pw=''; save(); S.loginMsg='ログインし直してください（IDかパスワードが変わりました）。'; S.stack=[]; S.view='setup'; render(); } }).catch(()=>{});
+}
 function report(item){ R.outbox.push(Object.assign({ code:R.code, name:R.name, at:new Date().toISOString() }, item)); save(); flush(); }
 function flush(){
   if (!GAS_URL || !R.outbox.length || navigator.onLine === false) return;
@@ -19377,7 +19386,7 @@ const doneCount = uid => UNITS[uid].lessons.filter(l=>R.lessons[lkey(uid,l.id)])
 const nextOf = uid => { const u=UNITS[uid]; return u.lessons.find(l=>!R.lessons[lkey(uid,l.id)]) || u.lessons[u.lessons.length-1]; };
 
 /* ===== 画面 ===== */
-const S = { view: R.code ? 'home' : 'setup', stack:[], uid:'pn', quiz:null, deck:null, flipped:false, sl:{sign:-3, abs:-4}, lessonStart:0, reward:null, viewCard:null, pad:{strokes:[]}, padImg:'', jmsg:'' };
+const S = { view: R.code && (!GAS_URL || R.pw) ? 'home' : 'setup', stack:[], uid:'pn', quiz:null, deck:null, flipped:false, sl:{sign:-3, abs:-4}, lessonStart:0, reward:null, viewCard:null, pad:{strokes:[]}, padImg:'', jmsg:'' };
 const CU = () => UNITS[S.uid];
 const LX = id => CU().lessons.find(l=>l.id===id);
 const app = document.getElementById('app'), tabs = document.querySelector('.tabs');
@@ -19390,7 +19399,14 @@ const isLetter = s => /^[A-Za-z]$/.test(s);
 const sayBtn = c => c && canSpeak ? `<button class="saybtn" data-act="say" data-arg="${esc(c)}" aria-label="読み方を聞く">🔊</button>` : '';
 
 function vSetup(){
-  return `<div class="stack" style="padding-top:24px"><div class="sea" style="min-height:140px">${seaArt()}<div class="txt"><span class="name">海月時間</span></div></div><div class="hello"><div class="eyebrow">はじめまして</div><h1>海月時間へ ようこそ</h1></div>
+  const head=`<div class="sea" style="min-height:140px">${seaArt()}<div class="txt"><span class="name">海月時間</span></div></div><div class="hello"><div class="eyebrow">${GAS_URL?'ログイン':'はじめまして'}</div><h1>海月時間へ ようこそ</h1></div>`;
+  if(GAS_URL) return `<div class="stack" style="padding-top:24px">${head}
+  <div class="panel stack"><label for="su-code"><b>生徒ID</b><br><span class="small muted">先生から受け取ったID（例：A123）</span></label><input type="text" id="su-code" maxlength="4" placeholder="例：A123" autocomplete="username" inputmode="latin" style="text-transform:uppercase" value="${esc(S.loginCode||'')}">
+  <label for="su-pw"><b>パスワード</b><br><span class="small muted">先生から受け取ったパスワード</span></label><input type="password" id="su-pw" maxlength="20" autocomplete="current-password">
+  <p class="small" id="su-err" style="color:var(--bad)" ${S.loginMsg?'':'hidden'}>${esc(S.loginMsg||'')}</p>
+  <button class="btn wide" data-act="setupDone" id="su-go">ログイン</button>
+  <p class="small muted">IDとパスワードが分からないときは、先生に聞いてください。</p></div></div>`;
+  return `<div class="stack" style="padding-top:24px">${head}
   <div class="panel stack"><label for="su-code"><b>生徒番号</b><br><span class="small muted">学校の記号＋番号（先生から受け取った番号）<br>3年間、同じ番号を使います</span></label><input type="text" id="su-code" maxlength="6" placeholder="例：A123" autocomplete="off" inputmode="latin" style="text-transform:uppercase">
   <label for="su-name"><b>呼び名</b><br><span class="small muted">先生にも表示されます（ニックネームでOK）</span></label><input type="text" id="su-name" maxlength="12" placeholder="例：はると" autocomplete="off">
   <p class="small" id="su-err" style="color:var(--bad)" hidden>生徒番号は「A123」のように、アルファベット1文字と数字3けたで入力してください。</p>
@@ -19524,8 +19540,9 @@ function vRecord(){
 function vSettings(){
   const send = !GAS_URL ? `<span class="status">送信先がまだ設定されていません</span>` : R.outbox.length ? `<span class="status wait">送信待ち ${R.outbox.length}件（つながったら送ります）</span>` : `<span class="status ok">先生に送信済み</span>`;
   return `<div class="stack"><div class="hello"><div class="eyebrow">設定</div><h1>生徒情報と記録</h1></div>
-  <div class="panel stack"><label for="st-code"><b>生徒番号</b></label><input type="text" id="st-code" value="${esc(R.code)}" maxlength="6" autocomplete="off" style="text-transform:uppercase"><p class="small muted">学校の記号＋番号（例：A123）。3年間、同じ番号を使います。</p>
+  <div class="panel stack"><label for="st-code"><b>${GAS_URL?'生徒ID':'生徒番号'}</b></label><input type="text" id="st-code" value="${esc(R.code)}" maxlength="6" autocomplete="off" style="text-transform:uppercase" ${GAS_URL?'readonly':''}><p class="small muted">${GAS_URL?'先生から受け取ったID。卒業まで同じIDを使います。':'学校の記号＋番号（例：A123）。3年間、同じ番号を使います。'}</p>
   <label for="st-name"><b>呼び名</b></label><input type="text" id="st-name" value="${esc(R.name)}" maxlength="12" autocomplete="off"></div>
+  ${GAS_URL?`<div class="panel stack"><h3>ログアウト</h3><p class="small muted">この端末でほかの人が使うときなどに。学習の記録とクラゲは、この端末に残ります。</p><button class="btn ghost" data-act="logout">ログアウト</button></div>`:''}
   <div class="panel stack"><h3>先生への記録</h3><p class="small">${send}</p><p class="small muted">しずくを終えるたびに、生徒番号・呼び名・点数・かかった時間が先生に届きます。</p></div>
 </div>`;
 }
@@ -20058,8 +20075,16 @@ document.addEventListener('click', e=>{
   else if(a==='course'){ S.course=arg; go('course'); }
   else if(a==='subject'){ S.subj=+arg; go('subject'); }
   else if(a==='unit'){ S.uid=arg; go('unit'); }
-  else if(a==='setupDone'){ const code=normCode(document.getElementById('su-code').value); if(!CODE_RE.test(code)){ document.getElementById('su-err').hidden=false; return; }
-    R.code=code; R.name=document.getElementById('su-name').value.trim(); save(); S.stack=[]; S.view='home'; render(); }
+  else if(a==='logout'){ if(!confirm('ログアウトしますか？')) return; S.loginCode=R.code; R.code=''; R.pw=''; save(); S.loginMsg=''; S.stack=[]; S.view='setup'; render(); }
+  else if(a==='setupDone'){ const code=normCode(document.getElementById('su-code').value), err=document.getElementById('su-err');
+    if(!CODE_RE.test(code)){ err.textContent='生徒IDは「A123」のように、アルファベット1文字と数字3けたで入力してください。'; err.hidden=false; return; }
+    if(!GAS_URL){ R.code=code; R.name=document.getElementById('su-name').value.trim(); save(); S.stack=[]; S.view='home'; render(); return; }
+    const pw=document.getElementById('su-pw').value.trim(); if(!pw){ err.textContent='パスワードを入れてください。'; err.hidden=false; return; }
+    b.disabled=true; b.textContent='確認中…'; S.loginCode=code;
+    studentAuth('login',code,pw).then(d=>{
+      if(d.ok){ const same=R.code===code; R.code=code; R.pw=pw; R.verified=Date.now(); if(!same||!R.name) R.name=d.name||R.name||''; S.loginMsg=''; save(); S.stack=[]; S.view='home'; render(); flush(); }
+      else { S.loginMsg=d.reason==='wait'?'まちがいが続いたので、10分ほど待ってからもう一度ためしてください。':'生徒IDかパスワードがちがいます。'; render(); }
+    }).catch(()=>{ S.loginMsg='インターネットにつながっていないようです。つながる場所でもう一度ためしてください。'; render(); }); }
   else if(a==='lesson'){ if(b.dataset.uid&&(S.view==='lesson'||S.view==='unit')&&b.dataset.uid!==S.uid) S.jumpFrom=[S.uid,S.lid]; if(b.dataset.uid) S.uid=b.dataset.uid; S.lid=arg; go('lesson'); }
   else if(a==='lessonNext'){ const u=CU(); S.lid=arg; S.course=u.course; S.subj=u.subj; S.stack=['home','course','subject','unit']; S.view='lesson'; render(); window.scrollTo(0,0); }
   else if(a==='quiz') startQuiz();
@@ -20095,7 +20120,7 @@ document.addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && S.viewCard!=null){ S.viewCard=null; render(); } });
 window.addEventListener('resize', ()=>{ if(S.view==='quiz') drawPad(); });
 
-render(); flush();
+render(); flush(); recheck(); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') recheck(); });
 if('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')){
   // ホーム画面のアプリでも新しい版にすぐ切りかわるように、開くたび・戻るたびに更新を確認する
   const hadCtl=!!navigator.serviceWorker.controller; let reloaded=false;

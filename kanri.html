@@ -37,7 +37,7 @@ input.full{width:100%}
 .btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:var(--teal);color:#fff;cursor:pointer}
 .btn.ghost{background:var(--teal-soft);color:var(--teal)}
 .btn.danger{background:var(--bad-soft);color:var(--bad)}
-.btn.sm{padding:5px 11px;font-size:13px}
+.btn.sm{padding:5px 11px;font-size:13px;white-space:nowrap}
 .btn:disabled{opacity:.5;cursor:default}
 .small{font-size:12.5px}.muted{color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -72,6 +72,7 @@ input.full{width:100%}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{display:flex;align-items:center;gap:6px;background:var(--sunk);border-radius:999px;padding:6px 12px;color:var(--ink);font-weight:400;cursor:pointer}
 .checks input{margin:0}
+.box{}
 .keybox{font-family:ui-monospace,Menlo,monospace;background:var(--sunk);border-radius:8px;padding:3px 8px;font-size:13px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav.tabs button{flex:1;max-width:200px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
@@ -123,7 +124,8 @@ nav.tabs button.on{color:var(--teal)}
   <section id="v-stu" class="hide" style="flex-direction:column;gap:14px">
     <section class="panel" id="unknownBox"></section>
     <section class="panel">
-      <div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">生徒と担当の先生</h2><div class="row"><input type="text" id="sq" placeholder="番号・呼び名・先生で検索" style="width:190px"><button class="btn" id="addStu">＋ 生徒を登録</button></div></div>
+      <div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">生徒と担当の先生</h2><div class="row"><input type="text" id="sq" placeholder="ID・呼び名・先生で検索" style="width:190px"><button class="btn ghost" id="printAll">ID・パスワードを印刷</button><button class="btn" id="addStu">＋ 生徒を登録</button></div></div>
+      <p class="small muted" style="margin:-4px 0 10px">生徒は、ここで登録した<b>生徒ID</b>と<b>パスワード</b>でないと海月時間を使えません。登録したら「生徒に渡す」から、IDとパスワードを生徒に渡してください。</p>
       <div class="cards" id="stuList"></div>
     </section>
   </section>
@@ -158,6 +160,8 @@ const fmtD = d => { const x = new Date(d); return (x.getMonth()+1) + '/' + x.get
 const ago = d => { if (!d) return '記録なし'; const n = Math.floor((startOf(Date.now()) - startOf(d)) / DAY); return n <= 0 ? '今日' : n === 1 ? '昨日' : n + '日前'; };
 const mins = s => { const m = Math.round(s / 60); return m < 60 ? m + '分' : Math.floor(m/60) + '時間' + (m%60 ? m%60 + '分' : ''); };
 const toast = m => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); };
+const newPw = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let k = ''; for (const x of crypto.getRandomValues(new Uint8Array(6))) k += c[x % c.length]; return k; };
+const APP_URL = location.origin + location.pathname.replace(/kanri\.html$/, '');
 const newKey = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let k = ''; const a = crypto.getRandomValues(new Uint8Array(10)); for (const x of a) k += c[x % c.length]; return k.slice(0,5) + '-' + k.slice(5); };
 
 let CONF = { url:'', key:'' }, ME = null, ROWS = [], ST = null, SORT = { k:'last', asc:false }, TAB = 'prog';
@@ -270,27 +274,47 @@ function renderStu(){
   const list = ST.students.filter(s => !q || s.code.includes(q) || s.name.toUpperCase().includes(q) || s.teachers.some(t => t.toUpperCase().includes(q))).sort((a,b) => a.code < b.code ? -1 : 1);
   $('stuList').innerHTML = list.map(s => `<div class="card"><div class="row sp"><span class="code">${esc(s.code)}</span><span class="small muted">${ago(s.last)}</span></div><div class="t">${esc(s.name || '（呼び名なし）')}</div>
     <div>${s.teachers.length ? s.teachers.map(t => `<span class="tag mid">${esc(t)}</span>`).join('') : '<span class="tag warn">担当の先生がいません</span>'}</div>
-    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-edit-stu="${esc(s.code)}">編集</button></div></div>`).join('') || '<p class="empty">まだ生徒が登録されていません。「＋ 生徒を登録」から登録してください。</p>';
+    <div class="small row" style="gap:6px">パスワード：${s.pw ? `<span class="keybox" data-k="${esc(s.pw)}">••••••</span><button class="btn ghost sm" data-showkey>表示</button>` : '<span class="tag bad">未設定（使えません）</span>'}</div>
+    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-edit-stu="${esc(s.code)}">編集</button>${s.pw ? `<button class="btn ghost sm" data-slip="${esc(s.code)}">生徒に渡す</button>` : ''}</div></div>`).join('') || '<p class="empty">まだ生徒が登録されていません。「＋ 生徒を登録」から登録してください。</p>';
   const un = ST.unknown || [];
   $('unknownBox').classList.toggle('hide', !un.length);
-  $('unknownBox').innerHTML = `<h2>まだ担当が決まっていない生徒</h2><p class="small muted" style="margin-top:-4px">アプリを使い始めたけれど、まだ登録されていない生徒です。担当の先生を決めると、その先生が記録を見られるようになります。</p>
-    <div class="cards">${un.map(s => `<div class="card"><div class="row sp"><span class="code">${esc(s.code)}</span><span class="small muted">${ago(s.last)}</span></div><div class="t">${esc(s.name || '（呼び名なし）')}</div><div><button class="btn sm" data-new-stu="${esc(s.code)}" data-name="${esc(s.name)}">担当を決める</button></div></div>`).join('')}</div>`;
+  $('unknownBox').innerHTML = `<h2>まだ登録されていない生徒</h2><p class="small muted" style="margin-top:-4px">以前のアプリで使い始めたけれど、まだ登録されていない生徒です。登録してパスワードを渡すと、続けて使えるようになります。</p>
+    <div class="cards">${un.map(s => `<div class="card"><div class="row sp"><span class="code">${esc(s.code)}</span><span class="small muted">${ago(s.last)}</span></div><div class="t">${esc(s.name || '（呼び名なし）')}</div><div><button class="btn sm" data-new-stu="${esc(s.code)}" data-name="${esc(s.name)}">登録する</button></div></div>`).join('')}</div>`;
 }
 function stuForm(s, isNew){
   const ts = ST.teachers.filter(t => !t.admin).map(t => t.name);
   openDlg(`<div class="row sp"><h2 style="margin:0">${isNew ? '生徒を登録' : '生徒を編集'}</h2><button class="btn ghost" data-close>閉じる</button></div>
-    <div style="margin-top:12px"><label for="f-code">生徒番号</label><input class="full" id="f-code" value="${esc(s.code)}" maxlength="10" style="text-transform:uppercase" placeholder="例 A101"><p class="small muted" style="margin:2px 0 0">学校の記号＋番号。生徒がアプリの設定で入れる番号と同じにします。</p></div>
+    <div style="margin-top:12px"><label for="f-code">生徒ID</label><input class="full" id="f-code" value="${esc(s.code)}" maxlength="4" style="text-transform:uppercase" placeholder="例 A101"><p class="small muted" style="margin:2px 0 0">アルファベット1文字（学校の記号）＋数字3けた。卒業まで同じIDを使います。</p></div>
+    <div style="margin-top:10px"><label for="f-pw">パスワード</label><div class="row" style="flex-wrap:nowrap"><input class="full" id="f-pw" value="${esc(s.pw || newPw())}" maxlength="20" autocomplete="off"><button class="btn ghost sm" id="f-newpw">作り直す</button></div><p class="small muted" style="margin:2px 0 0">パスワードを変えると、生徒は新しいパスワードでログインし直すことになります。</p></div>
     <div style="margin-top:10px"><label for="f-name">呼び名（メモ）</label><input class="full" id="f-name" value="${esc(s.name)}" maxlength="20"></div>
     <div style="margin-top:10px"><label>担当の先生（複数えらべます。管理者は全員を見られるので、ここには出ません）</label><div class="checks" id="f-ts">${ts.map(t => `<label><input type="checkbox" value="${esc(t)}" ${s.teachers.includes(t)?'checked':''}>${esc(t)}</label>`).join('') || '<span class="small muted">先に「先生」タブで先生を登録してください。</span>'}</div></div>
     <p class="small" id="f-msg"></p>
     <div class="row sp" style="margin-top:8px">${isNew ? '<span></span>' : `<button class="btn danger" data-del-stu="${esc(s.code)}">この生徒を消す</button>`}<button class="btn" id="f-save">保存</button></div>`, true);
+  $('f-newpw').onclick = () => { $('f-pw').value = newPw(); };
   $('f-save').onclick = async () => {
-    const code = $('f-code').value.trim().toUpperCase(), name = $('f-name').value.trim(), teachers = [...document.querySelectorAll('#f-ts input:checked')].map(i => i.value).join(' ');
-    if (!/^[A-Z][A-Z0-9]{1,9}$/.test(code)) { $('f-msg').innerHTML = '<span class="err">生徒番号を確かめてください（例 A101）</span>'; return; }
+    const code = $('f-code').value.trim().toUpperCase(), name = $('f-name').value.trim(), pw = $('f-pw').value.trim(), teachers = [...document.querySelectorAll('#f-ts input:checked')].map(i => i.value).join(' ');
+    if (!/^[A-Z][1-9][0-9]{2}$/.test(code)) { $('f-msg').innerHTML = '<span class="err">生徒IDを確かめてください（アルファベット1文字＋数字3けた、例 A101）</span>'; return; }
+    if (pw.length < 4) { $('f-msg').innerHTML = '<span class="err">パスワードは4文字以上にしてください</span>'; return; }
     $('f-save').disabled = true; $('f-msg').textContent = '保存中…';
-    try { ST = await api('saveStudent', { old: isNew ? '' : s.code, code, name, teachers }); closeDlg(); renderStu(); toast('保存しました'); }
+    try { ST = await api('saveStudent', { old: isNew ? '' : s.code, code, name, teachers, pw }); closeDlg(); renderStu(); toast('保存しました'); if (isNew || pw !== s.pw) slip(code); }
     catch(e) { $('f-msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; $('f-save').disabled = false; }
   };
+}
+
+function slipText(st){ return `海月時間（くらげじかん）\n\n① アドレスを開く\n${APP_URL}\n② 生徒IDとパスワードを入れて「ログイン」\n生徒ID：${st.code}\nパスワード：${st.pw}\n\nホーム画面に追加すると、アプリのように使えます。\nパスワードはほかの人に教えないでね。`; }
+function slip(code){
+  const st = ST.students.find(x => x.code === code); if (!st || !st.pw) return;
+  openDlg(`<div class="row sp"><h2 style="margin:0">${esc(st.code)}　${esc(st.name)}に渡す</h2><button class="btn ghost" data-close>閉じる</button></div>
+    <div class="box" style="background:var(--sunk);border-radius:12px;padding:14px;margin-top:10px"><div class="small muted">生徒ID</div><div style="font-size:26px;font-weight:700;letter-spacing:.08em">${esc(st.code)}</div><div class="small muted" style="margin-top:6px">パスワード</div><div style="font-size:26px;font-weight:700;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace">${esc(st.pw)}</div></div>
+    <textarea id="sh" rows="9" style="width:100%;margin-top:10px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit">${esc(slipText(st))}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" data-copy-ta>文をコピー</button><button class="btn ghost" data-print="${esc(st.code)}">印刷する</button></div>`, true);
+}
+function printSlips(codes){
+  const list = ST.students.filter(x => x.pw && (!codes || codes.includes(x.code))).sort((a,b) => a.code < b.code ? -1 : 1);
+  if (!list.length) { toast('パスワードのある生徒がいません'); return; }
+  const w = window.open('', '_blank'); if (!w) { toast('ポップアップを許可してください'); return; }
+  w.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>海月時間 ID・パスワード</title><style>@page{size:A4;margin:12mm}body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#0F2B3D;margin:0}.g{display:grid;grid-template-columns:1fr 1fr;gap:0}.c{border:1px dashed #9bb3c0;padding:6mm 7mm;break-inside:avoid;min-height:58mm}.t{font-weight:700;color:#1C6E9A;font-size:11pt}.n{font-size:10pt;color:#527083;margin:1mm 0 3mm}.k{font-size:9pt;color:#527083}.v{font-size:17pt;font-weight:700;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace;margin-bottom:2mm}.u{font-size:8.5pt;word-break:break-all;margin-top:2mm}.s{font-size:8pt;color:#527083;margin-top:1mm}</style></head><body><div class="g">${list.map(x => `<div class="c"><div class="t">海月時間（くらげじかん）</div><div class="n">${esc(x.name || '')}　さん</div><div class="k">生徒ID</div><div class="v">${esc(x.code)}</div><div class="k">パスワード</div><div class="v">${esc(x.pw)}</div><div class="u">${esc(APP_URL)}</div><div class="s">アドレスを開き、IDとパスワードでログインしてね。パスワードはほかの人に教えないでね。</div></div>`).join('')}</div><script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
 }
 
 /* ===== 先生 ===== */
@@ -337,23 +361,26 @@ async function copy(text){ try { await navigator.clipboard.writeText(text); toas
 $('go').onclick = login; $('key').onkeydown = e => { if (e.key === 'Enter') login(); };
 $('reload').onclick = () => { reload(); if (ME && ME.admin) loadState(); }; $('csv').onclick = csv;
 $('period').onchange = renderProg; $('q').oninput = renderProg; $('sq').oninput = renderStu;
-$('addStu').onclick = () => ST && stuForm({ code:'', name:'', teachers:[] }, true);
+$('addStu').onclick = () => ST && stuForm({ code:'', name:'', teachers:[], pw:'' }, true);
+$('printAll').onclick = () => ST && printSlips(null);
 $('addTch').onclick = () => ST && tchForm({ name:'', key:newKey(), admin:false }, true);
 document.querySelector('#list thead').onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; SORT = { k, asc: SORT.k === k ? !SORT.asc : (k === 'code' || k === 'name') }; renderProg(); };
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-close],[data-edit-stu],[data-new-stu],[data-del-stu],[data-edit-tch],[data-del-tch],[data-copy],[data-showkey],[data-share],[data-copy-ta],tr[data-code]');
+  const el = e.target.closest('[data-close],[data-edit-stu],[data-new-stu],[data-del-stu],[data-edit-tch],[data-del-tch],[data-copy],[data-showkey],[data-share],[data-copy-ta],[data-slip],[data-print],tr[data-code]');
   if (!el) { if (e.target === $('dlg')) closeDlg(); return; }
   const d = el.dataset;
   if ('close' in d) closeDlg();
   else if (d.editStu) stuForm(ST.students.find(s => s.code === d.editStu), false);
-  else if (d.newStu) stuForm({ code:d.newStu, name:d.name || '', teachers:[] }, true);
+  else if (d.newStu) stuForm({ code:d.newStu, name:d.name || '', teachers:[], pw:'' }, true);
   else if (d.delStu) { if (!confirm(d.delStu + ' を消しますか？（これまでの学習記録は残ります）')) return; try { ST = await api('delStudent', { code:d.delStu }); closeDlg(); renderStu(); toast('消しました'); } catch(x) { toast(x.message); } }
   else if (d.editTch) tchForm(ST.teachers.find(t => t.name === d.editTch), false);
   else if (d.delTch) { if (!confirm(d.delTch + ' を消しますか？　担当していた生徒からも外れます。')) return; try { ST = await api('delTeacher', { name:d.delTch }); closeDlg(); renderTch(); toast('消しました'); } catch(x) { toast(x.message); } }
   else if (d.copy) copy(d.copy);
-  else if ('showkey' in d) { const k = el.parentElement.querySelector('.keybox'); const on = k.textContent.startsWith('•'); k.textContent = on ? k.dataset.k : '••••••••'; el.textContent = on ? 'かくす' : '表示'; }
+  else if ('showkey' in d) { const k = el.parentElement.querySelector('.keybox'); const on = k.textContent.startsWith('•'); k.textContent = on ? k.dataset.k : '••••••'; el.textContent = on ? 'かくす' : '表示'; }
   else if (d.share) shareText(d.share);
+  else if (d.slip) slip(d.slip);
+  else if (d.print) printSlips([d.print]);
   else if ('copyTa' in d) copy($('sh').value);
   else if (d.code) detail(d.code);
 });
