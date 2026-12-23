@@ -372,6 +372,9 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .wrm .bl{display:inline-block;min-width:3.6em;border-bottom:1.5px solid #333;text-align:center;font-weight:700;color:var(--teal)}
 .wrm .bl.now{background:var(--accent-soft);border-radius:4px 4px 0 0}
 .wrpic{display:block;width:100%;max-width:420px;margin:6px auto;border-radius:10px;border:1px solid var(--line)}
+.wrnext{margin-top:10px}
+.wrans{margin-top:10px}
+.wrcond{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:.95rem;line-height:1.7}
 .wrta{width:100%;min-height:130px;font:inherit;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1rem;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);box-sizing:border-box}
 .wrchk{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:.92rem}
 .wrchk label{display:flex;gap:6px;align-items:center}
@@ -17909,6 +17912,21 @@ const WRP_LESSONS = [
   <section class="panel"><h3>こんな ミスに 注意</h3>${kmTbl([['Yuki reading a book.','Yuki <b>is</b> reading a book.（is を忘れない）'],['Two boys is playing.','Two boys <b>are</b> playing.（複数は are）'],['A dog is runing.','A dog is <b>running</b>.（n を重ねる）'],['Ken played soccer.','Ken <b>is playing</b> soccer.（絵は「今」）'],['There is two children.','There <b>are</b> two children.']],['よくある ミス','正しくは'])}</section>
   <section class="panel"><h3>書いてみよう</h3><p>上の絵を見て、例題とは ちがう文を 2文 書いてみよう。（例：太陽や 木、ボール について 書いても いいよ）</p>${wrWrite('<p><b>絵を見て、場面を 説明しよう。</b></p>','10〜20',['is / are を 忘れずに 書いた','〜ing の つづりを 確かめた','大文字・ピリオド OK'])}</section>` },
 ];
+/* 1-2 場面描写①：書いてみよう → 次へ で模範解答 */
+const WRP2 = `<img class="wrpic" src="img/wr1-rain.jpg" alt="雨の駅のホームで、かさを持っていない母親が、家にいる息子に電話をかけている絵。ふきだしには、かさと電話に出る息子がかかれている">`;
+const wrReveal = (html) => `<button class="btn ghost wide wrnext" onclick="this.hidden=true;this.nextElementSibling.hidden=false;this.nextElementSibling.scrollIntoView({behavior:'smooth',block:'start'})">次へ（模範解答を見る）</button><div class="wrans" hidden>${html}</div>`;
+WRP_LESSONS.push(
+  { id:'1-2', t:'場面描写①', sub:'雨の駅から電話する', plan:[], body:()=>`<section class="panel"><h3>問題</h3>${WRP2}
+  <div class="wrcond">次の絵は、駅にいる 母親が、家にいる 息子に 電話を かけている 場面です。あなたが この母親なら、息子に 何と言いますか。<b>英語で 2文以上</b> 書きなさい。<br>〔条件〕<br>① 今の 自分の 状況を 伝える<br>② 息子に してほしいことを たのむ</div></section>
+  <section class="panel"><h3>ヒント：絵から わかること</h3>${kmTbl([['どこ？','駅（the station）にいる'],['天気は？','雨が強く 降っている'],['困っていることは？','かさを 持っていない'],['ふきだしは？','息子と かさ → かさを 持ってきてほしい']],['見るところ','わかること'])}
+  ${rule('使える表現<br>It is raining (hard). ／ I don\'t have an umbrella. ／ I forgot my umbrella.<br>Can you 〜? ／ Could you 〜?（〜してくれる？）／ bring A to B（AをBに持ってくる）')}</section>
+  <section class="panel"><h3>書いてみよう</h3>${wrWrite('<p><b>母親になったつもりで、息子に 電話で 伝えよう。</b></p>','10〜25',['今の 状況を 伝えた（条件①）','してほしいことを たのんだ（条件②）','2文以上 書いた','大文字・ピリオド・？ OK'])}
+  ${wrReveal(`<section class="panel" style="margin:0"><h3>模範解答</h3><div class="wrm"><p>It is raining hard now, but I don't have an umbrella.<span class="jp">今、雨が強く降っているけれど、かさを持っていないの。</span></p><p>Can you bring my umbrella to the station?<span class="jp">駅まで私のかさを持ってきてくれる？</span></p></div>
+  <h4>別の解答例</h4><div class="wrm"><p>I'm at the station now. I forgot my umbrella.<span class="jp">今、駅にいるの。かさを忘れちゃった。</span></p><p>Could you come to the station with an umbrella?<span class="jp">かさを持って駅まで来てくれない？</span></p></div>
+  <h4>採点の ポイント</h4>${kmTbl([['条件①','雨が降っている・かさがない など、状況が書けているか'],['条件②','Can you 〜? / Could you 〜? / Please 〜. で たのめているか'],['英語の 正しさ','It is raining（is を忘れない）、an umbrella（a ではなく an）'],['文の数','2文以上 あるか']],['見るところ','チェック'])}
+  ${rule('「たのむ」ときは Can you 〜? より Could you 〜? の方が ていねい。家族なら どちらでも OK。')}</section>`)}</section>` }
+);
+
 /* ===== 英語　英作文 ステップ1 質問への答え ===== */
 /* 穴埋め文：T は {0}{1}… を含む行の配列、A は答え。i 番目を空所に、それより前は答えを入れて表示 */
 const wrLines = (T,A,i,jp) => `<div class="wrm" style="margin-top:8px">${T.map((t,k)=>`<p>${t.replace(/\{(\d)\}/g,(_,n)=>{ n=+n; const m='①②③④⑤'[n]; return n<i?`<span class="bl">${A[n]}</span>`:n===i?`<span class="bl now">${m}</span>`:`<span class="bl">${m}</span>`; })}${jp&&jp[k]?`<span class="jp">${jp[k]}</span>`:''}</p>`).join('')}</div>`;
@@ -18489,7 +18507,7 @@ function vUnit(){
 function vLesson(){
   const l=LX(S.lid);
   return `${top(l.id+'　'+l.t)}<div class="stack lesson">
-  <div class="chips"><span class="tag">約5分</span><span class="tag">${l.test?'テスト':'説明 → 練習'} ${l.plan.length}問</span>${R.lessons[lkey(S.uid,l.id)]?'<span class="tag done">クリア済み</span>':''}</div>
+  <div class="chips"><span class="tag">約5分</span><span class="tag">${l.plan.length?(l.test?'テスト':'説明 → 練習')+' '+l.plan.length+'問':'読む・書く'}</span>${R.lessons[lkey(S.uid,l.id)]?'<span class="tag done">クリア済み</span>':''}</div>
   ${l.body()}${l.plan.length?`<button class="btn wide" data-act="quiz">${l.test?'テストを始める':'練習を始める（'+l.plan.length+'問）'}</button>`:`<button class="btn wide" data-act="readDone">読み終えた</button>`}</div>`;
 }
 const CD=()=>{ const u=UNITS[S.uid]; return u&&Array.isArray(u.cards)?u.cards:CARDS; };
