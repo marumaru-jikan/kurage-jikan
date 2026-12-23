@@ -1,0 +1,23 @@
+{
+  "name": "海月管理",
+  "short_name": "海月管理",
+  "start_url": "./kanri.html",
+  "scope": "./kanri.html",
+  "display": "standalone",
+  "background_color": "#EAF4F8",
+  "theme_color": "#14507A",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "kanri-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "kanri-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -5,7 +5,8 @@
  * ・先生用ページ（teacher.html）から、先生キーを付けて記録を読み出します（doGet）
  *   先生は、自分が担当している生徒の記録だけを見られます。
  *
- * 最初に setup を1回実行すると、次の3つのシートができます。
+ * ふだんの管理（先生・生徒・担当の登録）は「海月管理」アプリから行えます。シートを直接さわる必要はありません。
+ * 最初に setup を1回実行すると、次の3つのシートと、管理者のキーができます（キーは実行ログに出ます）。
  *   「先生」シート … A列 先生キー（先生ごとの合言葉）、B列 先生の名前、C列 管理者（○を入れると全員を見られる）
  *   「担当」シート … A列 生徒番号、B列 呼び名（メモ）、C列 担当の先生（先生の名前。2人以上はスペースで区切る）
  *   「記録」シート … 生徒から届いた記録（自動でたまる）
@@ -58,21 +59,93 @@ function doPost(e) {
   }
 }
 
-/* 先生用ページに記録を返す（先生キーで、見られる生徒をしぼる） */
+/* 海月管理（kanri.html）からの読み出し・書きかえ */
 function doGet(e) {
   const p = (e && e.parameter) || {};
   const t = teacher_(String(p.key || ''));
   if (!t) return json_({ error: 'key' });
-  const values = sheet_().getDataRange().getValues();
-  values.shift();
-  const rows = values
-    .filter(r => r[1] && canSee_(t, String(r[1]).toUpperCase()))
-    .map(r => ({
-      at: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
-      code: r[1], name: r[2], school: r[3], subject: r[4], unit: r[5], lesson: r[6], title: r[7],
-      kind: r[8], score: r[9], total: r[10], pct: r[11], sec: r[12]
-    }));
-  return json_({ rows: rows, teacher: t.name });
+  const op = String(p.op || 'records');
+  if (op === 'me') return json_({ teacher: t.name, admin: t.admin });
+  if (op === 'records') {
+    const values = sheet_().getDataRange().getValues();
+    values.shift();
+    const rows = values
+      .filter(r => r[1] && canSee_(t, String(r[1]).toUpperCase()))
+      .map(r => ({
+        at: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
+        code: r[1], name: r[2], school: r[3], subject: r[4], unit: r[5], lesson: r[6], title: r[7],
+        kind: r[8], score: r[9], total: r[10], pct: r[11], sec: r[12]
+      }));
+    return json_({ rows: rows, teacher: t.name, admin: t.admin });
+  }
+  if (!t.admin) return json_({ error: 'admin' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet(), tsh = tSheet_(), ash = aSheet_();
+    const T = tsh.getDataRange().getValues().slice(1).filter(r => String(r[0]).trim() || String(r[1]).trim());
+    const A = ash.getDataRange().getValues().slice(1).filter(r => String(r[0]).trim());
+    const writeT = () => { tsh.getRange(2, 1, Math.max(tsh.getLastRow() - 1, 1), 3).clearContent(); if (T.length) tsh.getRange(2, 1, T.length, 3).setValues(T.map(r => [r[0], r[1], r[2]])); };
+    const writeA = () => { ash.getRange(2, 1, Math.max(ash.getLastRow() - 1, 1), 3).clearContent(); if (A.length) ash.getRange(2, 1, A.length, 3).setValues(A.map(r => [r[0], r[1], r[2]])); };
+    const split = v => String(v || '').split(/[\s,、，・\/]+/).map(x => x.trim()).filter(Boolean);
+    const isAdm = v => /[○〇◯oO1]/.test(String(v || ''));
+    if (op === 'saveTeacher') {
+      const old = String(p.old || ''), name = String(p.name || '').trim(), key = String(p.tkey || '').trim(), adm = p.admin === '1' ? '○' : '';
+      if (!name || !key) return json_({ error: '名前とキーを入れてください' });
+      if (T.some(r => String(r[1]).trim() === name && String(r[1]).trim() !== old)) return json_({ error: '同じ名前の先生がいます' });
+      if (T.some(r => String(r[0]).trim() === key && String(r[1]).trim() !== old)) return json_({ error: '同じキーの先生がいます' });
+      if (old === t.name && !adm) return json_({ error: '自分の管理者は外せません' });
+      const row = T.find(r => String(r[1]).trim() === old);
+      if (row) { row[0] = key; row[1] = name; row[2] = adm; } else T.push([key, name, adm]);
+      if (old && old !== name) { A.forEach(r => { r[2] = split(r[2]).map(x => x === old ? name : x).join(' '); }); writeA(); }
+      writeT();
+    } else if (op === 'delTeacher') {
+      const name = String(p.name || '');
+      if (name === t.name) return json_({ error: '自分は消せません' });
+      const i = T.findIndex(r => String(r[1]).trim() === name);
+      if (i >= 0) T.splice(i, 1);
+      A.forEach(r => { r[2] = split(r[2]).filter(x => x !== name).join(' '); });
+      writeT(); writeA();
+    } else if (op === 'saveStudent') {
+      const old = String(p.old || '').toUpperCase(), code = String(p.code || '').trim().toUpperCase(), name = String(p.name || '').trim(), ts = split(p.teachers).join(' ');
+      if (!/^[A-Z][A-Z0-9]{1,9}$/.test(code)) return json_({ error: '生徒番号を確かめてください（例 A101）' });
+      if (A.some(r => String(r[0]).trim().toUpperCase() === code && code !== old)) return json_({ error: 'この生徒番号はもう登録されています' });
+      const row = A.find(r => String(r[0]).trim().toUpperCase() === (old || code));
+      if (row) { row[0] = code; row[1] = name; row[2] = ts; } else A.push([code, name, ts]);
+      writeA();
+    } else if (op === 'delStudent') {
+      const code = String(p.code || '').toUpperCase();
+      const i = A.findIndex(r => String(r[0]).trim().toUpperCase() === code);
+      if (i >= 0) A.splice(i, 1);
+      writeA();
+    } else if (op !== 'state') {
+      return json_({ error: 'op' });
+    }
+    const last = {};
+    const rec = sheet_().getDataRange().getValues().slice(1);
+    for (const r of rec) { const c = String(r[1] || '').toUpperCase(); if (!c) continue; const at = r[0] instanceof Date ? r[0].getTime() : 0; if (!last[c] || at >= last[c].at) last[c] = { at: at, name: String(r[2] || '') }; }
+    const known = {};
+    const students = A.map(r => { const c = String(r[0]).trim().toUpperCase(); known[c] = true; return { code: c, name: String(r[1] || ''), teachers: split(r[2]), last: last[c] ? last[c].at : 0 }; });
+    const unknown = Object.keys(last).filter(c => !known[c]).map(c => ({ code: c, name: last[c].name, last: last[c].at }));
+    return json_({ teacher: t.name, admin: true,
+      teachers: T.map(r => ({ key: String(r[0]), name: String(r[1]), admin: isAdm(r[2]) })),
+      students: students, unknown: unknown });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function tSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(TSHEET);
+  if (!sh) { sh = ss.insertSheet(TSHEET); sh.appendRow(THEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, THEAD.length).setFontWeight('bold').setBackground('#D3E8F3'); sh.setColumnWidths(1, 3, 220); }
+  return sh;
+}
+function aSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(ASHEET);
+  if (!sh) { sh = ss.insertSheet(ASHEET); sh.appendRow(AHEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, AHEAD.length).setFontWeight('bold').setBackground('#D3E8F3'); sh.setColumnWidths(1, 3, 220); }
+  return sh;
 }
 
 /* 「先生」シートから、キーに合う先生をさがし、担当の生徒をまとめる */
@@ -99,24 +172,16 @@ function teacher_(key) {
 /* 見られる生徒かどうか */
 function canSee_(t, code) { return t.admin || !!t.codes[code]; }
 
-/* 最初に1回だけ実行：「記録」「先生」シートを作ります */
+/* 最初に1回だけ実行：シートを作り、管理者のキーを決めます（実行ログにキーが出ます） */
 function setup() {
-  sheet_();
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss.getSheetByName(TSHEET)) {
-    const sh = ss.insertSheet(TSHEET);
-    sh.appendRow(THEAD);
-    sh.appendRow(['（ここに管理者のキー）', '管理者', '○']);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, THEAD.length).setFontWeight('bold').setBackground('#D3E8F3');
-    sh.setColumnWidths(1, 3, 220);
-  }
-  if (!ss.getSheetByName(ASHEET)) {
-    const sh = ss.insertSheet(ASHEET);
-    sh.appendRow(AHEAD);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, AHEAD.length).setFontWeight('bold').setBackground('#D3E8F3');
-    sh.setColumnWidths(1, 3, 220);
+  sheet_(); aSheet_();
+  const sh = tSheet_();
+  if (sh.getLastRow() < 2) {
+    const key = 'kanri-' + Utilities.getUuid().slice(0, 8);
+    sh.appendRow([key, '管理者', '○']);
+    Logger.log('管理者のキー：' + key + '　（海月管理にログインするときに使います。「先生」シートでも確認できます）');
+  } else {
+    Logger.log('「先生」シートはもうあります。管理者のキーは「先生」シートで確認してください。');
   }
 }
 

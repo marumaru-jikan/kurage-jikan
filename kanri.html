@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14507A">
+<title>海月管理</title>
+<link rel="manifest" href="kanri.webmanifest">
+<link rel="icon" href="kanri-192.png">
+<link rel="apple-touch-icon" href="kanri-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="海月管理">
+<style>
+:root{
+  --bg:#EAF4F8; --top:#CFE7F2; --surface:#FFFFFF; --sunk:#DCEBF1; --ink:#0F2B3D; --muted:#527083; --line:#C5DBE5;
+  --teal:#1C6E9A; --teal-soft:#D3E8F3; --accent:#E48CA6; --accent-soft:#FBE4EB; --bad:#C0392B; --bad-soft:#F9E1DE; --ok:#2E8B57; --ok-soft:#DFF2E7; --warn:#B7791F; --warn-soft:#FBF0D9;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#071A2B; --top:#0D3049; --surface:#0E2639; --sunk:#0A2033; --ink:#E2F0F7; --muted:#93B1C4; --line:#1E3D55;
+  --teal:#62BCE8; --teal-soft:#133650; --bad:#F08A7E; --bad-soft:#3A1A1A; --ok:#7FD3A0; --ok-soft:#14301F; --warn:#F2C46B; --warn-soft:#3A2D12;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.6;font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,var(--top),var(--bg));padding:calc(16px + env(safe-area-inset-top)) 16px 6px}
+header .eyebrow{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.08em}
+header h1{margin:2px 0 0;font-size:22px}
+header .who{font-size:12.5px;color:var(--muted)}
+main{max-width:1080px;margin:0 auto;padding:8px 16px 32px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.panel h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+label{font-size:13px;font-weight:700;color:var(--muted)}
+input,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+input.full{width:100%}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:var(--teal);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--teal-soft);color:var(--teal)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.small{font-size:12.5px}.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.bad b{color:var(--bad)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap;cursor:pointer;user-select:none}
+.tbl th.num{text-align:right}
+.tbl th.sorted::after{content:" ▾"}.tbl th.sorted.asc::after{content:" ▴"}
+.tbl td{border-bottom:1px solid var(--line);padding:8px;vertical-align:middle}
+.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tbody tr[data-code]{cursor:pointer}.tbl tbody tr[data-code]:hover{background:var(--sunk)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;margin:1px 2px 1px 0}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.mid{background:var(--teal-soft);color:var(--teal)}.tag.pink{background:var(--accent-soft);color:#9B3456}
+.bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--teal)}
+.days{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:6px 0}
+.days i{aspect-ratio:1;border-radius:3px;background:var(--sunk)}
+.days i.on1{background:#9fd0ea}.days i.on2{background:#4ea5d4}.days i.on3{background:var(--teal)}
+.days i.today{outline:2px solid var(--accent);outline-offset:1px}
+.dlg{position:fixed;inset:0;background:rgba(5,20,30,.45);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:20}
+.dlg .panel{max-width:820px;width:100%}
+.dlg.narrow .panel{max-width:460px}
+.err{color:var(--bad);font-weight:700}
+.hide{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.card .t{font-weight:700;font-size:16px}
+.card .code{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:6px;background:var(--sunk);border-radius:999px;padding:6px 12px;color:var(--ink);font-weight:400;cursor:pointer}
+.checks input{margin:0}
+.keybox{font-family:ui-monospace,Menlo,monospace;background:var(--sunk);border-radius:8px;padding:3px 8px;font-size:13px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabs button{flex:1;max-width:200px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--teal)}
+.empty{text-align:center;color:var(--muted);padding:18px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:30}
+</style>
+</head>
+<body>
+<header><div class="row sp"><div><div class="eyebrow">海月時間</div><h1>海月管理</h1></div><div class="who" id="who"></div></div></header>
+<main>
+  <!-- ログイン -->
+  <section class="panel" id="login">
+    <h2>ログイン</h2>
+    <div class="row" style="gap:12px">
+      <div style="flex:2 1 320px"><label for="url">記録の送信先（Apps Script のウェブアプリURL）</label><input class="full" type="url" id="url" placeholder="https://script.google.com/macros/s/……/exec"></div>
+      <div style="flex:1 1 180px"><label for="key">先生キー</label><input class="full" type="password" id="key" autocomplete="current-password"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="go">ログイン</button><label class="small" style="font-weight:400"><input type="checkbox" id="remember" checked> この端末に保存する</label></div>
+    <p class="small" id="msg"></p>
+  </section>
+
+  <!-- 進捗 -->
+  <section id="v-prog" class="hide" style="flex-direction:column;gap:14px">
+    <div class="stats" id="stats"></div>
+    <section class="panel">
+      <div class="row sp" style="margin-bottom:8px">
+        <h2 style="margin:0">生徒一覧</h2>
+        <div class="row">
+          <select id="period" aria-label="期間"><option value="7">この7日</option><option value="28" selected>この4週間</option><option value="0">すべて</option></select>
+          <input type="text" id="q" placeholder="番号・呼び名で検索" style="width:170px">
+          <button class="btn ghost" id="csv">CSV</button>
+          <button class="btn ghost" id="reload">更新</button>
+        </div>
+      </div>
+      <div class="scroll"><table class="tbl" id="list"><thead><tr>
+        <th data-k="code">生徒番号</th><th data-k="name">呼び名</th><th data-k="last">最後の学習</th><th data-k="days" class="num">学習日数</th><th data-k="n" class="num">しずく</th><th data-k="pct" class="num">平均正答率</th><th data-k="min" class="num">学習時間</th><th>状態</th>
+      </tr></thead><tbody></tbody></table></div>
+      <p class="small muted" style="margin:8px 0 0">行をタップすると、その生徒のくわしい記録が開きます。「しずく」「正答率」「学習時間」は選んだ期間の数字です。</p>
+    </section>
+    <section class="panel">
+      <h2>最近の記録</h2>
+      <div class="scroll"><table class="tbl" id="recent"><thead><tr><th>日時</th><th>生徒</th><th>教科</th><th>単元・しずく</th><th class="num">点数</th><th class="num">時間</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </section>
+
+  <!-- 生徒（管理者） -->
+  <section id="v-stu" class="hide" style="flex-direction:column;gap:14px">
+    <section class="panel" id="unknownBox"></section>
+    <section class="panel">
+      <div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">生徒と担当の先生</h2><div class="row"><input type="text" id="sq" placeholder="番号・呼び名・先生で検索" style="width:190px"><button class="btn" id="addStu">＋ 生徒を登録</button></div></div>
+      <div class="cards" id="stuList"></div>
+    </section>
+  </section>
+
+  <!-- 先生（管理者） -->
+  <section id="v-tch" class="hide" style="flex-direction:column;gap:14px">
+    <section class="panel">
+      <div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">先生</h2><button class="btn" id="addTch">＋ 先生を登録</button></div>
+      <div class="cards" id="tchList"></div>
+      <p class="small muted" style="margin:10px 0 0">先生キーは、その先生が海月管理にログインするときの合言葉です。先生には「海月管理のアドレス」と「その先生のキー」だけを伝えてください。</p>
+    </section>
+  </section>
+</main>
+
+<nav class="tabs hide" id="tabs">
+  <button data-tab="prog" class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>進捗</button>
+  <button data-tab="stu" class="adm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.6 3.4-5.5 6.5-5.5s5.6 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>生徒</button>
+  <button data-tab="tch" class="adm"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg>先生</button>
+  <button data-tab="out"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>ログアウト</button>
+</nav>
+<div class="dlg hide" id="dlg" role="dialog" aria-modal="true"><div class="panel" id="dlgBody"></div></div>
+
+<script>
+(() => {
+const LS = 'kurage-jikan.kanri';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY = 864e5;
+const startOf = d => { const x = new Date(d); x.setHours(0,0,0,0); return x.getTime(); };
+const dkey = d => { const x = new Date(d); return x.getFullYear() + '-' + (x.getMonth()+1) + '-' + x.getDate(); };
+const fmtD = d => { const x = new Date(d); return (x.getMonth()+1) + '/' + x.getDate() + ' ' + String(x.getHours()).padStart(2,'0') + ':' + String(x.getMinutes()).padStart(2,'0'); };
+const ago = d => { if (!d) return '記録なし'; const n = Math.floor((startOf(Date.now()) - startOf(d)) / DAY); return n <= 0 ? '今日' : n === 1 ? '昨日' : n + '日前'; };
+const mins = s => { const m = Math.round(s / 60); return m < 60 ? m + '分' : Math.floor(m/60) + '時間' + (m%60 ? m%60 + '分' : ''); };
+const toast = m => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); };
+const newKey = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let k = ''; const a = crypto.getRandomValues(new Uint8Array(10)); for (const x of a) k += c[x % c.length]; return k.slice(0,5) + '-' + k.slice(5); };
+
+let CONF = { url:'', key:'' }, ME = null, ROWS = [], ST = null, SORT = { k:'last', asc:false }, TAB = 'prog';
+try { const c = JSON.parse(localStorage.getItem(LS) || 'null'); if (c) { CONF = c; $('url').value = c.url || ''; $('key').value = c.key || ''; } } catch(e) {}
+
+async function api(op, params = {}){
+  const u = new URL(CONF.url);
+  u.searchParams.set('key', CONF.key); u.searchParams.set('op', op);
+  for (const [k,v] of Object.entries(params)) u.searchParams.set(k, v);
+  const res = await fetch(u.toString(), { cache:'no-store' });
+  const d = await res.json();
+  if (d.error) throw new Error(d.error === 'key' ? '先生キーがちがいます' : d.error === 'admin' ? '管理者だけができる操作です' : d.error);
+  return d;
+}
+
+async function login(){
+  const url = $('url').value.trim(), key = $('key').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { $('msg').innerHTML = '<span class="err">送信先のURLを確かめてください（https://script.google.com/… で始まります）</span>'; return; }
+  if (!key) { $('msg').innerHTML = '<span class="err">先生キーを入れてください</span>'; return; }
+  CONF = { url, key }; $('msg').textContent = 'ログイン中…'; $('go').disabled = true;
+  try {
+    const d = await api('records');
+    ME = { name:d.teacher, admin:!!d.admin }; setRows(d.rows);
+    if ($('remember').checked) localStorage.setItem(LS, JSON.stringify(CONF)); else localStorage.removeItem(LS);
+    $('login').classList.add('hide'); $('tabs').classList.remove('hide');
+    document.querySelectorAll('nav .adm').forEach(b => b.classList.toggle('hide', !ME.admin));
+    $('who').innerHTML = esc(ME.name || '先生') + (ME.admin ? '　<span class="tag pink">管理者</span>' : '');
+    $('msg').textContent = '';
+    show('prog');
+    if (ME.admin) loadState();
+  } catch(e) {
+    $('msg').innerHTML = '<span class="err">ログインできませんでした：' + esc(e.message || e) + '</span>';
+  } finally { $('go').disabled = false; }
+}
+function logout(){ localStorage.removeItem(LS); location.reload(); }
+function setRows(rows){ ROWS = (rows || []).map(r => Object.assign(r, { t:new Date(r.at).getTime(), score:Number(r.score)||0, total:Number(r.total)||0, sec:Number(r.sec)||0 })).filter(r => r.code && !isNaN(r.t)).sort((a,b) => b.t - a.t); }
+async function reload(){ try { const d = await api('records'); setRows(d.rows); renderProg(); toast('最新の記録を読みこみました'); } catch(e) { toast(e.message); } }
+async function loadState(){ try { ST = await api('state'); if (TAB === 'stu') renderStu(); if (TAB === 'tch') renderTch(); } catch(e) { toast(e.message); } }
+
+function show(tab){
+  if (tab === 'out') { if (confirm('ログアウトしますか？')) logout(); return; }
+  TAB = tab;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  ['prog','stu','tch'].forEach(t => { const v = $('v-' + t); v.classList.toggle('hide', t !== tab); v.style.display = t === tab ? 'flex' : ''; });
+  if (tab === 'prog') renderProg(); if (tab === 'stu') renderStu(); if (tab === 'tch') renderTch();
+  window.scrollTo(0,0);
+}
+
+/* ===== 進捗 ===== */
+const nameOf = code => { const s = ST && ST.students.find(x => x.code === code); return s && s.name; };
+function filtered(){ const q = $('q').value.trim().toUpperCase(); return ROWS.filter(r => !q || String(r.code).toUpperCase().includes(q) || String(r.name).toUpperCase().includes(q)); }
+function students(rows){
+  const per = Number($('period').value), from = per ? startOf(Date.now()) - (per-1)*DAY : 0, M = new Map();
+  for (const r of rows) {
+    let s = M.get(r.code); if (!s) { s = { code:r.code, name:r.name, last:0, inP:[] }; M.set(r.code, s); }
+    if (r.t > s.last) { s.last = r.t; s.name = r.name || s.name; }
+    if (r.t >= from) s.inP.push(r);
+  }
+  return [...M.values()].map(s => {
+    const q = s.inP.filter(r => r.total), sc = q.reduce((a,r)=>a+r.score,0), tt = q.reduce((a,r)=>a+r.total,0);
+    return Object.assign(s, { n:new Set(s.inP.map(r => r.unit + '|' + r.lesson)).size, pct: tt ? Math.round(sc/tt*100) : -1, min: s.inP.reduce((a,r)=>a+r.sec,0)/60, days: new Set(s.inP.map(r => dkey(r.t))).size, idle: Math.floor((startOf(Date.now()) - startOf(s.last)) / DAY) });
+  });
+}
+function status(s){
+  const out = [];
+  if (s.idle >= 7) out.push('<span class="tag bad">' + s.idle + '日学習なし</span>');
+  else if (s.idle >= 3) out.push('<span class="tag warn">' + s.idle + '日あき</span>');
+  if (s.pct >= 0 && s.pct < 60) out.push('<span class="tag warn">正答率低め</span>');
+  if (s.idle < 3 && s.days >= 5) out.push('<span class="tag ok">よくがんばっている</span>');
+  return out.join('') || '<span class="tag mid">ふつう</span>';
+}
+function renderProg(){
+  const rows = filtered(), st = students(rows);
+  const today = startOf(Date.now()), wk = st.filter(s => s.last >= today - 6*DAY).length, idle = st.filter(s => s.idle >= 7).length;
+  const tq = rows.filter(r => r.total && r.t >= today - 6*DAY), tt = tq.reduce((a,r)=>a+r.total,0), acc = tt ? Math.round(tq.reduce((a,r)=>a+r.score,0) / tt * 100) + '%' : '—';
+  $('stats').innerHTML = `<div class="stat"><b>${st.length}</b><span>記録のある生徒</span></div><div class="stat"><b>${wk}</b><span>この7日に学習した生徒</span></div><div class="stat ${idle?'bad':''}"><b>${idle}</b><span>7日以上 学習していない生徒</span></div><div class="stat"><b>${acc}</b><span>この7日の平均正答率</span></div>`;
+  const k = SORT.k, dir = SORT.asc ? 1 : -1;
+  st.sort((a,b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * dir);
+  document.querySelectorAll('#list th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === k); th.classList.toggle('asc', th.dataset.k === k && SORT.asc); });
+  $('list').tBodies[0].innerHTML = st.map(s => `<tr data-code="${esc(s.code)}"><td><b>${esc(s.code)}</b></td><td style="white-space:nowrap">${esc(nameOf(s.code) || s.name)}</td><td>${ago(s.last)}<br><span class="small muted">${fmtD(s.last)}</span></td><td class="num">${s.days}日</td><td class="num">${s.n}</td><td class="num">${s.pct<0?'—':s.pct+'%'}<div class="bar"><i style="width:${Math.max(0,s.pct)}%"></i></div></td><td class="num">${mins(s.min*60)}</td><td>${status(s)}</td></tr>`).join('') || `<tr><td colspan="8" class="empty">まだ記録がありません。${ME && !ME.admin ? '担当の生徒が登録されると、ここに出てきます。' : ''}</td></tr>`;
+  $('recent').tBodies[0].innerHTML = rows.slice(0, 20).map(r => `<tr data-code="${esc(r.code)}"><td class="small">${fmtD(r.t)}</td><td><b>${esc(r.code)}</b> ${esc(r.name)}</td><td>${esc(r.subject)}</td><td>${esc(r.unit)}<br><span class="small muted">${esc(r.lesson)}　${esc(r.title)}</span></td><td class="num">${r.total ? r.score + '/' + r.total : '<span class="tag mid">読んだ</span>'}</td><td class="num">${r.sec ? mins(r.sec) : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">記録がありません</td></tr>';
+}
+function detail(code){
+  const rs = ROWS.filter(r => r.code === code); if (!rs.length) return;
+  const name = nameOf(code) || rs[0].name, today = startOf(Date.now());
+  const cnt = {}; for (const r of rs) { const k = dkey(r.t); cnt[k] = (cnt[k]||0) + 1; }
+  let cells = ''; for (let i = 27; i >= 0; i--) { const d = today - i*DAY, c = cnt[dkey(d)] || 0; cells += `<i class="${c>=5?'on3':c>=2?'on2':c?'on1':''} ${i===0?'today':''}" title="${new Date(d).getMonth()+1}/${new Date(d).getDate()}　${c}しずく"></i>`; }
+  const subj = {}; for (const r of rs) { const s = subj[r.subject] || (subj[r.subject] = { n:new Set(), sc:0, tt:0, sec:0 }); s.n.add(r.unit + '|' + r.lesson); if (r.total) { s.sc += r.score; s.tt += r.total; } s.sec += r.sec; }
+  const best = {}; for (const r of rs) if (r.total) { const k = r.unit + '|' + r.lesson, p = r.score / r.total; if (!best[k] || p > best[k].p) best[k] = { p, r }; }
+  const weak = Object.values(best).filter(x => x.p < 0.6).sort((a,b) => a.p - b.p).slice(0, 12);
+  openDlg(`<div class="row sp"><h2 style="margin:0">${esc(code)}　${esc(name)}</h2><button class="btn ghost" data-close>閉じる</button></div>
+    <p class="small muted" style="margin:4px 0 0">記録 ${rs.length}件　最後の学習：${ago(rs[0].t)}（${fmtD(rs[0].t)}）</p>
+    <h2 style="margin-top:14px">この4週間</h2><div class="days">${cells}</div><p class="small muted" style="margin:0">色が濃いほど、その日にたくさんのしずくを終えています（右はしが今日）。</p>
+    <h2 style="margin-top:14px">教科別</h2><div class="scroll"><table class="tbl"><thead><tr><th>教科</th><th class="num">しずく</th><th class="num">正答率</th><th class="num">学習時間</th></tr></thead><tbody>${Object.entries(subj).map(([k,s]) => `<tr><td>${esc(k)}</td><td class="num">${s.n.size}</td><td class="num">${s.tt ? Math.round(s.sc/s.tt*100) + '%' : '—'}</td><td class="num">${mins(s.sec)}</td></tr>`).join('')}</tbody></table></div>
+    <h2 style="margin-top:14px">もう一度やりたいしずく（いちばんよい点が6割未満）</h2>${weak.length ? `<div class="scroll"><table class="tbl"><tbody>${weak.map(x => `<tr><td>${esc(x.r.subject)}</td><td>${esc(x.r.unit)}<br><span class="small muted">${esc(x.r.lesson)}　${esc(x.r.title)}</span></td><td class="num">${x.r.score}/${x.r.total}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">ありません。</p>'}
+    <h2 style="margin-top:14px">記録（新しい順）</h2><div class="scroll"><table class="tbl"><thead><tr><th>日時</th><th>教科</th><th>単元・しずく</th><th class="num">点数</th><th class="num">時間</th></tr></thead><tbody>${rs.slice(0, 60).map(r => `<tr><td class="small">${fmtD(r.t)}</td><td>${esc(r.subject)}</td><td>${esc(r.unit)}<br><span class="small muted">${esc(r.lesson)}　${esc(r.title)}</span></td><td class="num">${r.total ? r.score + '/' + r.total : '読んだ'}</td><td class="num">${r.sec ? mins(r.sec) : ''}</td></tr>`).join('')}</tbody></table></div>`);
+}
+function csv(){
+  const rows = filtered(), head = ['日時','生徒番号','呼び名','教科','単元','しずく','タイトル','正答','問題数','正答率','時間(秒)'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const body = rows.map(r => [new Date(r.t).toLocaleString('ja-JP'), r.code, r.name, r.subject, r.unit, r.lesson, r.title, r.total ? r.score : '', r.total || '', r.total ? Math.round(r.score/r.total*100) : '', r.sec || ''].map(q).join(','));
+  const blob = new Blob(['\ufeff' + [head.map(q).join(','), ...body].join('\r\n')], { type:'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '海月時間_記録_' + dkey(Date.now()) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ===== 生徒 ===== */
+function renderStu(){
+  if (!ST) { $('stuList').innerHTML = '<p class="muted">読みこみ中…</p>'; $('unknownBox').classList.add('hide'); return; }
+  const q = $('sq').value.trim().toUpperCase();
+  const list = ST.students.filter(s => !q || s.code.includes(q) || s.name.toUpperCase().includes(q) || s.teachers.some(t => t.toUpperCase().includes(q))).sort((a,b) => a.code < b.code ? -1 : 1);
+  $('stuList').innerHTML = list.map(s => `<div class="card"><div class="row sp"><span class="code">${esc(s.code)}</span><span class="small muted">${ago(s.last)}</span></div><div class="t">${esc(s.name || '（呼び名なし）')}</div>
+    <div>${s.teachers.length ? s.teachers.map(t => `<span class="tag mid">${esc(t)}</span>`).join('') : '<span class="tag warn">担当の先生がいません</span>'}</div>
+    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-edit-stu="${esc(s.code)}">編集</button></div></div>`).join('') || '<p class="empty">まだ生徒が登録されていません。「＋ 生徒を登録」から登録してください。</p>';
+  const un = ST.unknown || [];
+  $('unknownBox').classList.toggle('hide', !un.length);
+  $('unknownBox').innerHTML = `<h2>まだ担当が決まっていない生徒</h2><p class="small muted" style="margin-top:-4px">アプリを使い始めたけれど、まだ登録されていない生徒です。担当の先生を決めると、その先生が記録を見られるようになります。</p>
+    <div class="cards">${un.map(s => `<div class="card"><div class="row sp"><span class="code">${esc(s.code)}</span><span class="small muted">${ago(s.last)}</span></div><div class="t">${esc(s.name || '（呼び名なし）')}</div><div><button class="btn sm" data-new-stu="${esc(s.code)}" data-name="${esc(s.name)}">担当を決める</button></div></div>`).join('')}</div>`;
+}
+function stuForm(s, isNew){
+  const ts = ST.teachers.filter(t => !t.admin).map(t => t.name);
+  openDlg(`<div class="row sp"><h2 style="margin:0">${isNew ? '生徒を登録' : '生徒を編集'}</h2><button class="btn ghost" data-close>閉じる</button></div>
+    <div style="margin-top:12px"><label for="f-code">生徒番号</label><input class="full" id="f-code" value="${esc(s.code)}" maxlength="10" style="text-transform:uppercase" placeholder="例 A101"><p class="small muted" style="margin:2px 0 0">学校の記号＋番号。生徒がアプリの設定で入れる番号と同じにします。</p></div>
+    <div style="margin-top:10px"><label for="f-name">呼び名（メモ）</label><input class="full" id="f-name" value="${esc(s.name)}" maxlength="20"></div>
+    <div style="margin-top:10px"><label>担当の先生（複数えらべます。管理者は全員を見られるので、ここには出ません）</label><div class="checks" id="f-ts">${ts.map(t => `<label><input type="checkbox" value="${esc(t)}" ${s.teachers.includes(t)?'checked':''}>${esc(t)}</label>`).join('') || '<span class="small muted">先に「先生」タブで先生を登録してください。</span>'}</div></div>
+    <p class="small" id="f-msg"></p>
+    <div class="row sp" style="margin-top:8px">${isNew ? '<span></span>' : `<button class="btn danger" data-del-stu="${esc(s.code)}">この生徒を消す</button>`}<button class="btn" id="f-save">保存</button></div>`, true);
+  $('f-save').onclick = async () => {
+    const code = $('f-code').value.trim().toUpperCase(), name = $('f-name').value.trim(), teachers = [...document.querySelectorAll('#f-ts input:checked')].map(i => i.value).join(' ');
+    if (!/^[A-Z][A-Z0-9]{1,9}$/.test(code)) { $('f-msg').innerHTML = '<span class="err">生徒番号を確かめてください（例 A101）</span>'; return; }
+    $('f-save').disabled = true; $('f-msg').textContent = '保存中…';
+    try { ST = await api('saveStudent', { old: isNew ? '' : s.code, code, name, teachers }); closeDlg(); renderStu(); toast('保存しました'); }
+    catch(e) { $('f-msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; $('f-save').disabled = false; }
+  };
+}
+
+/* ===== 先生 ===== */
+function renderTch(){
+  if (!ST) { $('tchList').innerHTML = '<p class="muted">読みこみ中…</p>'; return; }
+  $('tchList').innerHTML = ST.teachers.map(t => { const n = ST.students.filter(s => s.teachers.includes(t.name)).length;
+    return `<div class="card"><div class="row sp"><div class="t">${esc(t.name)}</div>${t.admin ? '<span class="tag pink">管理者</span>' : ''}</div>
+    <div class="small">担当の生徒：<b>${t.admin ? '全員を見られます' : n + '人'}</b></div>
+    <div class="small row" style="gap:6px">キー：<span class="keybox" data-k="${esc(t.key)}">••••••••</span><button class="btn ghost sm" data-showkey>表示</button><button class="btn ghost sm" data-copy="${esc(t.key)}">コピー</button></div>
+    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-edit-tch="${esc(t.name)}">編集</button><button class="btn ghost sm" data-share="${esc(t.name)}">先生に送る文</button></div></div>`; }).join('') || '<p class="empty">まだ先生が登録されていません。</p>';
+}
+function tchForm(t, isNew){
+  openDlg(`<div class="row sp"><h2 style="margin:0">${isNew ? '先生を登録' : '先生を編集'}</h2><button class="btn ghost" data-close>閉じる</button></div>
+    <div style="margin-top:12px"><label for="g-name">先生の名前</label><input class="full" id="g-name" value="${esc(t.name)}" maxlength="20" placeholder="例 山田先生"></div>
+    <div style="margin-top:10px"><label for="g-key">先生キー（ログインの合言葉）</label><div class="row" style="flex-wrap:nowrap"><input class="full" id="g-key" value="${esc(t.key)}" maxlength="40"><button class="btn ghost sm" id="g-new">作り直す</button></div><p class="small muted" style="margin:2px 0 0">自動で作った合言葉をそのまま使えます。キーを変えると、前のキーではログインできなくなります。</p></div>
+    <div style="margin-top:10px" class="checks"><label><input type="checkbox" id="g-adm" ${t.admin?'checked':''}>管理者にする（全員の記録を見て、生徒と先生を登録できる）</label></div>
+    <p class="small" id="g-msg"></p>
+    <div class="row sp" style="margin-top:8px">${isNew ? '<span></span>' : `<button class="btn danger" data-del-tch="${esc(t.name)}">この先生を消す</button>`}<button class="btn" id="g-save">保存</button></div>`, true);
+  $('g-new').onclick = () => { $('g-key').value = newKey(); };
+  $('g-save').onclick = async () => {
+    const name = $('g-name').value.trim(), tkey = $('g-key').value.trim();
+    if (!name || !tkey) { $('g-msg').innerHTML = '<span class="err">名前とキーを入れてください</span>'; return; }
+    if (/\s/.test(name)) { $('g-msg').innerHTML = '<span class="err">名前にスペースは使えません（例 山田先生）</span>'; return; }
+    $('g-save').disabled = true; $('g-msg').textContent = '保存中…';
+    try {
+      ST = await api('saveTeacher', { old: isNew ? '' : t.name, name, tkey, admin: $('g-adm').checked ? '1' : '' });
+      if (!isNew && t.name === ME.name && tkey !== CONF.key) { CONF.key = tkey; if (localStorage.getItem(LS)) localStorage.setItem(LS, JSON.stringify(CONF)); }
+      if (!isNew && t.name === ME.name) { ME.name = name; $('who').innerHTML = esc(name) + '　<span class="tag pink">管理者</span>'; }
+      closeDlg(); renderTch(); toast('保存しました');
+    } catch(e) { $('g-msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; $('g-save').disabled = false; }
+  };
+}
+function shareText(name){
+  const t = ST.teachers.find(x => x.name === name); if (!t) return;
+  const txt = `${t.name}\n海月時間の「海月管理」で、担当の生徒の学習記録を見られます。\n\n① 次のアドレスを開く\n${location.origin + location.pathname}\n② 記録の送信先に次のURLを入れる\n${CONF.url}\n③ 先生キーに次の合言葉を入れて「ログイン」\n${t.key}\n\nホーム画面に追加しておくと、アプリのように開けます。先生キーはほかの人に教えないでください。`;
+  openDlg(`<div class="row sp"><h2 style="margin:0">${esc(t.name)}に送る文</h2><button class="btn ghost" data-close>閉じる</button></div><textarea class="full" id="sh" rows="12" style="width:100%;margin-top:10px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit">${esc(txt)}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-copy-ta>コピー</button></div>`, true);
+}
+
+/* ===== ダイアログ ===== */
+function openDlg(html, narrow){ $('dlgBody').innerHTML = html; $('dlg').classList.toggle('narrow', !!narrow); $('dlg').classList.remove('hide'); }
+function closeDlg(){ $('dlg').classList.add('hide'); }
+async function copy(text){ try { await navigator.clipboard.writeText(text); toast('コピーしました'); } catch(e) { prompt('コピーしてください', text); } }
+
+$('go').onclick = login; $('key').onkeydown = e => { if (e.key === 'Enter') login(); };
+$('reload').onclick = () => { reload(); if (ME && ME.admin) loadState(); }; $('csv').onclick = csv;
+$('period').onchange = renderProg; $('q').oninput = renderProg; $('sq').oninput = renderStu;
+$('addStu').onclick = () => ST && stuForm({ code:'', name:'', teachers:[] }, true);
+$('addTch').onclick = () => ST && tchForm({ name:'', key:newKey(), admin:false }, true);
+document.querySelector('#list thead').onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; SORT = { k, asc: SORT.k === k ? !SORT.asc : (k === 'code' || k === 'name') }; renderProg(); };
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-close],[data-edit-stu],[data-new-stu],[data-del-stu],[data-edit-tch],[data-del-tch],[data-copy],[data-showkey],[data-share],[data-copy-ta],tr[data-code]');
+  if (!el) { if (e.target === $('dlg')) closeDlg(); return; }
+  const d = el.dataset;
+  if ('close' in d) closeDlg();
+  else if (d.editStu) stuForm(ST.students.find(s => s.code === d.editStu), false);
+  else if (d.newStu) stuForm({ code:d.newStu, name:d.name || '', teachers:[] }, true);
+  else if (d.delStu) { if (!confirm(d.delStu + ' を消しますか？（これまでの学習記録は残ります）')) return; try { ST = await api('delStudent', { code:d.delStu }); closeDlg(); renderStu(); toast('消しました'); } catch(x) { toast(x.message); } }
+  else if (d.editTch) tchForm(ST.teachers.find(t => t.name === d.editTch), false);
+  else if (d.delTch) { if (!confirm(d.delTch + ' を消しますか？　担当していた生徒からも外れます。')) return; try { ST = await api('delTeacher', { name:d.delTch }); closeDlg(); renderTch(); toast('消しました'); } catch(x) { toast(x.message); } }
+  else if (d.copy) copy(d.copy);
+  else if ('showkey' in d) { const k = el.parentElement.querySelector('.keybox'); const on = k.textContent.startsWith('•'); k.textContent = on ? k.dataset.k : '••••••••'; el.textContent = on ? 'かくす' : '表示'; }
+  else if (d.share) shareText(d.share);
+  else if ('copyTa' in d) copy($('sh').value);
+  else if (d.code) detail(d.code);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDlg(); });
+if (CONF.url && CONF.key) login();
+})();
+</script>
+</body>
+</html>
