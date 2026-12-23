@@ -17788,6 +17788,21 @@ Object.assign(G, {
   rd52d(){ return rdQS(RD52,"【問4】（ ④ ）に入る 最も適切な語は？<br><b>She loved him too much ( ④ ) do it.</b>",'to',['that','for','and'],'too 〜 to …「あまりに〜なので…できない」。','too much to do it「あまりに（王子を）愛していたので、それ（王子を殺すこと）ができなかった」。',{ en:true }); },
   rd52e(){ return rdQS(RD52,"【問5】本文の内容に 合っているものは？",'人魚姫は 王子を殺さず、海に飛びこんで 泡になった。',['人魚姫は、6人姉妹の いちばん上だった。','王子は、人魚姫が 自分を助けたと 知っていた。','姉たちは、人魚姫に 人間になる薬を 持ってきた。'],'選択肢を 1つずつ 本文と比べよう。','She threw the knife into the sea, jumped into the water, and became foam. とある。人魚姫は いちばん下（the youngest）。王子は 王女が助けたと思っていた。姉たちが持ってきたのは ナイフ。'); },
 });
+const RD53 = `<div class="rds">
+<p>Ron was our family's dog. My parents got him two years before I was born, so he was older than me. In the pictures from my baby days, Ron is always next to me. My mother often says, "Ron watched over you like a big brother."</p>
+<p>When I was small, I often played with Ron in the park. He ran very fast, and I could never catch him. When I cried, he always came to me and licked my face. Ron was ( ① ) best friend.</p>
+<p>Last year, Ron became fifteen years old. He couldn't run anymore, and he slept most of the day. One evening, he didn't eat his dinner. We took him to the animal hospital. The doctor said, "He is very old. ②（彼には、もう あまり時間が 残されていません。）" I didn't want to believe it.</p>
+<p>After that, I came home right after school every day. I sat next to Ron and talked to him about my day. He couldn't walk, but he always moved his tail a little when I called his name.</p>
+<p>One cold morning in February, Ron didn't open his eyes. I held him and cried for a long time. <u>③ My father put his hand on my shoulder and said, "Ron had a happy life because he had you."</u></p>
+<p>Now there is a picture of Ron on the shelf in our living room. I still miss him, but I'm not only sad. Ron taught me <u>④ something important</u>: we should spend time with the people and animals we love, because that time doesn't last forever.</p>
+<p class="nt">（注）be born 生まれる　watch over 〜 〜を見守る　lick なめる　not 〜 anymore もう〜ない　most of the day 1日のほとんど　animal hospital 動物病院　right after 〜 〜のすぐあと　tail しっぽ　hold だきしめる（held は過去形）　shoulder かた　shelf たな　miss 〜がいなくてさびしい　last 続く</p></div>`;
+Object.assign(G, {
+  rd53a(){ return rdQS(RD53,"【問1】（ ① ）に入る 最も適切な語は？<br><b>Ron was ( ① ) best friend.</b>",'my',['me','mine','I'],'あとに best friend（名詞）が 続いている。','名詞の前に置いて「私の」を表すのは my。mine は「私のもの」で、あとに名詞を置かない。',{ en:true }); },
+  rd53b(){ return rdQS(RD53,"【問2】②の（　）内の日本文に 合う英文は？","He doesn't have much time left.",['He has a lot of time to play.',"He doesn't need much food now.",'He will get well soon.'],'「あまり〜ない」は not 〜 much。time は 数えられない名詞。','not 〜 much time「あまり時間がない」。left は「残された」という意味で time を後ろから説明している。',{ en:true }); },
+  rd53c(){ return rdQS(RD53,"【問3】動物病院に行った あと、さくらが 毎日 したことは？",'学校が終わると すぐに帰り、ロンのとなりで その日の話を した。',['ロンを 毎日 公園に 散歩に 連れていった。','ロンのために、毎日 動物病院に 通った。','ロンの 写真を 毎日 とった。'],'第4段落を 読もう。','I came home right after school every day. I sat next to Ron and talked to him about my day. とある。ロンはもう歩けなかった。'); },
+  rd53d(){ return rdQS(RD53,"【問4】下線部③で、父が さくらに 伝えたかったこととして 最も適切なものは？",'さくらがいたから、ロンは 幸せな一生を 送ることができた。',['ロンが死んだのは、さくらの せいである。','さくらは、もう 泣くのを やめるべきだ。','新しい犬を 飼えば、さびしくなくなる。'],'because のあとが 理由。you は だれ？','Ron had a happy life because he had you.「ロンは、きみがいたから幸せな一生を送ったんだよ」。悲しむさくらを はげます言葉。'); },
+  rd53e(){ return rdQS(RD53,"【問5】下線部④ something important の内容として 最も適切なものは？",'愛する人や動物との時間は 永遠には続かないので、いっしょに過ごすべきだということ。',['動物を飼うときは、動物病院を 選ぶことが 大切だということ。','悲しいときは、だれにも 会わないほうが よいということ。','犬は、人間より 長く生きるということ。'],'④の あとの「：（コロン）」の あとを 読もう。','コロン（:）のあとに 内容が書かれている。we should spend time with the people and animals we love, because that time doesn\'t last forever。'); },
+});
 const RD5_LESSONS = [
   { id:'5-1', sec:'ものがたり文', t:'かぐや姫', sub:'過去形・関係代名詞・too 〜 to', plan:['rd51a','rd51b','rd51c','rd51d','rd51e'], body:()=>`<section class="panel"><h3>ものがたりを 読もう</h3><p>日本の昔話「かぐや姫（竹取物語）」を 英語で 読んでみよう。</p>${RD51}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['decide to 〜','〜しようと決める'],['name A B','AをBと名づける'],['the man who 〜','〜する男性'],['none of 〜','〜のだれも…ない'],['each other','おたがい'],['take 〜 back','〜を連れもどす'],['too 〜 to …','あまりに〜なので…できない'],['order 人 to 〜','人に〜するよう命じる']],['英語','意味'])}</section>
@@ -17795,6 +17810,9 @@ const RD5_LESSONS = [
   { id:'5-2', t:'人魚姫', sub:'最上級・間接疑問・too 〜 to', plan:['rd52a','rd52b','rd52c','rd52d','rd52e'], body:()=>`<section class="panel"><h3>ものがたりを 読もう</h3><p>アンデルセンの 童話「人魚姫」を 英語で 読んでみよう。</p>${RD52}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['the youngest of 〜','〜の中でいちばん年下'],['the most beautiful','いちばん美しい'],['change A into B','AをBに変える'],['marry 〜','〜と結婚する'],['tell 人 who 〜','だれが〜かを人に伝える'],['too 〜 to …','あまりに〜なので…できない'],['however','しかし'],['become 〜','〜になる']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① 登場人物（人魚姫・王子・魔女・姉たち）を 整理しながら 読む<br>② 「もし〜なら（if）」の 条件は、あとの 展開の ヒントになる<br>③ 空所は、前後の 形（too 〜 … do）から 決まった表現を 思い出す')}</section>` },
+  { id:'5-3', t:'ロンとの別れ', sub:'過去形・不定詞・接続詞', plan:['rd53a','rd53b','rd53c','rd53d','rd53e'], body:()=>`<section class="panel"><h3>ものがたりを 読もう</h3><p>さくら（Sakura）が、自分が 生まれる前から 家にいた 愛犬ロン（Ron）との 別れについて 書いた 文章です。</p>${RD53}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['before I was born','私が生まれる前に'],['older than 〜','〜より年上の'],['like 〜','〜のように'],['not 〜 anymore','もう〜ない'],['much time left','残された多くの時間'],['right after school','放課後すぐに'],['spend time with 〜','〜と時間を過ごす'],['people we love','私たちが愛する人々']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① 時の流れ（小さいころ → 去年 → 2月 → 今）に 注目して 読む<br>② 登場人物の 言葉（" "）に こめられた 気持ちを 考える<br>③ コロン（:）のあとには、前の言葉の くわしい内容が 書かれている')}</section>` },
 ];
 /* ===== 英語　読解 ステップ2 会話文 ===== */
 /* 会話の1行 [話し手, 英文, 訳] */
