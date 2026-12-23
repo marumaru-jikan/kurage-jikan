@@ -17494,6 +17494,30 @@ Object.assign(G, {
   rd23e(){ return rdQ(RD23,"【問4(2)】次の問いに 英語で答えよう。<br><b>What will the bud do in a few days?</b>",'It will open.',['It opened.','It will drink water.','She will open it.'],'bud は「つぼみ」。森先生が つぼみを選んだ 理由を 読もう。','It will open in a few days. とある。the bud は it で受け、will を使って答える。',{ en:true }); },
   rd23f(){ return rdQ(RD23,"【問5】本文の内容に 合っているものは？",'アンナは、花を減らして空間を作り、つぼみも使いたいと思っている。',['水の中で茎を切ると、花の色が明るくなる。','森先生は、花と花の間の空間に、あとから花を加えるつもりである。','アンナの国では、ふつう花びんに少しの花だけを入れる。'],'選択肢の内容を、本文と 1つずつ 比べよう。',"I'll take away some flowers and make some space. I want to use a bud, too. とある。水の中で茎を切るのは、花が水をよく吸って長もちするから。森先生は花を加えるつもりはない。アンナの国では、ふつうたくさんの花を入れる。",{ viz:rdJa(RD23) }); },
 });
+const RD24 = [
+ ['Sakura','Your bag is really big, Yuto!','荷物が本当に大きいね、悠人！'],
+ ['Yuto',"I'm going to stay in America for a year, so I have a lot of things. Thank you for coming to the airport with me, Sakura.",'アメリカに1年間いる予定だから、荷物が多いんだ。空港までいっしょに来てくれてありがとう、さくら。'],
+ ['Sakura',"You're welcome. A year is a long time. <u>①Everyone in our class (　　) (　　) you.</u>",'どういたしまして。1年は長いね。クラスのみんなが、あなたがいなくてさびしく思うよ。'],
+ ['Yuto',"I'll miss you all, too.",'ぼくも、みんながいなくてさびしくなるよ。'],
+ ['Sakura','Where are you going to live?','どこに住む予定なの？'],
+ ['Yuto',"In a small town in Oregon. I'm going to stay with the Green family. They have a son, Ben. He is fifteen, too.",'オレゴン州の小さな町だよ。グリーンさん一家のところに泊まるんだ。ベンという息子がいるよ。彼も15歳なんだ。'],
+ ['Sakura',"That's nice. Are you nervous?",'いいね。不安？'],
+ ['Yuto',"Yes, a little. My English isn't very good. But Ben sent me an e-mail last night. He wrote, “Don't worry. I'm studying Japanese, so we can teach each other.”",'うん、少しね。英語があまり得意ではないから。でも、昨夜、ベンがメールをくれたんだ。「心配しないで。ぼくは日本語を勉強しているから、おたがいに教え合えるよ」って書いてあったよ。'],
+ ['Sakura',"<u>②That's good news.</u>",'それはよい知らせね。'],
+ ['Yuto',"I think so, too. Ben wants to know about Japanese schools. So I'm going to show him pictures of our school and talk about our class.",'ぼくもそう思う。ベンは日本の学校について知りたがっているんだ。だから、ぼくたちの学校の写真を見せて、クラスのことを話すつもりだよ。'],
+ ['Sakura','I think <u>③that</u> is a great idea. He will be happy. So, ④(are / in America / do / going / what / to / you)?','それはすばらしい考えだと思う。彼は喜ぶよ。それで、アメリカで何をするつもり？'],
+ ['Yuto',"I'm going to join the baseball team at school. I also want to cook Japanese food for my host family. I learned to make miso soup from my grandmother.",'学校の野球チームに入るつもりだよ。ホストファミリーに日本料理も作りたいな。祖母からみそ汁の作り方を習ったんだ。'],
+ ['Sakura',"That sounds like fun! Oh, I can see the airport. Yuto, this is for you. It's a notebook. Everyone in our class wrote a message in it. Please open it on the plane.",'楽しそう！ あ、空港が見えるよ。悠人、これをどうぞ。ノートだよ。クラスのみんながメッセージを書いたの。飛行機の中で開いてね。'],
+ ['Yuto',"Wow, thank you! I'll read it many times. And I'll write to you every month.",'わあ、ありがとう！ 何度も読むよ。それから、毎月手紙を書くね。'],
+ ['Sakura',"I'm looking forward to that. Have a good trip, Yuto!",'楽しみにしているね。よい旅を、悠人！'],
+];
+Object.assign(G, {
+  rd24a(){ return rdQ(RD24,"【問1】下線部①が「クラスのみんなが、あなたがいなくて さびしく思うでしょう」という意味になるように しよう。<br><b>Everyone in our class (　　) (　　) you.</b>",'will miss',['will misses','is miss','was missing'],'これから先（未来）のことを 言っているよ。','未来のことは「will＋動詞の原形」。miss 〜 で「〜がいなくてさびしく思う」。',{ en:true, words:false }); },
+  rd24b(){ return rdQ(RD24,"【問2】さくらが 下線部② <b>That's good news.</b> と言ったのは、何について？",'悠人とベンが、おたがいに 言葉を教え合えること',['悠人の英語が、とても 上手になったこと','ベンが、もうすぐ 日本に来ること','悠人が、小さな町に 住むこと'],'すぐ前の、ベンのメールの内容を 読もう。',"ベンのメールに I'm studying Japanese, so we can teach each other. とある。英語が不安な悠人にとって、よい知らせ。"); },
+  rd24c(){ return rdQ(RD24,"【問3】下線部③の <b>that</b> が指すものは？",'ベンに学校の写真を見せて、クラスのことを話すこと',['ベンに メールを送って、日本語を教えること','学校の野球チームに入って、友達を作ること','ホストファミリーに 日本料理を作ること'],'that は、すぐ前の 悠人の言葉を 指している。',"直前の I'm going to show him pictures of our school and talk about our class. を指す。"); },
+  rd24d(){ return rdQ(RD24,"【問4】④の（　）内の語（句）を 意味が通るように 並べかえよう。<br><b>So, (are / in America / do / going / what / to / you)?</b>",'what are you going to do in America',['what you are going to do in America','what are you do going to in America','are you going to what do in America'],"悠人は I'm going to join 〜 と答えている。",'疑問詞 what のあとに、be going to の疑問文「are＋主語＋going to＋動詞の原形」が続く。',{ en:true }); },
+  rd24e(){ return rdQ(RD24,"【問5】本文の内容に 合っているものは？",'Sakura gave Yuto a notebook with messages from their class.',['Yuto is going to stay in America for a month.','Yuto sent an e-mail to Ben last night.','Sakura is going to live with the Green family.'],'「だれが」「どのくらい」に 注意して、本文と 比べよう。',"さくらは this is for you. It's a notebook. と言って、クラスのメッセージが書かれたノートをわたしている。アメリカにいるのは1年間。メールを送ったのはベン。グリーンさん一家と暮らすのは悠人。",{ en:true, viz:rdJa(RD24) }); },
+});
 const RD2_LESSONS = [
   { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
@@ -17504,6 +17528,9 @@ const RD2_LESSONS = [
   { id:'2-3', t:'生け花', sub:'進行形の会話', plan:['rd23a','rd23b','rd23c','rd23d','rd23e','rd23f'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>留学生の アンナ（Anna）が、森先生（Ms. Mori）の教室で 生け花（ikebana）の体験を しています。</p>${rdTalk(RD23)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['stem','茎'],['space','空間'],['shape','形'],['vase','花びん'],['bud','つぼみ'],['little by little','少しずつ'],['living thing','生き物'],['take away 〜','〜を取り除く']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① 質問の文は、答えの文と 合わせて 考える<br>② be動詞のあとの動詞は「〜ing（〜している）」を 考える<br>③ But の前とあとは、反対の内容に なることが 多い')}</section>` },
+  { id:'2-4', t:'空港へ向かうバス', sub:'未来の会話', plan:['rd24a','rd24b','rd24c','rd24d','rd24e'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>留学先の アメリカへ向かう 悠人（Yuto）と、見送りに来た 友人の さくら（Sakura）が、空港に向かうバスで 話しています。</p>${rdTalk(RD24)}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['miss 〜','〜がいなくて さびしく思う'],['Oregon','オレゴン州'],['nervous','不安な'],['each other','おたがい（に）'],['look forward to 〜','〜を楽しみにする'],['Have a good trip!','よい旅を！']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① will や be going to があれば、これから先の話<br>② that や That’s は、すぐ前の内容を 指すことが 多い<br>③ 「だれが」「だれに」したことかを 確かめる')}</section>` },
 ];
 
 const UNITS = {
