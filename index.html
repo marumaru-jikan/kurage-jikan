@@ -17453,10 +17453,34 @@ Object.assign(G, {
   rd11d(){ return rdQN(RD11,"【問4】次の問いの答えとして 最も適切なものは？<br><b>What will happen to the three best newspapers?</b>",'They will be put on the wall of the town hall.',['They will be put in the school library.','They will be sent to Asahi Town Museum.','Mr. Tanaka will take them home.'],'three best newspapers が出てくる文を さがそう。','they will be put on the wall of the town hall in March とある。be put は「置かれる・はられる」。',{ en:true }); },
   rd11e(){ return rdQN(RD11,"【問5】掲示の内容に 合っているものは？",'学校の図書館の本を使って 調べてもよい。',['3つの場所を すべて訪れなければならない。','質問があれば、水曜日の放課後に 田中先生に聞けばよい。','新聞は 3月に 授業に持ってくる。'],'選択肢を 1つずつ 掲示と比べよう。','You can also use the books in the school library. とある。場所は1つ選べばよく、田中先生は水曜日は学校にいない。新聞のしめ切りは2月6日。'); },
 });
+const RD12 = `<div class="rdn"><h4>Ms. Rossi's Pizza Classes</h4>
+<p class="c">Do you want to make delicious Italian pizza at home?</p>
+<p class="c">This July, Greenhill Community Center will hold pizza classes for people who want to learn how to make pizza. Ms. Rossi, a famous cook from Italy, will be our special teacher.</p>
+<p class="c">● Please bring an apron and a towel. You can take your pizza home, so bring a box, too.</p>
+<p class="c"><b>Place</b><br>Greenhill Community Center, Room 3</p>
+<p class="c"><b>Classes</b><br>(For children 10 to 15 years old) Saturdays, 10:00 a.m. to 11:30 a.m.<br>(For adults) Sundays, 1:00 p.m. to 3:30 p.m.<br>$15 for each class</p>
+<p class="c"><u>About the teacher</u><br>Ms. Rossi had her own restaurant in Italy for twenty years. She came to our city last year and opened a pizza shop. Her pizza won first prize at the City Food Festival this spring.</p></div>`;
+const RD12J = `<div class="rdj"><p><b>ロッシ先生のピザ教室</b></p>
+<p>おいしいイタリアのピザを家で作ってみませんか？</p>
+<p>この7月、グリーンヒル公民館では、ピザの作り方を学びたい人のためのピザ教室を開きます。イタリア出身の有名な料理人、ロッシ先生を特別講師としてお招きします。</p>
+<p>● エプロンとタオルを持ってきてください。作ったピザは家に持ち帰れるので、箱も持ってきてください。</p>
+<p><b>場所</b><br>グリーンヒル公民館　3号室</p>
+<p><b>教室</b><br>（10〜15歳の子ども）毎週土曜日　午前10時〜午前11時30分<br>（大人）毎週日曜日　午後1時〜午後3時30分<br>1回15ドル</p>
+<p><b>講師について</b><br>ロッシ先生は、イタリアで20年間、自分のレストランを経営していました。昨年この町に来て、ピザの店を開きました。先生のピザは、この春の市のフードフェスティバルで1位になりました。</p></div>`;
+Object.assign(G, {
+  rd12a(){ return rdQN(RD12,"【問1】次の問いの答えとして 最も適切なものは？<br><b>What should the members of the classes bring?</b>",'An apron and a towel.',['A notebook and a pen.','Some vegetables for the pizza.','Their favorite recipe book.'],'● の文を 読もう。bring は「持ってくる」。','Please bring an apron and a towel. とある。ピザを持ち帰るための箱も必要。',{ en:true }); },
+  rd12b(){ return rdQN(RD12,"【問2】文を完成させるのに 最も適切なものは？<br><b>A thirteen-year-old boy can take a class</b>",'on Saturday morning.',['on Saturday afternoon.','on Sunday morning.','on Sunday afternoon.'],'13歳は どちらのクラス？ Classes を 見よう。','13歳は「10〜15歳の子ども」のクラス。子どものクラスは土曜日の午前10時〜11時30分。日曜日の午後は大人のクラス。',{ en:true }); },
+  rd12c(){ return rdQN(RD12,"【問3】文を完成させるのに 最も適切なものは？<br><b>Ms. Rossi is a cook who</b>",'won first prize at a food festival.',['opened her first restaurant last year.','teaches children on Sundays.','learned how to cook in Japan.'],'About the teacher を 読もう。','Her pizza won first prize at the City Food Festival とある。イタリアで20年間レストランを経営していたので、去年が「初めて」の店ではない。',{ en:true }); },
+  rd12d(){ return rdQN(RD12,"【問4】大人のクラスについて 正しいものは？",'日曜日の午後に、2時間30分 行われる。',['土曜日の午前に、1時間30分 行われる。','1回 10ドルで 参加できる。','公民館の 大ホールで 行われる。'],'(For adults) の行を 読もう。','大人のクラスは日曜日の午後1時〜3時30分なので2時間30分。料金は1回15ドル、場所は3号室。'); },
+  rd12e(){ return rdQN(RD12,"【問5】掲示の内容に 合っているものは？",'作ったピザは、家に 持ち帰ることができる。',['ピザを入れる箱は、教室で もらえる。','ピザ教室は、8月に 開かれる。','ロッシ先生は、今年 はじめて この町に来た。'],'選択肢を 1つずつ 掲示と比べよう。','You can take your pizza home とある。箱は自分で持ってくる。教室は7月、ロッシ先生がこの町に来たのは去年（last year）。'); },
+});
 const RD1_LESSONS = [
   { id:'1-1', sec:'資料問題', t:'社会の宿題', sub:'お知らせ（掲示）を読む', plan:['rd11a','rd11b','rd11c','rd11d','rd11e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>社会科の先生が、アサヒ町の歴史を調べる 宿題について、お知らせを 出しました。</p>${RD11}<details class="rdd"><summary>全訳を見る</summary>${RD11J}</details></section>
   <section class="panel"><h3>語句</h3>${kmTbl([['notice','お知らせ、掲示'],['history','歴史'],['newspaper','新聞'],['following','次の'],['closed','閉まっている、休みの'],['old days','昔'],['town hall','町役場'],["teachers' room",'職員室']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① はじめに 質問を読んで、何をさがすかを 決める<br>② 日付・曜日・時間・数は、とくに ていねいに 確かめる<br>③ ただし書き（closed on 〜／will not be 〜）に 注意する')}</section>` },
+  { id:'1-2', t:'料理教室のお知らせ', sub:'お知らせ（掲示）を読む', plan:['rd12a','rd12b','rd12c','rd12d','rd12e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>公民館に、ピザ教室の お知らせが はってあります。</p>${RD12}<details class="rdd"><summary>全訳を見る</summary>${RD12J}</details></section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['delicious','おいしい'],['hold','（会などを）開く'],['community center','公民館'],['special teacher','特別講師'],['apron','エプロン'],['towel','タオル'],['own','自分自身の'],['first prize','1位、1等賞']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① 見出し（Place・Classes など）を見て、どこに何が書いてあるかを つかむ<br>② 年れいや曜日で 分かれているときは、自分に合う行を さがす<br>③ 時間の長さは、始まりと終わりの時こくから 計算する')}</section>` },
 ];
 
 /* ===== 英語　読解 ステップ2 会話文 ===== */
