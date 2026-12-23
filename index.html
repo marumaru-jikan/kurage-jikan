@@ -344,7 +344,6 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .rdt p{margin:0;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1.05rem;font-weight:400;line-height:1.7}
 .rdt b{display:block;font-size:.82rem;color:var(--teal)}
 .rdt u{text-underline-offset:4px}
-.rdt .saybtn{padding:1px 9px;font-size:.85rem}
 .rdd{margin-top:12px;text-align:left}
 .rdd summary{cursor:pointer;font-size:.95rem;font-weight:700;color:var(--accent-ink);padding:6px 0}
 .rdd .rdt{max-height:45vh;overflow:auto;background:var(--sunk);border-radius:12px;padding:12px}
@@ -17416,19 +17415,19 @@ const M23_CARDS = {
 };
 
 /* ===== 英語　読解 ステップ2 会話文 ===== */
-/* 会話の1行 [話し手, 英文（表示用）, 訳, 読み上げ用の英文（省略すると表示用と同じ）] */
-const rdTalk = (L,say) => `<div class="rdt">${L.map(x=>`<p><b>${x[0]}</b><span>${x[1]}${say?' '+sayBtn(x[3]||plainT(x[1])):''}</span></p>`).join('')}</div>`;
+/* 会話の1行 [話し手, 英文, 訳] */
+const rdTalk = L => `<div class="rdt">${L.map(x=>`<p><b>${x[0]}</b><span>${x[1]}</span></p>`).join('')}</div>`;
 const rdJa = L => `<details class="rdd"><summary>全訳を見る</summary><div class="rdt">${L.map(x=>`<p><b>${x[0]}</b><span>${x[2]}</span></p>`).join('')}</div></details>`;
 const rdQ = (L,q,a,w,hint,exp,extra) => mq2(`${q}<details class="rdd"><summary>本文を見る</summary>${rdTalk(L)}</details>`, '', a, w, hint, exp, { words:true, math:false, ...extra });
 const RD21 = [
- ['Emma',"Hi, Haruto. Welcome to Australia! I'm Emma. My parents ①(be) very happy to meet you.",'こんにちは、春斗。オーストラリアへようこそ！ 私はエマです。両親はあなたに会えてとても喜んでいます。',"Hi, Haruto. Welcome to Australia! I'm Emma. My parents are very happy to meet you."],
+ ['Emma',"Hi, Haruto. Welcome to Australia! I'm Emma. My parents ①(be) very happy to meet you.",'こんにちは、春斗。オーストラリアへようこそ！ 私はエマです。両親はあなたに会えてとても喜んでいます。'],
  ['Haruto',"Nice to meet you, Emma. I'm fourteen years old. Please call me Haru.",'はじめまして、エマ。ぼくは14歳です。ハルと呼んでください。'],
  ['Emma','OK, Haru. Where do you live in Japan?','わかったわ、ハル。日本ではどこに住んでいるの？'],
- ['Haruto','I live in Hiroshima. My town is small, but ②(mountains / has / beautiful / it / many). We can see a lot of stars at night.','広島に住んでいます。ぼくの町は小さいけれど、美しい山がたくさんあります。夜にはたくさんの星が見えます。','I live in Hiroshima. My town is small, but it has many beautiful mountains. We can see a lot of stars at night.'],
+ ['Haruto','I live in Hiroshima. My town is small, but ②(mountains / has / beautiful / it / many). We can see a lot of stars at night.','広島に住んでいます。ぼくの町は小さいけれど、美しい山がたくさんあります。夜にはたくさんの星が見えます。'],
  ['Emma','That sounds nice! What do you do in your free time?','すてきね！ ひまなときは何をするの？'],
- ['Haruto',"I play the guitar. I like taking pictures, too. Many students in my class play sports, but <u>③I'm not one of them</u>.",'ギターをひきます。写真をとるのも好きです。クラスの多くの生徒はスポーツをしますが、ぼくはその1人ではありません。',"I play the guitar. I like taking pictures, too. Many students in my class play sports, but I'm not one of them."],
- ['Emma','I see. I play the piano every day. My brother Jack likes music, too. <u>④But (any / he / play / instruments / not / does).</u> He just sings in the bathroom!','そうなのね。私は毎日ピアノをひくの。兄弟のジャックも音楽が好きよ。でも、彼は楽器を1つも演奏しないの。おふろで歌うだけなのよ！','I see. I play the piano every day. My brother Jack likes music, too. But he does not play any instruments. He just sings in the bathroom!'],
- ['Haruto',"That's funny! I want to sing with him. Oh, <u>⑤I have something for your family</u>. Here you are.",'おもしろいですね！ 彼といっしょに歌いたいです。あ、ご家族にわたすものがあります。はい、どうぞ。',"That's funny! I want to sing with him. Oh, I have something for your family. Here you are."],
+ ['Haruto',"I play the guitar. I like taking pictures, too. Many students in my class play sports, but <u>③I'm not one of them</u>.",'ギターをひきます。写真をとるのも好きです。クラスの多くの生徒はスポーツをしますが、ぼくはその1人ではありません。'],
+ ['Emma','I see. I play the piano every day. My brother Jack likes music, too. <u>④But (any / he / play / instruments / not / does).</u> He just sings in the bathroom!','そうなのね。私は毎日ピアノをひくの。兄弟のジャックも音楽が好きよ。でも、彼は楽器を1つも演奏しないの。おふろで歌うだけなのよ！'],
+ ['Haruto',"That's funny! I want to sing with him. Oh, <u>⑤I have something for your family</u>. Here you are.",'おもしろいですね！ 彼といっしょに歌いたいです。あ、ご家族にわたすものがあります。はい、どうぞ。'],
  ['Emma',"Thank you. Wow, it's beautiful! What is this?",'ありがとう。わあ、きれい！ これは何？'],
  ['Haruto',"It is a picture of the sea near my grandmother's house. I often take pictures there.",'祖母の家の近くの海の写真です。よくそこで写真をとるんです。'],
  ['Emma',"I love it! Let's put it on the wall in the living room.",'とても気に入ったわ！ 居間の壁にかざりましょう。'],
@@ -17448,17 +17447,17 @@ Object.assign(G, {
   rd21g(){ return rdQ(RD21,"【問7】本文の内容に 合っているものは？",'春斗は、家で母親といっしょに よくカレーを作っている。',['春斗は、クラスの多くの生徒と同じように スポーツをしている。','ジャックは音楽が好きで、エマといっしょに ピアノをひいている。','エマは春斗に、夕食の前に いっしょに音楽を演奏しようと言っている。'],'選択肢の内容を、本文と 1つずつ 比べよう。','I often make curry with my mother at home. とある。春斗はスポーツをしない。ジャックは楽器を演奏しない。音楽を演奏するのは「夕食のあと（After dinner）」。',{ viz:rdJa(RD21) }); },
 });
 const RD22 = [
- ['Mio',"Last Saturday ①(be) Lucy's birthday. She likes Japanese things, so I ②(make) a small bag for her from my grandmother's old kimono, but....",'この前の土曜日はルーシーの誕生日だったの。彼女は日本のものが好きだから、祖母の古い着物で小さなバッグを作ってあげたんだけど……。',"Last Saturday was Lucy's birthday. She likes Japanese things, so I made a small bag for her from my grandmother's old kimono, but."],
- ['Leo','［　　③　　］','何があったの？','What happened?'],
+ ['Mio',"Last Saturday ①(be) Lucy's birthday. She likes Japanese things, so I ②(make) a small bag for her from my grandmother's old kimono, but....",'この前の土曜日はルーシーの誕生日だったの。彼女は日本のものが好きだから、祖母の古い着物で小さなバッグを作ってあげたんだけど……。'],
+ ['Leo','［　　③　　］','何があったの？'],
  ['Mio',"She opened the box and said, “It's so beautiful!” But yesterday I visited her house and saw the bag on the wall of her room. She didn't use it. I was a little sad.",'彼女は箱を開けて「とてもきれい！」と言ってくれたの。でも昨日、彼女の家に行ったら、バッグが部屋の壁にかかっているのが見えたの。使っていなかったのよ。少し悲しかったわ。'],
- ['Leo','<u>④Why (　　) (　　) sad?</u>','なぜ悲しかったの？','Why were you sad?'],
+ ['Leo','<u>④Why (　　) (　　) sad?</u>','なぜ悲しかったの？'],
  ['Mio',"We use bags to carry things. I wanted to see her with the bag at school. Maybe she didn't like it.",'バッグはものを運ぶために使うでしょう。学校で彼女がバッグを持っているところを見たかったの。気に入らなかったのかもしれない。'],
  ['Leo',"I don't think so. In my family, we put important things on the wall because we want to see them every day. For Lucy, your bag is like a picture.",'ぼくはそうは思わないよ。ぼくの家族は、大切なものを壁にかざるんだ。毎日見たいからね。ルーシーにとって、きみのバッグは絵のようなものなんだよ。'],
  ['Mio',"Really? I didn't know that.",'本当？ それは知らなかったわ。'],
- ['Leo',"Oh, I ⑤(meet) Lucy at the library this morning. She talked about your bag. She said, “It is my treasure. I don't want to make it dirty.”",'そうだ、今朝、図書館でルーシーに会ったよ。きみのバッグのことを話していた。「私の宝物なの。汚したくないの」と言っていたよ。',"Oh, I met Lucy at the library this morning. She talked about your bag. She said, It is my treasure. I don't want to make it dirty."],
+ ['Leo',"Oh, I ⑤(meet) Lucy at the library this morning. She talked about your bag. She said, “It is my treasure. I don't want to make it dirty.”",'そうだ、今朝、図書館でルーシーに会ったよ。きみのバッグのことを話していた。「私の宝物なの。汚したくないの」と言っていたよ。'],
  ['Mio',"I'm happy to hear that! But I also want to give her something for school.",'それを聞いてうれしい！ でも、学校で使えるものもあげたいな。'],
  ['Leo','You still have some cloth from the kimono, right? If you make a small key ring with it and give it to her, she can use it every day.','着物の布はまだ残っているよね？ それで小さなキーホルダーを作ってあげたら、彼女は毎日使えるよ。'],
- ['Mio',"Wow! <u>⑥Your idea</u> is great. I'll make one this weekend. Can you help me?",'わあ！ あなたのアイデアはすばらしいわ。今週末に作るね。手伝ってくれる？',"Wow! Your idea is great. I'll make one this weekend. Can you help me?"],
+ ['Mio',"Wow! <u>⑥Your idea</u> is great. I'll make one this weekend. Can you help me?",'わあ！ あなたのアイデアはすばらしいわ。今週末に作るね。手伝ってくれる？'],
  ['Leo','Of course! I want to make one, too.','もちろん！ ぼくも1つ作りたいな。'],
 ];
 Object.assign(G, {
@@ -17472,10 +17471,10 @@ Object.assign(G, {
   rd22h(){ return rdQ(RD22,"【問5(2)】次の問いに 英語で答えよう。<br><b>Who met Lucy at the library this morning?</b>",'Leo did.',['Mio did.','Yes, he did.','Leo was.'],'⑤の文を 言ったのは だれ？','⑤の文を言ったのは Leo。Who が主語の疑問文には「主語＋did.」で答える。',{ en:true, viz:rdJa(RD22) }); },
 });
 const RD2_LESSONS = [
-  { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21,true)}<p class="small muted">🔊を押すと、①②④に答えが入った英文が流れます。先に自分で考えてから聞いてみよう。</p></section>
+  { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① だれが 話しているかを 確かめる<br>② it や them が出てきたら、前の文から 指すものを さがす<br>③ 質問の文の すぐあとに、答えが ある')}</section>` },
-  { id:'2-2', t:'プレゼント', sub:'過去形の会話', plan:['rd22a','rd22b','rd22c','rd22d','rd22e','rd22f','rd22g','rd22h'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>カナダに留学中の 美緒（Mio）が、友達の ルーシー（Lucy）に プレゼントを贈ったときのことを、クラスメートの レオ（Leo）に 話しています。</p>${rdTalk(RD22,true)}<p class="small muted">🔊を押すと、①〜⑤に答えが入った英文が流れます。先に自分で考えてから聞いてみよう。</p></section>
+  { id:'2-2', t:'プレゼント', sub:'過去形の会話', plan:['rd22a','rd22b','rd22c','rd22d','rd22e','rd22f','rd22g','rd22h'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>カナダに留学中の 美緒（Mio）が、友達の ルーシー（Lucy）に プレゼントを贈ったときのことを、クラスメートの レオ（Leo）に 話しています。</p>${rdTalk(RD22)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['carry','〜を運ぶ'],['treasure','宝物'],['dirty','汚れた'],['cloth','布'],['key ring','キーホルダー'],['Maybe 〜.','〜かもしれない。'],["I don't think so.",'そうは思いません。']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① last 〜・yesterday・this morning など、いつの話かを 確かめる<br>② 空所は、すぐ前と すぐあとの 文から 考える<br>③ Your idea の内容は、相手が 直前に言ったことから さがす')}</section>` },
 ];
