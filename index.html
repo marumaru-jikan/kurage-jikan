@@ -18003,6 +18003,26 @@ WRP_LESSONS.push(
   <h4>採点の ポイント</h4>${kmTbl([['質問①','日本の 人々が すること（初もうで・おせち・大そうじ など）'],['質問②','I\'m going to 〜. で 自分の 予定'],['because','理由を because でつないでいるか（because だけの文に しない）'],['相手への 質問','? で 終わる 質問が 1つ あるか'],['文の数','あいさつ・むすびを のぞいて 4文以上']],['見るところ','チェック'])}
   ${rule('because は 文と文を つなぐ 語。Because I love snow. だけの文は ×。I\'m going to 〜 because 〜. の 形で 使おう。')}</section>`)}</section>` }
 );
+/* 1-8 章末テスト 夏休みの思い出 */
+const WR18 = { P:`<div class="wrcond">夏休みに 家族で 沖縄へ 旅行した あなたは、友だちの まなみに 写真を 添付して 英語で メールを 送ります。次の 内容を すべて ふくめて、メールの 本文を 書きなさい。<br>・家族で 沖縄に 行ったこと<br>・添付する 写真の 説明<br>・おみやげに キーホルダーを 買ってきたので、今度 わたすこと<br>・まなみは どこに 行ったのかを たずねる 質問</div><img class="wrpic" src="img/wr1-okinawa.jpg" alt="沖縄の海でウミガメ、クマノミといっしょに泳ぐ写真"><div class="wrm"><p>Hi, Manami!</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><p>See you,</p></div>`,
+  T:["Hi, Manami!","I {0} to Okinawa with my family this summer.","I'm sending you a picture.","In this picture, I am {1} with a sea turtle.","You can also see some clownfish in the sea.","I bought a key chain {2} you.","I will {3} it to you next time.","{4} did you go this summer?","See you,"],
+  A:["went","swimming","for","give","Where"],
+  J:["","この夏、家族で沖縄に行きました。","写真を送ります。","この写真では、私はウミガメといっしょに泳いでいます。","海にはクマノミも見えます。","あなたにキーホルダーを買いました。","今度それをわたしますね。","あなたはこの夏どこに行きましたか。",""],
+  pre:[["【ステップ1】「家族で 沖縄に 行った」を 表す 英文として 正しいものは？","I went to Okinawa with my family.",["I go to Okinawa with my family.","I went Okinawa with my family.","I went to Okinawa and my family."],"過去のこと。go のあとの「〜へ」は？","go の過去形は went。「〜へ行く」は go to 〜、「家族と」は with my family。"],
+       ["【ステップ1】写真の 説明として 正しいものは？","A sea turtle is swimming near me.",["I am fishing on a boat.","Many dolphins are swimming in the sea.","I am walking on the beach."],"写真には 何が 写っている？","写真には ウミガメと、シュノーケリングを している 人、クマノミが 写っている。"],
+       ["【ステップ2】まなみへの 質問として 正しいものは？","Where did you go this summer?",["Where do you go this summer?","Where did you went this summer?","Did you go to Okinawa this summer?"],"「どこに 行ったのか」を 過去の 疑問文で。","過去の疑問文は Where did you＋動詞の原形 〜?。Did you go to Okinawa? は場所をたずねていない。"]],
+  fills:[[["go","goes","going"],"「行きました」と 過去のこと。","go の過去形 went。"],
+         [["swim","swam","swims"],"I am のあとで「泳いでいる」。","I am swimming（現在進行形）。swim は m を重ねて ing。"],
+         [["to","with","at"],"「あなたの ために」買った。","buy 〜 for 人「人に〜を買う」。"],
+         [["gave","gives","giving"],"will のあとは 動詞の 原形。","will＋動詞の原形。give 〜 to 人「人に〜をわたす」。"],
+         [["What","When","Who"],"「どこに」行ったのか。","Where「どこに」。"]],
+  goal:'40〜55', chk:['沖縄に 家族で 行ったことを 書いた','写真の 説明を 書いた','キーホルダーを 今度 わたすことを 書いた','まなみへの 質問を 書いた','過去形（went, bought）を 正しく 使った'] };
+WR18.c=0; G.wr18=()=>{ const j=WR18.c; WR18.c=(WR18.c+1)%8; if(j<3){ const [q,a,w,h,e]=WR18.pre[j]; return wrBox(WR18.P,q,a,w,h,e); } const k=j-3,[w,h,e]=WR18.fills[k]; return wrFillQ(WR18.P,WR18.T,WR18.A,WR18.J,k,w,h,e); };
+WRP_LESSONS.push(
+  { id:'1-8', sec:'章末テスト', t:'夏休みの思い出', sub:'写真を説明するメール', test:true, plan:Array(8).fill('wr18'), body:()=>`<section class="panel"><h3>問題</h3>${WR18.P}<p class="small">メールの型：Hi, 〜! → 行ったこと → 写真の説明 → おみやげ → 相手への質問 → See you,（40〜55語）</p></section>
+  <section class="panel"><h3>まず 自分で 書いてみよう</h3><p>テストの前に、自分の答えを 書いてみよう。テストでは、表現を 確かめたあと、模範解答の（　）を うめていきます。</p>${wrWrite('<p>Hi, Manami!</p>',WR18.goal,WR18.chk)}</section>` }
+);
+
 
 
 
