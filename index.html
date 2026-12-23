@@ -20075,7 +20075,7 @@ document.addEventListener('click', e=>{
     try { S.padImg=document.getElementById('pad').toDataURL('image/png'); } catch(x) { S.padImg=''; }
     S.jmsg=res.msg; answerQ(res.ok, res.ok?q.answer:'×'); }
   else if(a==='pick'){ const q=S.quiz.qs[S.quiz.i]; answerQ(arg===q.answer, arg); }
-  else if(a==='readDone'){ const k=lkey(S.uid,S.lid); if(!R.lessons[k]) R.lessons[k]={tries:1,best:0,total:0,read:true}; R.lastUnit=S.uid; save(); back(); }
+  else if(a==='readDone'){ const k=lkey(S.uid,S.lid); if(!R.lessons[k]){ R.lessons[k]={tries:1,best:0,total:0,read:true}; const u=CU(), l=LX(S.lid); report({ kind:'read', subject:u.subject, unit:u.no+' '+u.title, lesson:l.id, title:l.t, score:0, total:0, sec:Math.round((Date.now()-(S.lessonStart||Date.now()))/1000) }); } R.lastUnit=S.uid; save(); back(); }
   else if(a==='next'){ const Q=S.quiz;
     if(Q.i+1<Q.qs.length){ Q.i++; Q.picked=null; Q.hint=false; S.pad={strokes:[]}; S.padImg=''; S.jmsg=''; render(); window.scrollTo(0,0); return; }
     S.reward=null; S.gotDrop=false;
