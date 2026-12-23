@@ -17518,6 +17518,32 @@ Object.assign(G, {
   rd24d(){ return rdQ(RD24,"【問4】④の（　）内の語（句）を 意味が通るように 並べかえよう。<br><b>So, (are / in America / do / going / what / to / you)?</b>",'what are you going to do in America',['what you are going to do in America','what are you do going to in America','are you going to what do in America'],"悠人は I'm going to join 〜 と答えている。",'疑問詞 what のあとに、be going to の疑問文「are＋主語＋going to＋動詞の原形」が続く。',{ en:true }); },
   rd24e(){ return rdQ(RD24,"【問5】本文の内容に 合っているものは？",'Sakura gave Yuto a notebook with messages from their class.',['Yuto is going to stay in America for a month.','Yuto sent an e-mail to Ben last night.','Sakura is going to live with the Green family.'],'「だれが」「どのくらい」に 注意して、本文と 比べよう。',"さくらは this is for you. It's a notebook. と言って、クラスのメッセージが書かれたノートをわたしている。アメリカにいるのは1年間。メールを送ったのはベン。グリーンさん一家と暮らすのは悠人。",{ en:true, viz:rdJa(RD24) }); },
 });
+const RD25 = [
+ ['Oliver','Could you pass me the soy sauce, please?','しょうゆを取ってくださいませんか。'],
+ ['Mother','［　　①　　］','はい、どうぞ。'],
+ ['Oliver','Thank you. This fish is <i>buchi</i> good!','ありがとうございます。この魚、ぶちおいしいです！'],
+ ['Hina','Wow, Oliver! You used <i>Hiroshima-ben</i>!','わあ、オリバー！ 広島弁を使ったね！'],
+ ['Oliver',"Yes. I love Japanese <u>②dialects</u>. People in each area have their own words. That's interesting.",'うん。日本の方言が大好きなんだ。それぞれの地域の人が、自分たちの言葉をもっている。おもしろいよね。'],
+ ['Mother','When did you become interested in them?','いつ興味をもったの？'],
+ ['Oliver',"On my first day in the soccer club. I ran fast, and a boy said to me, “<i>Buchi hayai!</i>” I learned Japanese in Canada, but I didn't know the word <i>buchi</i>. I thought, “Is he angry?”",'サッカー部の最初の日です。ぼくが速く走ったら、ある少年が「ぶち速い！」と言いました。カナダで日本語を習いましたが、「ぶち」という言葉は知りませんでした。「怒っているのかな」と思いました。'],
+ ['Hina','Oh, no! It means “very.”','あら、たいへん！ それは「とても」という意味だよ。'],
+ ['Oliver','Right. He told me that, and we laughed a lot. The next day, I used the word, too. Then many members started to talk to me.','そうなんだ。彼がそれを教えてくれて、ぼくたちは大笑いしたよ。次の日、ぼくもその言葉を使った。すると、たくさんの部員が話しかけてくれるようになったんだ。'],
+ ['Mother',"That's a nice story.",'すてきな話ね。'],
+ ['Hina',"But I don't use <i>Hiroshima-ben</i> so much. People from other areas may not understand it.",'でも、私は広島弁をあまり使わないな。ほかの地域の人には通じないかもしれないから。'],
+ ['Grandfather',"I know that feeling, Hina. I worked in Tokyo when I was young. <u>③At first, I didn't talk much there.</u> I thought people would laugh at my <i>Hiroshima-ben</i>. But one day, a man in my office said, “Your words are warm. I like them.” After that, I enjoyed talking with everyone.",'その気持ちはわかるよ、ひな。私は若いころ、東京で働いていたんだ。最初は、あまり話さなかった。広島弁を笑われると思ったからね。でもある日、会社の男の人が「あなたの言葉は温かいですね。好きですよ」と言ってくれた。それからは、みんなと話すのが楽しくなったんだ。'],
+ ['Oliver','I agree with that man! Hina, you should use your dialect more. It is a part of the culture here.','その人に賛成です！ ひな、もっと自分の方言を使うべきだよ。ここの文化の一部なんだから。'],
+ ['Hina','You may be right. Grandpa, can you teach us some old words?','そうかもしれないね。おじいちゃん、昔の言葉を教えてくれる？'],
+ ['Grandfather',"Of course! On Sunday, I'm going to meet my friends at the community center. They know a lot of old words. Would you like to come with me?",'もちろん！ 日曜日に、公民館で友達に会う予定なんだ。みんな、昔の言葉をたくさん知っているよ。いっしょに来るかい？'],
+ ['Oliver',"Yes, <u>④I'd love to!</u>",'はい、ぜひ行きたいです！'],
+];
+Object.assign(G, {
+  rd25a(){ return rdQ(RD25,"【問1】①の［　］に 入る文は？<br><b>Oliver: Could you pass me the soy sauce, please?<br>Mother: ［　①　］</b>",'Here you are.',['Yes, I could.','No, thank you.',"You're welcome."],'オリバーは このあと Thank you. と言っている。','Could you 〜? は「〜してくださいませんか」という依頼。ものを渡すときは Here you are.（はい、どうぞ）と言う。',{ en:true }); },
+  rd25b(){ return rdQ(RD25,"【問2】下線部② <b>dialect</b> の意味は？ 会話の内容から 考えよう。",'方言',['料理','あいさつ','文字'],'すぐあとに「それぞれの地域の人が、自分たちの言葉をもっている」とある。','People in each area have their own words. や、広島弁の話をしていることから「方言」とわかる。',{ words:false }); },
+  rd25c(){ return rdQ(RD25,"【問3】祖父が 下線部③のように、最初 あまり話さなかったのは なぜ？",'自分の広島弁を 笑われると思ったから',['東京の人の言葉が わからなかったから','仕事が とてもいそがしかったから','会社の人に 話すなと言われたから'],'すぐあとの文 I thought 〜 を 読もう。','I thought people would laugh at my Hiroshima-ben. とある。'); },
+  rd25d(){ return rdQ(RD25,"【問4】下線部④ <b>I'd love to!</b> の 具体的な内容は？",'I\'d love to go to the community center with you.',["I'd love to play soccer with your friends.","I'd love to work in Tokyo.","I'd love to teach you some old words."],'Would you like to come with me? への 答えだよ。どこへ行く？','祖父に「いっしょに来るかい？」とさそわれた答え。行き先は the community center（公民館）。',{ en:true }); },
+  rd25e(){ return rdQ(RD25,"【問5(1)】本文の内容に 合っているものは？",'オリバーは、カナダで 日本語を学んだことがある。',['オリバーは、サッカー部に入る前から「ぶち」の意味を知っていた。','サッカー部の少年は、オリバーに対して 怒っていた。','オリバーが広島弁を使うと、部員は話しかけてくれなくなった。'],'オリバーの サッカー部の話を 読み返そう。',"I learned Japanese in Canada とある。「ぶち」は知らなかった。少年は怒っていたのではなく「とても速い」とほめていた。広島弁を使うと、たくさんの部員が話しかけてくれるようになった。"); },
+  rd25f(){ return rdQ(RD25,"【問5(2)】本文の内容に 合っているものは？",'ひなの祖父は、職場の人に 自分の言葉をほめられたことがある。',['ひなは、ふだんから 広島弁をよく使っている。','ひなの祖父は、東京で 広島弁を笑われた。','ひなの祖父は、日曜日に 東京へ行く予定である。'],'「思ったこと」と「実際に起きたこと」を 分けて 読もう。',"会社の人に Your words are warm. I like them. と言われている。笑われると思っていただけで、笑われたとは書かれていない。ひなは広島弁をあまり使わない。日曜日に行くのは公民館。",{ viz:rdJa(RD25) }); },
+});
 const RD2_LESSONS = [
   { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
@@ -17531,6 +17557,9 @@ const RD2_LESSONS = [
   { id:'2-4', t:'空港へ向かうバス', sub:'未来の会話', plan:['rd24a','rd24b','rd24c','rd24d','rd24e'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>留学先の アメリカへ向かう 悠人（Yuto）と、見送りに来た 友人の さくら（Sakura）が、空港に向かうバスで 話しています。</p>${rdTalk(RD24)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['miss 〜','〜がいなくて さびしく思う'],['Oregon','オレゴン州'],['nervous','不安な'],['each other','おたがい（に）'],['look forward to 〜','〜を楽しみにする'],['Have a good trip!','よい旅を！']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① will や be going to があれば、これから先の話<br>② that や That’s は、すぐ前の内容を 指すことが 多い<br>③ 「だれが」「だれに」したことかを 確かめる')}</section>` },
+  { id:'2-5', t:'夕食', sub:'助動詞の会話', plan:['rd25a','rd25b','rd25c','rd25d','rd25e','rd25f'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>広島に住む 中学生の ひな（Hina）、カナダからの留学生の オリバー（Oliver）、ひなの 母と祖父が、夕食を食べながら 話しています。</p>${rdTalk(RD25)}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['soy sauce','しょうゆ'],['area','地域'],['angry','怒って'],['member','部員'],['feeling','気持ち'],['laugh at 〜','〜を（ばかにして）笑う'],['agree with 〜','〜に賛成する'],['community center','公民館']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① Could you 〜? は お願い、Would you like to 〜? は さそい<br>② 知らない単語は、前後の文から 意味を 考える<br>③ I thought 〜（〜と思った）は、実際に起きたこととは 限らない')}</section>` },
 ];
 
 const UNITS = {
