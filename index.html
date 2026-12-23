@@ -17684,6 +17684,20 @@ Object.assign(G, {
   rd42d(){ return rdQS(RD42,"【問4】下線部④ This experience changed me. とあるが、ゆうこは どのように変わったか。",'まちがいを おそれずに、授業で 自分の意見を 言うようになった。',['英語を とても速く 話せるようになった。','自然を守る ボランティアを 始めた。','恥ずかしくて、質問を しなくなった。'],'④の すぐ前の文を 読もう。',"Now I'm back in Japan, and I try to give my opinions in class. とある。前は wrong answers をおそれて 手をあげなかった。"); },
   rd42e(){ return rdQS(RD42,"【問5】本文の内容に 合っているものは？","Lily told Yuko to say \"Pardon?\" when she didn't understand.",['Yuko touched a quokka on Rottnest Island.','Students in Perth laughed at wrong answers.','Yuko stayed in Perth for three weeks.'],'選択肢を 1つずつ 本文と比べよう。',"Lily は If you don't understand, please say 'Pardon?' と言った。クオッカには さわってはいけない。Nobody laughed at wrong answers。滞在は three months。",{ en:true }); },
 });
+const RD43 = `<div class="rds">
+<p>Hello, everyone. Last summer, I joined a beach clean-up activity in my town as a volunteer. Today I want to tell you about it.</p>
+<p>One Sunday morning, about fifty people came to Minami Beach. Some of them were children, and others were old people. We started picking up trash at eight. At first, I thought <u>① it would be easy</u>. But there was much more trash than I expected. I found plastic bottles, bags, and many small pieces of plastic in the sand. After two hours, we collected more than one hundred bags of trash.</p>
+<p>During a break, I talked with Mr. Ueno, the leader of the group. He said, "Most of this trash comes from our town, not from the sea. People throw away trash on the street, and rain carries it to the rivers and the sea." I was surprised to hear <u>② that</u>. He also said, "Small pieces of plastic are very dangerous. Fish and birds eat them by mistake."</p>
+<p>After the activity, I looked at the clean beach. ③（ぼくは、ここに来て よかったと思った。） But I also thought, "Cleaning is important, but it's not enough. <u>④ We should stop making trash.</u>" Since that day, I always carry my own bag and water bottle. I don't buy drinks in plastic bottles anymore.</p>
+<p>I hope many of you will join the next clean-up in October. It is a small action, but it can change our town and the sea. Thank you.</p>
+<p class="nt">（注）clean-up 清掃　volunteer ボランティア　pick up 〜 〜を拾う　trash ごみ　expect 予想する　piece かけら　sand 砂　collect 集める　throw away 〜 〜を捨てる　carry 運ぶ、持ち歩く　by mistake まちがって　not 〜 anymore もう〜ない</p></div>`;
+Object.assign(G, {
+  rd43a(){ return rdQS(RD43,"【問1】下線部① it would be easy の it が 指すものとして 最も適切なものは？",'海辺で ごみを拾うこと',['50人で 海辺に 集まること','上野さんと 話すこと','ごみを 町に 運ぶこと'],'①の すぐ前の文を 読もう。','直前の We started picking up trash at eight. を受けて、「（ごみ拾いは）かんたんだろう」と思った。でも、予想よりずっと多くのごみがあった。'); },
+  rd43b(){ return rdQS(RD43,"【問2】下線部② that の内容として 最も適切なものは？",'海辺のごみの ほとんどは、海ではなく 町から来ていること。',['50人以上の人が ごみ拾いに 参加したこと。','魚や鳥が、まちがって プラスチックを食べること。','雨の日には、ごみ拾いが できないこと。'],'②の 前の 上野さんの言葉を 読もう。','Most of this trash comes from our town, not from the sea. とある。町で捨てられたごみが、雨で川や海に運ばれる。魚や鳥の話は、②のあとに出てくる。'); },
+  rd43c(){ return rdQS(RD43,"【問3】③の（　）内の日本文に 合う英文は？",'I was glad that I came here.',['I was sorry that I came here.','I was surprised that I came here.','I wanted to come here again.'],'「〜してよかった、〜してうれしい」を表す 形容詞は？','be glad that 〜「〜してうれしい、〜してよかった」。sorry は「残念な」、surprised は「おどろいた」。',{ en:true }); },
+  rd43d(){ return rdQS(RD43,"【問4】下線部④ We should stop making trash. と考えた けんが、その日から していることは？",'いつも 自分のバッグと水とうを 持ち歩き、ペットボトルの 飲み物を 買わない。',['毎週 日曜日に、ミナミ海岸の ごみを拾っている。','町の通りに、ごみ箱を 置いている。','魚や鳥を 守るために、海に 入らないようにしている。'],'④の すぐあとの Since that day, 〜 を 読もう。',"Since that day, I always carry my own bag and water bottle. I don't buy drinks in plastic bottles anymore. とある。"); },
+  rd43e(){ return rdQS(RD43,"【問5】本文の内容に 合っているものは？",'Fish and birds sometimes eat small pieces of plastic by mistake.',['Only children joined the clean-up at Minami Beach.','Ken and the other people picked up trash for five hours.','The next clean-up will be held in August.'],'選択肢を 1つずつ 本文と比べよう。','Fish and birds eat them by mistake. とある。子どもも お年寄りも 参加した。ごみ拾いは 2時間、次の清掃は 10月。',{ en:true }); },
+});
 const RD4_LESSONS = [
   { id:'4-1', sec:'スピーチ', t:'中学校生活', sub:'助動詞（can・have to・should）', plan:['rd41a','rd41b','rd41c','rd41d','rd41e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>中学2年生の あおい（Aoi）が、英語の授業で 自分の中学校生活について スピーチを しました。</p>${RD41}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['could not 〜','〜できなかった（＝ was not able to 〜）'],["don't have to 〜",'〜する必要はない'],['should not 〜','〜するべきではない'],['be afraid of 〜','〜をこわがる'],['because of 〜','〜のおかげで、〜のために'],['to the end','最後まで'],['through 〜','〜を通して']],['英語','意味'])}</section>
@@ -17691,6 +17705,9 @@ const RD4_LESSONS = [
   { id:'4-2', t:'パース留学', sub:'too 〜 to／have to', plan:['rd42a','rd42b','rd42c','rd42d','rd42e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>オーストラリアの パースに 3か月間 留学した ゆうこ（Yuko）が、パースで 学んだことや 体験したことについて スピーチを しました。</p>${RD42}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['too 〜 to …','あまりに〜なので…できない'],['so 〜 that … can\'t','とても〜なので…できない'],['Pardon?','もう一度 言ってください'],['look like 〜','〜のように見える'],['have to 〜','〜しなければならない'],['laugh at 〜','〜を笑う'],['be afraid of 〜ing','〜することをおそれる'],['give one\'s opinion','意見を言う']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① 留学のスピーチは「最初のなやみ → きっかけ → 変わったこと」の 流れを つかむ<br>② 人の言葉（" "）が、書き手を 変える きっかけに なることが多い<br>③ This experience など、まとめの言葉の 内容は 直前の文から さがす')}</section>` },
+  { id:'4-3', t:'ごみ拾いボランティア', sub:'動名詞・should', plan:['rd43a','rd43b','rd43c','rd43d','rd43e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>けん（Ken）が、夏休みに 参加した 海辺の ごみ拾いボランティアについて、感想を スピーチしました。</p>${RD43}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['pick up 〜','〜を拾う'],['much more 〜 than …','…よりずっと多くの〜'],['be surprised to 〜','〜しておどろく'],['by mistake','まちがって'],['be glad that 〜','〜してうれしい'],['stop 〜ing','〜するのをやめる'],['since 〜','〜以来'],['not 〜 anymore','もう〜ない']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① it・that が 指す内容は、ほとんどが すぐ前の文に ある<br>② 「わかったこと → 考えたこと → 行動」の 流れを つかむ<br>③ stop 〜ing（〜するのをやめる）など、動名詞の 意味に 注意')}</section>` },
 ];
 /* ===== 英語　読解 ステップ2 会話文 ===== */
 /* 会話の1行 [話し手, 英文, 訳] */
