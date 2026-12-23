@@ -17712,6 +17712,20 @@ Object.assign(G, {
   rd44d(){ return rdQS(RD44,"【問4】下線部④ a teacher like Mr. Nakano とは、どのような先生か。",'苦労している生徒を、おこらずに ていねいに 助ける先生',['算数のテストを たくさん出す 先生','生徒に きびしく 注意する 先生','授業が 終わると すぐに帰る 先生'],'第2段落の 中野先生の ようすと、④の あとの文を 読もう。','中野先生は放課後に残って教え、never got angry だった。④のあと I want to help students who are having a hard time, just like he helped me. とある。'); },
   rd44e(){ return rdQS(RD44,"【問5】本文の内容に 合っているものは？",'Mr. Nakano used apples and oranges to teach Madoka math.',['Madoka was good at math when she was a second-grade student.',"Madoka's brother taught her how to divide numbers.",'Mr. Nakano often got angry during math class.'],'選択肢を 1つずつ 本文と比べよう。','He used apples and oranges to explain fractions. とある。マドカは算数が苦手だった。割り算を教えたのはマドカ。中野先生は never got angry。',{ en:true }); },
 });
+const RD45 = `<div class="rds">
+<p>Hello, everyone. Do you like chocolate? I love it. I eat some almost every day. But last month, I learned something sad about chocolate.</p>
+<p>In social studies class, Ms. Sato showed us a video about cacao farms in Ghana, a country in Africa. Chocolate is made from cacao beans. In the video, many children were working on a cacao farm. They couldn't go to school because they had to help their families. Their families worked very hard, but <u>① they were very poor</u>. They got only a little money for their cacao beans. I was shocked. Some of those children have never eaten chocolate!</p>
+<p>After class, I asked Ms. Sato, "What can we do?" She showed me a chocolate bar with a special mark. She said, "This is fair trade chocolate. When you buy <u>② it</u>, the farmers get a fair price for their cacao. Then they can send their children to school." It was a little more expensive than other chocolate, but I bought one.</p>
+<p>I told my family about fair trade. Now my mother buys fair trade coffee and chocolate when she can. ③（私たちが 何を買うかが、世界の人々を 助けることができるのです。）</p>
+<p>Before, I only thought about the taste and price of chocolate. Now I also think about <u>④ the people who grow cacao</u>. Next time you buy chocolate, please look for the fair trade mark. Thank you.</p>
+<p class="nt">（注）cacao カカオ　Ghana ガーナ　Africa アフリカ　be made from 〜 〜から作られる　bean 豆　poor 貧しい　shocked ショックを受けた　fair trade フェアトレード（公正な取り引き）　fair 公正な　price 値段　expensive 高い　taste 味　grow 育てる</p></div>`;
+Object.assign(G, {
+  rd45a(){ return rdQS(RD45,"【問1】下線部①のように、農家の家族が 貧しかったのは なぜか。",'カカオ豆に対して、少しのお金しか もらえなかったから。',['家族が あまり働かなかったから。','子どもたちが 学校に 通っていたから。','カカオ豆が まったく とれなかったから。'],'①の すぐあとの文を 読もう。','They got only a little money for their cacao beans. とある。家族は very hard に働いていた。'); },
+  rd45b(){ return rdQS(RD45,"【問2】下線部② it が 指すものとして 最も適切なものは？",'フェアトレードの チョコレート',['カカオ豆','ガーナの ビデオ','社会科の 教科書'],'②の すぐ前の文を 読もう。','直前の This is fair trade chocolate. を受けている。「それ（フェアトレードのチョコレート）を買うと、農家が公正な値段を受け取れる」。'); },
+  rd45c(){ return rdQS(RD45,"【問3】③の（　）内の日本文に 合う英文は？",'What we buy can help people around the world.',['We can buy people around the world.','What do we buy to help people around the world?','We have to buy everything for people around the world.'],'「私たちが何を買うか」が 主語になる 文を 選ぼう。','what we buy「私たちが何を買うか（買うもの）」が主語。can help 〜「〜を助けることができる」。around the world「世界中の」。',{ en:true }); },
+  rd45d(){ return rdQS(RD45,"【問4】ビデオの中の 子どもたちが、学校に 行けなかった理由は？",'家族の 手伝いを しなければならなかったから。',['学校が 遠すぎたから。','チョコレートを 作る 勉強をしていたから。','病気で 家に いたから。'],'第2段落の They couldn\'t go to school 〜 の文を 読もう。',"They couldn't go to school because they had to help their families. とある。had to 〜「〜しなければならなかった」。"); },
+  rd45e(){ return rdQS(RD45,"【問5】本文の内容に 合っているものは？",'Fair trade chocolate was a little more expensive than other chocolate.',['The speaker saw the video about cacao farms in science class.','All the children in the video were able to go to school.','The speaker\'s mother never buys fair trade products.'],'選択肢を 1つずつ 本文と比べよう。',"It was a little more expensive than other chocolate とある。ビデオは社会科の授業で見た。子どもたちは学校に行けなかった。母は今、フェアトレードの商品を買っている。",{ en:true }); },
+});
 const RD4_LESSONS = [
   { id:'4-1', sec:'スピーチ', t:'中学校生活', sub:'助動詞（can・have to・should）', plan:['rd41a','rd41b','rd41c','rd41d','rd41e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>中学2年生の あおい（Aoi）が、英語の授業で 自分の中学校生活について スピーチを しました。</p>${RD41}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['could not 〜','〜できなかった（＝ was not able to 〜）'],["don't have to 〜",'〜する必要はない'],['should not 〜','〜するべきではない'],['be afraid of 〜','〜をこわがる'],['because of 〜','〜のおかげで、〜のために'],['to the end','最後まで'],['through 〜','〜を通して']],['英語','意味'])}</section>
@@ -17725,6 +17739,9 @@ const RD4_LESSONS = [
   { id:'4-4', t:'将来の夢', sub:'不定詞（want to・decide to・try to）', plan:['rd44a','rd44b','rd44c','rd44d','rd44e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>マドカ（Madoka）が、学校の先生に なりたいという 将来の夢について スピーチを しました。</p>${RD44}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['want to be 〜','〜になりたい'],['be good at 〜','〜が得意だ'],['use 〜 to …','…するために〜を使う'],['how to 〜','〜のしかた'],['decide to 〜','〜しようと決める'],['try to 〜','〜しようとする'],['like 〜','〜のような'],['students who 〜','〜する生徒']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① 将来の夢のスピーチは「夢 → きっかけ（経験）→ 今していること → まとめ」の 順<br>② 「決めた（decided）」瞬間の 前後に、いちばん 大切な 理由が ある<br>③ a teacher like 〜 のような まとめの言葉は、前に出てきた 人物の ようすと 結びつける')}</section>` },
+  { id:'4-5', t:'フェアトレードチョコレート', sub:'受け身・現在完了・関係代名詞', plan:['rd45a','rd45b','rd45c','rd45d','rd45e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>中学生が、社会科の授業で 知った フェアトレードの チョコレートについて スピーチを しました。</p>${RD45}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['be made from 〜','〜から作られる'],['had to 〜','〜しなければならなかった'],['have never 〜ed','一度も〜したことがない'],['fair trade','フェアトレード（公正な取り引き）'],['more expensive than 〜','〜より高い'],['what we buy','私たちが買うもの'],['the people who 〜','〜する人々'],['look for 〜','〜をさがす']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① 社会問題のスピーチは「知ったこと → おどろき → 行動 → よびかけ」の 流れ<br>② 理由は because のあとや、すぐ次の文に 書かれていることが多い<br>③ 最後の よびかけ（please 〜）に、話し手の いちばん伝えたいことが ある')}</section>` },
 ];
 /* ===== 英語　読解 ステップ2 会話文 ===== */
 /* 会話の1行 [話し手, 英文, 訳] */
