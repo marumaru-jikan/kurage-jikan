@@ -896,7 +896,7 @@ const PDF = {
   'ewrp-lv1': { q:'pdf/ewrp.pdf', a:'pdf/ewrp.pdf', qr:[1, 2], ar:[3, 3], d:'場面描写　教室の3人' },
   'ewrp-lv2': { q:'pdf/ewrp.pdf', a:'pdf/ewrp.pdf', qr:[4, 5], ar:[6, 6], d:'招待状　ジェシカをイルカウォッチングにさそう' },
   'ewrp-lv3': { q:'pdf/ewrp.pdf', a:'pdf/ewrp.pdf', qr:[7, 8], ar:[9, 9], d:'お知らせ　留学生交流会' },
-  'ewrp-lv4': { q:'pdf/ewrp.pdf', a:'pdf/ewrp.pdf', qr:[10, 11], ar:[12, 12], d:'メールの返信　ホームステイに来るベンへ' },
+  'ewrp-lv4': { q:'pdf/ewrp.pdf', a:'pdf/ewrp.pdf', qr:[10, 11], ar:[12, 12], d:'先生へのメール　遠足で見つけた虫について聞く' },
   'ewrp-lv5': { q:'pdf/ewrp.pdf', a:'pdf/ewrp.pdf', qr:[13, 14], ar:[15, 15], d:'留学の思い出　パース短期留学（クオッカ）' },
   'erd2-lv1': { q:'pdf/erd2.pdf', a:'pdf/erd2.pdf', qr:[1, 2], ar:[3, 3], d:'英語クラブでの自己紹介（be動詞・一般動詞）' },
   'erd2-lv2': { q:'pdf/erd2.pdf', a:'pdf/erd2.pdf', qr:[4, 5], ar:[6, 6], d:'家族旅行の思い出（過去形）' },
@@ -17995,20 +17995,7 @@ WRP_LESSONS.push(
   <h4>採点の ポイント</h4>${kmTbl([['文の数','4文以上 あるか（ピリオド・！の数で 数える）'],['必ず使う語','practice と enjoy が 入っているか（practiced なども OK）'],['書かない 情報','日付・時間・場所・Free を 書いていないか'],['まとまり','「演奏会がある → 内容 → 練習 → 来てほしい」と つながっているか']],['見るところ','チェック'])}
   ${rule('「ぜひ来てください」は Please come! だけでも OK。Please come and enjoy 〜! と つなげると 指示の 語も 使えて 一石二鳥。')}</section>`)}</section>` }
 );
-/* 1-7 メールの返信 */
-const WR7MAIL = `<div class="wrm"><p>Hi,</p><p>How are you? Winter vacation is coming soon. In my country, we have a big dinner with our family on Christmas Day. <u>What do people in Japan do during winter vacation?</u> And <u>what are you going to do?</u></p><p>Your friend,<br>Emily</p></div>`;
-WRP_LESSONS.push(
-  { id:'1-7', t:'メールの返信', sub:'冬休みについて答える', plan:[], body:()=>`<section class="panel"><h3>問題</h3><div class="wrcond">カナダに住む 友だちの エミリー（Emily）から、次の メールが 届きました。【指示】に したがって、返信の 本文を 書きなさい。<br><b>【指示】</b><br>・下線部の <b>2つの質問に 両方 答える</b>こと。<br>・<b>because</b> を 必ず 使うこと。<br>・最後に、エミリーへの <b>質問を 1つ</b> 書くこと。<br>・あいさつと むすびを のぞいて、<b>4文以上</b>で 書くこと。</div>${WR7MAIL}</section>
-  <section class="panel"><h3>ヒント：メールの 返信で 使える表現</h3>${kmTbl([['Many people in Japan 〜.','日本では 多くの人が 〜します。'],['On New Year\'s Day, we 〜.','元日には 〜します。'],["I'm going to 〜 because ….",'…なので、〜する予定です。'],['What do you 〜?','あなたは 何を 〜しますか。'],['How about you?','あなたは どうですか。']],['英語','意味'])}
-  ${rule('質問①（日本の人は 何をする？）→ 日本の 習慣を 書く<br>質問②（あなたは 何をする予定？）→ I\'m going to 〜. で 自分の 予定と 理由（because）<br>最後に 相手への 質問 → 会話が つながる メールに なる')}</section>
-  <section class="panel"><h3>書いてみよう</h3>${wrWrite('<p>Hi, Emily!<br>Thank you for your e-mail.</p>','20〜40',['質問①に 答えた（日本の 冬休み）','質問②に 答えた（自分の 予定）','because を 使った','エミリーへの 質問を 書いた','4文以上 書いた'])}
-  ${wrReveal(`<section class="panel" style="margin:0"><h3>模範解答</h3><div class="wrm"><p>Hi, Emily!<br>Thank you for your e-mail.</p><p>In Japan, many people visit shrines on New Year's Day. They also eat special food called <i>osechi</i>.<span class="jp">日本では、多くの人が元日に神社にお参りします。おせちという特別な料理も食べます。</span></p><p>I'm going to visit my grandparents in Kumamoto <u>because</u> I haven't seen them for a long time.<span class="jp">長い間会っていないので、熊本の祖父母を訪ねる予定です。</span></p><p>What do you eat at your Christmas dinner?<span class="jp">クリスマスのディナーでは何を食べるのですか。</span></p><p>Best wishes,</p></div>
-  <p class="small muted">本文4文（質問①に2文、質問②に1文、エミリーへの質問1文）／because を使用</p>
-  <h4>別の解答例</h4><div class="wrm"><p>Many people in Japan clean their houses at the end of the year. On New Year's Day, children get money from their families. I'm going to go skiing with my father <u>because</u> I love snow. Do you go skiing in Canada?</p></div>
-  <h4>採点の ポイント</h4>${kmTbl([['質問①','日本の 人々が すること（初もうで・おせち・大そうじ など）'],['質問②','I\'m going to 〜. で 自分の 予定'],['because','理由を because でつないでいるか（because だけの文に しない）'],['相手への 質問','? で 終わる 質問が 1つ あるか'],['文の数','あいさつ・むすびを のぞいて 4文以上']],['見るところ','チェック'])}
-  ${rule('because は 文と文を つなぐ 語。Because I love snow. だけの文は ×。I\'m going to 〜 because 〜. の 形で 使おう。')}</section>`)}</section>` }
-);
-/* 1-8 章末テスト 夏休みの思い出 */
+/* 1-7 章末テスト 夏休みの思い出 */
 const WR18 = { P:`<div class="wrcond">夏休みに 家族で 沖縄へ 旅行した あなたは、友だちの まなみに 写真を 添付して 英語で メールを 送ります。次の 内容を すべて ふくめて、メールの 本文を 書きなさい。<br>・家族で 沖縄に 行ったこと<br>・添付する 写真の 説明<br>・おみやげに キーホルダーを 買ってきたので、今度 わたすこと<br>・まなみは どこに 行ったのかを たずねる 質問</div><img class="wrpic" src="img/wr1-okinawa.jpg" alt="沖縄の海でウミガメ、クマノミといっしょに泳ぐ写真"><div class="wrm"><p>Hi, Manami!</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><p>See you,</p></div>`,
   T:["Hi, Manami!","I {0} to Okinawa with my family this summer.","I'm sending you a picture.","In this picture, I am {1} with a sea turtle.","You can also see some clownfish in the sea.","I bought a key chain {2} you.","I will {3} it to you next time.","{4} did you go this summer?","See you,"],
   A:["went","swimming","for","give","Where"],
@@ -18024,7 +18011,7 @@ const WR18 = { P:`<div class="wrcond">夏休みに 家族で 沖縄へ 旅行し
   goal:'40〜55', chk:['沖縄に 家族で 行ったことを 書いた','写真の 説明を 書いた','キーホルダーを 今度 わたすことを 書いた','まなみへの 質問を 書いた','過去形（went, bought）を 正しく 使った'] };
 WR18.c=0; G.wr18=()=>{ const j=WR18.c; WR18.c=(WR18.c+1)%8; if(j<3){ const [q,a,w,h,e]=WR18.pre[j]; return wrBox(WR18.P,q,a,w,h,e); } const k=j-3,[w,h,e]=WR18.fills[k]; return wrFillQ(WR18.P,WR18.T,WR18.A,WR18.J,k,w,h,e); };
 WRP_LESSONS.push(
-  { id:'1-8', sec:'章末テスト', t:'夏休みの思い出', sub:'写真を説明するメール', test:true, plan:Array(8).fill('wr18'), body:()=>`<section class="panel"><h3>問題</h3>${WR18.P}<p class="small">メールの型：Hi, 〜! → 行ったこと → 写真の説明 → おみやげ → 相手への質問 → See you,（40〜55語）</p></section>
+  { id:'1-7', sec:'章末テスト', t:'夏休みの思い出', sub:'写真を説明するメール', test:true, plan:Array(8).fill('wr18'), body:()=>`<section class="panel"><h3>問題</h3>${WR18.P}<p class="small">メールの型：Hi, 〜! → 行ったこと → 写真の説明 → おみやげ → 相手への質問 → See you,（40〜55語）</p></section>
   <section class="panel"><h3>まず 自分で 書いてみよう</h3><p>テストの前に、自分の答えを 書いてみよう。テストでは、表現を 確かめたあと、模範解答の（　）を うめていきます。</p>${wrWrite('<p>Hi, Manami!</p>',WR18.goal,WR18.chk)}</section>` }
 );
 
