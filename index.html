@@ -17926,6 +17926,20 @@ WRP_LESSONS.push(
   <h4>採点の ポイント</h4>${kmTbl([['条件①','雨が降っている・かさがない など、状況が書けているか'],['条件②','Can you 〜? / Could you 〜? / Please 〜. で たのめているか'],['英語の 正しさ','It is raining（is を忘れない）、an umbrella（a ではなく an）'],['文の数','2文以上 あるか']],['見るところ','チェック'])}
   ${rule('「たのむ」ときは Can you 〜? より Could you 〜? の方が ていねい。家族なら どちらでも OK。')}</section>`)}</section>` }
 );
+/* 1-3 場面描写②：道案内 */
+const WRP3 = `<img class="wrpic" src="img/wr1-map.jpg" alt="地図を持った外国人観光客に道をたずねられ、中学生の女の子が指さしながら答えている絵">`;
+WRP_LESSONS.push(
+  { id:'1-3', t:'場面描写②', sub:'道をたずねられる', plan:[], body:()=>`<section class="panel"><h3>問題</h3>${WRP3}
+  <div class="wrcond">中学生の あなたは、地図を持った 外国人の 観光客に 次のように 話しかけられました。<br><b class="en">"Excuse me. How can I get to the station?"</b><br>下の メモを 見て、駅への 行き方を <b>英語で 2文以上</b> 教えなさい。<br>〔メモ〕この道を まっすぐ行く → 2つ目の 角を 右に曲がる → 駅は 左側に ある（歩いて 約5分）<br>〔条件〕<br>① 道順を 伝える<br>② 駅が どこに 見えるか、または かかる時間を 伝える</div></section>
+  <section class="panel"><h3>ヒント：道案内で 使える表現</h3>${kmTbl([['Go straight (along this street).','（この道を）まっすぐ行ってください。'],['Turn right / left at the second corner.','2つ目の角を 右／左に 曲がってください。'],['You can see it on your left / right.','左側／右側に 見えます。'],['It takes about five minutes on foot.','歩いて 約5分 かかります。'],['It is next to 〜.','〜のとなりに あります。']],['英語','意味'])}
+  ${rule('道案内は 命令文（Go 〜. Turn 〜.）で OK。最初に Sure.（いいですよ）などと 言うと 自然。')}</section>
+  <section class="panel"><h3>書いてみよう</h3>${wrWrite('<p class="en"><b>"Excuse me. How can I get to the station?"</b></p>','10〜25',['道順を 伝えた（条件①）','見える場所 か かかる時間を 伝えた（条件②）','2文以上 書いた','大文字・ピリオド OK'])}
+  ${wrReveal(`<section class="panel" style="margin:0"><h3>模範解答</h3><div class="wrm"><p>Sure. Go straight along this street and turn right at the second corner.<span class="jp">いいですよ。この道をまっすぐ行って、2つ目の角を右に曲がってください。</span></p><p>You can see the station on your left. It takes about five minutes.<span class="jp">駅は左側に見えます。約5分かかります。</span></p></div>
+  <h4>別の解答例</h4><div class="wrm"><p>Go down this street. Turn right at the second corner.<span class="jp">この道を行ってください。2つ目の角を右に曲がってください。</span></p><p>The station is on your left. It's about five minutes on foot.<span class="jp">駅は左側にあります。歩いて約5分です。</span></p></div>
+  <h4>採点の ポイント</h4>${kmTbl([['条件①','まっすぐ → 2つ目の角を右 の 順番が 正しいか'],['条件②','on your left（左側に）、または about five minutes が 書けているか'],['英語の 正しさ','turn right <b>at</b> the second corner（at を忘れない）、on your left（your を忘れない）'],['文の数','2文以上 あるか']],['見るところ','チェック'])}
+  ${rule('right（右）と left（左）を 取りちがえないように。メモの 順番どおりに 書けば まちがえにくい。')}</section>`)}</section>` }
+);
+
 
 /* ===== 英語　英作文 ステップ1 質問への答え ===== */
 /* 穴埋め文：T は {0}{1}… を含む行の配列、A は答え。i 番目を空所に、それより前は答えを入れて表示 */
