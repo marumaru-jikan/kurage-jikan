@@ -375,6 +375,11 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .wrnext{margin-top:10px}
 .wrans{margin-top:10px}
 .wrcond{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:.95rem;line-height:1.7}
+.wrcard{border:1.5px solid #555;border-radius:8px;padding:12px 14px;background:#fffdf6;color:#1a1a1a;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:.98rem;line-height:1.6;position:relative;overflow:hidden}
+.wrcard:before,.wrcard:after{content:"";position:absolute;width:120px;height:14px;background:#2f6f9c;transform:rotate(-28deg)}
+.wrcard:before{top:14px;left:-30px}.wrcard:after{bottom:14px;right:-30px}
+.wrcard .ttl{text-align:center;font-weight:700;font-style:italic;font-size:1.1rem}
+.wrcard .ln{border-bottom:1px solid #888;height:1.6em}
 .wrta{width:100%;min-height:130px;font:inherit;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1rem;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);box-sizing:border-box}
 .wrchk{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:.92rem}
 .wrchk label{display:flex;gap:6px;align-items:center}
@@ -17939,6 +17944,39 @@ WRP_LESSONS.push(
   <h4>採点の ポイント</h4>${kmTbl([['条件①','まっすぐ → 2つ目の角を右 の 順番が 正しいか'],['条件②','on your left（左側に）、または about five minutes が 書けているか'],['英語の 正しさ','turn right <b>at</b> the second corner（at を忘れない）、on your left（your を忘れない）'],['文の数','2文以上 あるか']],['見るところ','チェック'])}
   ${rule('right（右）と left（左）を 取りちがえないように。メモの 順番どおりに 書けば まちがえにくい。')}</section>`)}</section>` }
 );
+/* 1-4 英訳 解き方：【指示】にしたがって書く問題 */
+const WR4CARD = (body) => `<div class="wrcard"><div class="ttl">Invitation（ご招待）</div><p style="text-align:center;margin:4px 0 8px">・Date: Saturday, August 1<br>・Time: 6:00 p.m. ～<br>・Place: Minami Park</p><p>Dear Ms. Green,</p>${body}<p>Thank you.<br>Yours,<br>△△△</p></div>`;
+const WR4P = `<div class="wrcond">あなたの町では、毎年 夏に 地域の行事が あります。そこで、あなたは 学校の ALT（グリーン先生）を 招待する「招待カード」を 英語で 書くことに なりました。次の ①・② から 行事を 1つ 選び、【指示】に したがって 書きなさい。<br>① 夏祭り（summer festival）　② 花火大会（fireworks show）<br><b>【指示】</b><br>・招待したい 気持ちを 表す 英文を ふくめて、<b>4文以上</b>で、まとまりのある 内容に すること。<br>・<b>want</b> と <b>together</b> の 2つの 語を 必ず 使うこと。<br>・招待カードに 書かれている <b>曜日・日付・時間・場所は 英文に ふくめない</b>こと。</div>${WR4CARD('<div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>')}`;
+const wr4Q = (q,a,w,hint,exp,extra) => mq2(`${q}<details class="rdd"><summary>問題を見る</summary>${WR4P}</details>`, '', a, w, hint, exp, { words:true, math:false, ...extra });
+Object.assign(G, {
+  wr14a(){ return wr4Q("【指示】によると、英文は 何文 書けば よい？",'4文以上',['4文ちょうど','3文以上','4語以上'],'【指示】の 1つめを 読もう。','「4文以上」なので 4文でも 5文でも よい。「語」ではなく「文」の数に 注意。'); },
+  wr14b(){ return wr4Q("【指示】に 合わない（書いては いけない）文は？",'It is on Saturday, August 1.',['You can see many stars at night.','I want to go there with you.','Let\'s enjoy it together.'],'カードに 書いてある 情報を 英文に 入れていないか。','曜日・日付・時間・場所は カードに 書いてあるので、英文に ふくめない という 指示。'); },
+  wr14c(){ return wr4Q("招待の 気持ちを 表す 文として 最も 適切なものは？",'Would you like to come to the festival?',['Did you go to the festival?','The festival was a lot of fun.','I don\'t like summer festivals.'],'人を さそう 表現を さがそう。','Would you like to 〜?「〜しませんか」は ていねいに さそう 表現。'); },
+  wr14d(){ return wr4Q("（　）に入る語は？<br><b>You can ( ) Japanese food at the festival.</b>",'eat',['eating','eats','to eat'],'can の あとの 動詞の 形は？','can＋動詞の原形「〜できる」。',{ en:true }); },
+  wr14e(){ return wr4Q("（　）に入る語は？<br><b>I want ( ) go to the festival with you.</b>",'to',['for','and','with'],'「〜したい」は want □ ＋動詞の原形。','want to 〜「〜したい」。必ず使う語 want は、この形で 使うと 書きやすい。',{ en:true }); },
+  wr14f(){ return wr4Q("together を 正しく 使っている文は？",'Let\'s dance together at the festival.',['Let\'s together dance at the festival.','Together let\'s at the festival dance.','Let\'s dance at together the festival.'],'together は「いっしょに」。ふつう 動詞の あとに 置く。','together は 文の 終わりの ほう（動詞＋目的語の あと）に 置くのが ふつう。Let\'s 〜 together.'); },
+  wr14g(){ return wr4Q("（　）に入る語は？<br><b>Let's ( ) a good time together!</b>",'have',['having','has','to have'],'Let\'s の あとの 動詞の 形は？','Let\'s＋動詞の原形「〜しましょう」。have a good time「楽しい時間を過ごす」。',{ en:true }); },
+  wr14h(){ return wr4Q("書き終えたあとの チェックで 確かめなくて よいものは？",'難しい 単語を たくさん 使ったか',['4文以上 あるか','want と together を 使ったか','日付や 時間を 書いていないか'],'【指示】に 書かれていることを 確かめよう。','チェックするのは【指示】の 条件。難しい単語より、まちがいのない 英文が 大切。'); },
+});
+WRP_LESSONS.push(
+  { id:'1-4', sec:'招待状・お知らせ・メール', t:'招待状・お知らせ・メールの書き方', sub:'【指示】にしたがって書く', plan:['wr14a','wr14b','wr14c','wr14d','wr14e','wr14f','wr14g','wr14h'], body:()=>`<section class="panel"><h3>例題</h3>${WR4P}</section>
+  <section class="panel"><h3>3つの 形の ちがい</h3>${kmTbl([['招待状','Dear 〜,','Would you like to 〜? ／ Please come to 〜. ／ I want to 〜 with you.','Thank you. Yours, 〜'],['お知らせ','（見出し）To all students','We will have 〜. ／ You can 〜. ／ Please bring 〜.','（なし／Thank you.）'],['メール','Hi, 〜! Thank you for your e-mail.','質問への答え、自分のこと、相手への質問','Best wishes, ／ See you soon,']],['形','書き出し','本文によく使う表現','むすび'])}
+  ${rule('書き出しと むすびは 問題の 用紙に 書いてあることが多い。本文だけを 指示どおりに 書こう。')}</section>
+  <section class="panel"><h3>解き方の 4ステップ</h3>${kmTbl([['① 指示に 線を引く','文の数・必ず使う語・書いてはいけないこと を 数える'],['② 日本語で メモ','何を 書くか（さそう・何ができるか・気持ち）を 決める'],['③ 知っている 形で 英文に','Would you like to 〜? ／ You can 〜. ／ I want to 〜. ／ Let\'s 〜.'],['④ 指示チェック','文の数、必ず使う語（下線を引く）、書いてはいけない 情報が ないか']],['ステップ','ポイント'])}</section>
+  <section class="panel"><h3>例題の 考え方（① 夏祭りを 選んだ場合）</h3>
+  <h4>① 指示</h4><p>4文以上／want・together を使う／日付・時間・場所は 書かない</p>
+  <h4>② メモ</h4><p>毎年 夏祭りがある → 日本の食べ物や おどりを楽しめる → いっしょに行きたい → いっしょに楽しもう</p>
+  <h4>③ 英文</h4>${WR4CARD('<p>Our town has a summer festival every year. You can eat Japanese food and enjoy dancing there. I <u>want</u> to go to the festival with you. Let\'s have a good time <u>together</u>!</p>')}
+  <p class="small muted">4文／want・together を使用／日付・時間・場所は ふくめていない</p>
+  ${rule('「行事の紹介 → できること → 招待の気持ち → さそう一言」の 順に 書くと、まとまりのある 内容に なる。')}</section>
+  <section class="panel"><h3>こんな ミスに 注意</h3>${kmTbl([['It starts at 6:00 p.m.','時間は カードに あるので 書かない'],['together を 使い忘れ','書いたら 必ず使う語に 下線を 引いて 確認'],['3文しかない','「4文以上」は 文の数（ピリオドの数）で 数える'],['I want go 〜.','I want <b>to</b> go 〜.']],['よくある ミス','正しくは'])}</section>
+  <section class="panel"><h3>書いてみよう</h3><p>例題の ②「花火大会（fireworks show）」を 選んで、招待カードを 書いてみよう。</p>${wrWrite('<p>Dear Ms. Green,</p>','15〜30',['4文以上 書いた','want と together を 使った','日付・時間・場所を 書いていない','招待の 気持ちを 書いた'])}
+  ${wrReveal(`<section class="panel" style="margin:0"><h3>模範解答（② 花火大会）</h3>${WR4CARD('<p>We have a big fireworks show in our town every summer. Many people come to see it. You can see beautiful fireworks in the sky. I <u>want</u> you to come with me. Let\'s enjoy the fireworks <u>together</u>!</p>')}
+  <p class="small muted">5文／want・together を使用／日付・時間・場所は ふくめていない</p>
+  <h4>別の解答例</h4><div class="wrm"><p>Our town has a fireworks show. The fireworks are very beautiful. Would you like to come? I <u>want</u> to watch them <u>together</u> with you.</p></div>
+  ${rule('want 人 to 〜「人に〜してほしい」も 招待で 使える 形。I want you to come.「あなたに来てほしい」。')}</section>`)}</section>` }
+);
+
 
 
 /* ===== 英語　英作文 ステップ1 質問への答え ===== */
