@@ -345,6 +345,10 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .rdt b{display:block;font-size:.82rem;color:var(--teal)}
 .rdt u{text-underline-offset:4px}
 .rdte{font-family:Andika,"BIZ UDPGothic",sans-serif;font-weight:400;font-size:1.2rem;line-height:1.6}
+.rdz{max-height:36vh;overflow:auto;background:var(--sunk);border-radius:12px;padding:12px;margin-top:10px;position:relative;color:var(--ink)}
+.rdt span b{display:inline;font-size:inherit}
+.rdz .rdnow{white-space:nowrap;background:var(--accent-soft);color:var(--accent-ink);border-radius:6px;padding:1px 4px}
+.rdz .rdok{color:var(--teal)}
 .rdd{margin-top:12px;text-align:left}
 .rdd summary{cursor:pointer;font-size:.95rem;font-weight:700;color:var(--accent-ink);padding:6px 0}
 .rdd .rdt{max-height:45vh;overflow:auto;background:var(--sunk);border-radius:12px;padding:12px}
@@ -17588,8 +17592,24 @@ const RDT = {
   ['I thought people would laugh at my <i>Hiroshima-ben</i>.','広島弁を □ んだ。','笑われると思った',['ほめられると思った','笑ってほしかった','笑われたことがなかった'],'laugh at 〜「〜を（ばかにして）笑う」'],
   ['You should use your dialect more.','もっと自分の方言を □ よ。','使うべきだ',['使うかもしれない','使ってはいけない','使うつもりだ'],'should 〜「〜するべきだ」'] ],
 };
-const rdtQ = i => { const k=Object.keys(RDT)[i], [e,j,a,w,h]=kaPick(RDT[k]); return mq2(`<span class="small muted">${k}</span><br>日本語訳の（　）に 入る言葉は？<br><b class="rdte">${e}</b><br>${j.replace('□','（　　　）')}`, '', a, w, h, `${j.replace('□',`<b>${a}</b>`)}<br>${h}`, { words:true, math:false }); };
-Object.assign(G, { rdt1(){ return rdtQ(0); }, rdt2(){ return rdtQ(1); }, rdt3(){ return rdtQ(2); }, rdt4(){ return rdtQ(3); }, rdt5(){ return rdtQ(4); } });
+/* 全訳の穴埋め：RDT の6問を、本文の全訳の中の（　）として出す */
+const RDFILL = [
+  [['①(be)','are'],['②(mountains / has / beautiful / it / many)','it has many beautiful mountains'],['(any / he / play / instruments / not / does)','he does not play any instruments']],
+  [['①(be)','was'],['②(make)','made'],['［　　③　　］','What happened?'],['(　　) (　　)','were you'],['⑤(meet)','met']],
+  [['①(are / what flowers / looking for / you)','what flowers are you looking for'],['②(cut)','cutting'],['［　　③　　］','we cannot see each flower well']],
+  [['(　　) (　　)','will miss'],['④(are / in America / do / going / what / to / you)','what are you going to do in America']],
+  [['［　　①　　］','Here you are.']],
+];
+const RDZ = [RD21,RD22,RD23,RD24,RD25].map((L,n)=>{ const key=Object.keys(RDT)[n];
+  const talk=L.map(([who,en,ja])=>{ RDFILL[n].forEach(([a,b])=>{ en=en.replace(a,b); }); return [who, en.replace(/<\/?u>|[①-⑥]/g,''), ja]; });
+  const pos=x=>{ const i=talk.findIndex(t=>t[2].includes(x[2])); return i*1000+(i<0?-1e9:talk[i][2].indexOf(x[2])); };
+  const items=[...RDT[key]].sort((a,b)=>pos(a)-pos(b)); return { key, talk, items, n:0 }; });
+const rdzJa = (Z,now) => { const mk='①②③④⑤⑥'; let k=0; return `<div class="rdt rdz">${Z.talk.map(t=>{ let ja=t[2], out='';
+    while(k<Z.items.length && ja.includes(Z.items[k][2])){ const a=Z.items[k][2], p=ja.indexOf(a); out+=ja.slice(0,p)+(k<now?`<b class="rdok">${a}</b>`:k===now?`<b class="rdnow">（ ${mk[k]} ）</b>`:`（ ${mk[k]} ）`); ja=ja.slice(p+a.length); k++; }
+    return `<p><b>${t[0]}</b><span>${out+ja}</span></p>`; }).join('')}</div>`; };
+const rdzQ = n => { const Z=RDZ[n], i=Z.n; Z.n=(i+1)%Z.items.length; const [e,j,a,w,h]=Z.items[i], m='①②③④⑤⑥'[i];
+  return mq2(`全訳の（ ${m} ）に 入る言葉は？<br><b class="rdte">${e}</b>${rdzJa(Z,i)}`, '', a, w, h, `${j.replace('□',`<b>${a}</b>`)}<br>${h}`, { words:true, math:false }); };
+Object.assign(G, { rdz1(){ return rdzQ(0); }, rdz2(){ return rdzQ(1); }, rdz3(){ return rdzQ(2); }, rdz4(){ return rdzQ(3); }, rdz5(){ return rdzQ(4); } });
 const RD2_LESSONS = [
   { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
@@ -17606,7 +17626,7 @@ const RD2_LESSONS = [
   { id:'2-5', t:'夕食', sub:'助動詞の会話', plan:['rd25a','rd25b','rd25c','rd25d','rd25e','rd25f'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>広島に住む 中学生の ひな（Hina）、カナダからの留学生の オリバー（Oliver）、ひなの 母と祖父が、夕食を食べながら 話しています。</p>${rdTalk(RD25)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['soy sauce','しょうゆ'],['area','地域'],['angry','怒って'],['member','部員'],['feeling','気持ち'],['laugh at 〜','〜を（ばかにして）笑う'],['agree with 〜','〜に賛成する'],['community center','公民館']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① Could you 〜? は お願い、Would you like to 〜? は さそい<br>② 知らない単語は、前後の文から 意味を 考える<br>③ I thought 〜（〜と思った）は、実際に起きたこととは 限らない')}</section>` },
-  { id:'2-6', sec:'章末テスト', t:'章末テスト', sub:'日本語訳の穴埋め', test:true, plan:['rdt1','rdt1','rdt2','rdt2','rdt3','rdt3','rdt4','rdt4','rdt5','rdt5'], body:()=>`<section class="panel"><h3>ステップ2 会話文の まとめ</h3><p>2-1〜2-5の 会話文から 10問出題します。英文を読んで、日本語訳の（　）に 入る言葉を えらぼう。</p><div class="kwl">${RD2_LESSONS.filter(l=>!l.test).map(l=>`<div><b>${l.id}</b><span>${l.t}</span></div>`).join('')}</div><p class="small muted">問題は 毎回 変わります。まちがえた問題は、そのしずくに 戻って 読み直そう。</p></section>` },
+  ...RDZ.map((Z,n)=>({ id:'2-6-'+(n+1), ...(n?{}:{ sec:'章末テスト（全訳）' }), t:Z.key.split('　')[1], sub:Z.key.split('　')[0]+' の全訳', test:true, plan:Array(6).fill('rdz'+(n+1)), body:()=>`<section class="panel"><h3>英文を 通して読もう</h3><p>2-${n+1}の会話文です。意味を考えながら、最後まで読もう。テストでは、この文の全訳の（　）に入る言葉を 6つ選びます。</p>${rdTalk(Z.talk)}</section>` })),
 ];
 
 const UNITS = {
@@ -18386,6 +18406,7 @@ function render(){
   if ((S.view==='lesson'||S.view==='unit') && S.uid==='k1') kjFontLoad();
   if (S.view==='sea' && S.hatched){ const tw=document.getElementById('tankwrap'); if(tw) tw.scrollLeft=tw.scrollWidth; }
   if (S.view==='pdf') renderPdf();
+  { const z=app.querySelector('.rdnow'); if(z){ const bx=z.closest('.rdz'); bx.scrollTop=z.getBoundingClientRect().top-bx.getBoundingClientRect().top+bx.scrollTop-bx.clientHeight/2; } }
   if (['m1c2','m1c3','m1c4','m1c5','m1c6'].includes(S.uid) && ['lesson','quiz','result'].includes(S.view)) scriptXY(app);
   if (S.view==='quiz'){ setupPad(); const Q=S.quiz, q=Q.qs[Q.i]; if(q.autoSay && Q.picked===null && Q.said!==Q.i){ Q.said=Q.i; say(q.say); } }
 }
