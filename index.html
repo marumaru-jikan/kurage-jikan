@@ -1250,7 +1250,7 @@ const CATALOG = [
     { id:'jen', name:'英語', k:'英', note:'学年に関係なく、どこからでも', subjects:[
       { name:'英単語・英熟語', k:'単', units:U({ t:'英単語 ステップ1', ready:'ew1' },{ t:'英単語 ステップ2', ready:'ew2' },{ t:'英単語 ステップ3', ready:'ew3' },{ t:'英熟語', ready:'eid' },{ t:'動詞の不規則変化', ready:'irr' }) },
       { name:'文法', k:'文', units:U({ t:'be動詞', ready:'be' },{ t:'一般動詞', ready:'gv' },{ t:'名詞の複数形', ready:'pl' },{ t:'代名詞', ready:'pr' },{ t:'過去形', ready:'past' },{ t:'現在進行形', ready:'prg' },{ t:'過去進行形', ready:'pprg' },{ t:'未来', ready:'futr' },{ t:'現在・過去・未来', ready:'rv1', lab:'💧1' },{ t:'助動詞', ready:'aux' },{ t:'助動詞', ready:'rv2', lab:'💧2' },{ t:'命令文', ready:'imp' },{ t:'疑問詞', ready:'qw' },{ t:'接続詞', ready:'conj' },{ t:'前置詞', ready:'prep' },{ t:'接続詞・前置詞', ready:'rv3', lab:'💧3' },{ t:'There is ～. ／ There are ～.', ready:'there' },{ t:'不定詞', ready:'inf1' },{ t:'5文型', ready:'rv4' },{ t:'動名詞', ready:'ger' },{ t:'形容詞・副詞', ready:'adjv' },{ t:'比較', ready:'cpr' },{ t:'受動態', ready:'psv' },{ t:'現在完了', ready:'pf' },{ t:'現在完了進行形', ready:'pfp' },{ t:'分詞', ready:'ptp' },{ t:'関係代名詞', ready:'rel' },{ t:'分詞・関係代名詞', ready:'rv5', lab:'💧4' },{ t:'間接疑問文・付加疑問文', ready:'iq' },{ t:'原形不定詞', ready:'bi' },{ t:'仮定法', ready:'sj' }) },
-      { name:'読解', k:'読', units:U({ t:'ステップ1 資料問題', ready:'rd1' },{ t:'ステップ2 会話文', ready:'rd2' },{ t:'ステップ3 メール', ready:'rd3' },{ t:'ステップ4 スピーチ', ready:'rd4' },'ステップ5 ものがたり文','ステップ6 説明文') },
+      { name:'読解', k:'読', units:U({ t:'ステップ1 資料問題', ready:'rd1' },{ t:'ステップ2 会話文', ready:'rd2' },{ t:'ステップ3 メール', ready:'rd3' },{ t:'ステップ4 スピーチ', ready:'rd4' },{ t:'ステップ5 ものがたり文', ready:'rd5' },'ステップ6 説明文') },
       { name:'英作文', k:'作', units:U('ステップ1 質問への答え','ステップ2 感想','ステップ3 意見','ステップ4 テーマ') },
       { name:'リスニング', k:'聞', units:U('リスニング ステップ1','リスニング ステップ2','リスニング ステップ3') } ] },
     { id:'jso', name:'社会', k:'社', note:'地理・歴史・公民', subjects:[
@@ -17759,6 +17759,26 @@ const RD4_LESSONS = [
   <section class="panel"><h3>読み方の コツ</h3>${rule('① 社会問題のスピーチは「知ったこと → おどろき → 行動 → よびかけ」の 流れ<br>② 理由は because のあとや、すぐ次の文に 書かれていることが多い<br>③ 最後の よびかけ（please 〜）に、話し手の いちばん伝えたいことが ある')}</section>` },
   ...RD4Z.map((Z,n)=>({ id:'4-6-'+(n+1), ...(n?{}:{ sec:'章末テスト（全訳）' }), t:Z.key.split('　')[1], sub:Z.key.split('　')[0]+' の全訳', test:true, plan:Array(6).fill('rd4z'+(n+1)), body:()=>`<section class="panel"><h3>英文を 通して読もう</h3><p>4-${n+1}のスピーチです。意味を考えながら、最後まで読もう。テストでは、この文の全訳の（　）に入る言葉を 6つ選びます。</p>${Z.en()}</section>` })),
 ];
+/* ===== 英語　読解 ステップ5 ものがたり文 ===== */
+const RD51 = `<div class="rds">
+<p>Long, long ago, an old man lived with his wife in a small village. He cut bamboo in the mountains every day. One day, he found a shining bamboo. When he cut it, he saw a very small girl in it. She was only about nine centimeters tall. The old man took her home, and he and his wife decided to raise her as their daughter. They named her Kaguya-hime.</p>
+<p>After that, the old man often found gold in the bamboo, and the family became rich. Kaguya-hime grew very fast. In only three months, she became a beautiful young woman. Many men wanted to marry <u>① her</u>. Kaguya-hime said to five of them, "I will marry the man who brings me the treasure I want." But the treasures were very difficult to find, and <u>② none of the men could bring the real ones</u>. Even the Emperor heard about her, and they wrote letters to each other for three years.</p>
+<p>One summer, Kaguya-hime often looked at the moon and cried. The old man asked her, "Why are you crying?" She answered, "I'm not from this world. I came from the moon. On the night of the next full moon, people from the moon will come to take me back." The old man and his wife were very sad. The Emperor sent ( ③ ) soldiers to protect her.</p>
+<p>On the night of the full moon, a bright light came down from the sky. The soldiers could not move. Kaguya-hime wrote a letter to the Emperor and left him some medicine ( ④ ) could make people live forever. Then she put on a special robe, forgot everything about this world, and went back to the moon.</p>
+<p>The Emperor was too sad to take the medicine. He ordered his men to burn it on the highest mountain in Japan. People say that is how Mt. Fuji got its name.</p>
+<p class="nt">（注）bamboo 竹　shining 光っている　raise 育てる　gold 金　marry 〜と結婚する　treasure 宝物　real 本物の　the Emperor 帝（みかど）　full moon 満月　soldier 兵士　protect 守る　medicine 薬　forever 永遠に　robe 衣　order 命じる</p></div>`;
+Object.assign(G, {
+  rd51a(){ return rdQS(RD51,"【問1】（ ③ ）に入る 最も適切な語は？<br><b>The Emperor sent ( ③ ) soldiers to protect her.</b>",'many',['much','a little','any'],'soldiers は 数えられる名詞の 複数形。','数えられる名詞の複数形の前で「たくさんの」は many。much と a little は 数えられない名詞に使う。',{ en:true }); },
+  rd51b(){ return rdQS(RD51,"【問2】（ ④ ）に入る 最も適切な語は？<br><b>… left him some medicine ( ④ ) could make people live forever.</b>",'that',['who','what','where'],'（ ④ ）のあとが medicine を くわしく説明している。medicine は 人？ 物？','物（medicine）を説明する 関係代名詞は that（または which）。who は 人に使う。make people live「人を生きさせる」。',{ en:true }); },
+  rd51c(){ return rdQS(RD51,"【問3】下線部② none of the men could bring the real ones の意味として 最も適切なものは？",'男性たちの だれも、本物（の宝物）を 持ってくることが できなかった。',['男性たちは みんな、本物の宝物を 持ってきた。','男性たちの 何人かは、本物の宝物を 持ってくることが できた。','男性たちは、宝物を 持ってくることを 断った。'],'none of 〜 は「〜のだれも…ない」。ones は 何の くり返し？','none of the men「男性たちのだれも〜ない」。the real ones の ones は treasures（宝物）のくり返し。'); },
+  rd51d(){ return rdQS(RD51,"【問4】かぐや姫が、月を見て 泣いていた理由として 最も適切なものは？",'次の満月の夜に、月から むかえが来て、月に 帰らなければならないから。',['帝からの 手紙が 来なくなったから。','おじいさんと おばあさんが 病気に なったから。','宝物を 持ってくる人が いなかったから。'],'第3段落の かぐや姫の 答えを 読もう。','On the night of the next full moon, people from the moon will come to take me back. とある。take 〜 back「〜を連れもどす」。'); },
+  rd51e(){ return rdQS(RD51,"【問5】本文の内容に 合っているものは？",'帝は 悲しみのあまり 薬を飲まず、日本でいちばん高い山で 燃やさせた。',['かぐや姫は、3年で 美しい女性に 成長した。','兵士たちは、月から来た人たちから かぐや姫を 守ることができた。','かぐや姫は、月に帰る前に おじいさんに 薬を残した。'],'選択肢を 1つずつ 本文と比べよう。','The Emperor was too sad to take the medicine. He ordered his men to burn it on the highest mountain in Japan. とある。成長は3か月、兵士は動けなかった、薬を残した相手は帝。'); },
+});
+const RD5_LESSONS = [
+  { id:'5-1', sec:'ものがたり文', t:'かぐや姫', sub:'過去形・関係代名詞・too 〜 to', plan:['rd51a','rd51b','rd51c','rd51d','rd51e'], body:()=>`<section class="panel"><h3>ものがたりを 読もう</h3><p>日本の昔話「かぐや姫（竹取物語）」を 英語で 読んでみよう。</p>${RD51}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['decide to 〜','〜しようと決める'],['name A B','AをBと名づける'],['the man who 〜','〜する男性'],['none of 〜','〜のだれも…ない'],['each other','おたがい'],['take 〜 back','〜を連れもどす'],['too 〜 to …','あまりに〜なので…できない'],['order 人 to 〜','人に〜するよう命じる']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① ものがたりは「いつ・だれが・何をした」を 段落ごとに つかむ<br>② 空所は、あとの名詞（数えられる？ 人？ 物？）が ヒントになる<br>③ 登場人物の 気持ちの理由は、その人の セリフ（" "）の中に あることが多い')}</section>` },
+];
 /* ===== 英語　読解 ステップ2 会話文 ===== */
 /* 会話の1行 [話し手, 英文, 訳] */
 const rdTalk = L => `<div class="rdt">${L.map(x=>`<p><b>${x[0]}</b><span>${x[1]}</span></p>`).join('')}</div>`;
@@ -18067,6 +18087,7 @@ const UNITS = {
   rd1:{ no:'読1', title:'ステップ1 資料問題', subject:'英語', course:'jen', subj:2, lessons:RD1_LESSONS, drill:'erd1' },
   rd3:{ no:'読3', title:'ステップ3 メール', subject:'英語', course:'jen', subj:2, lessons:RD3_LESSONS, drill:'erd3' },
   rd4:{ no:'読4', title:'ステップ4 スピーチ', subject:'英語', course:'jen', subj:2, lessons:RD4_LESSONS, drill:'erd4' },
+  rd5:{ no:'読5', title:'ステップ5 ものがたり文', subject:'英語', course:'jen', subj:2, lessons:RD5_LESSONS },
   rd2:{ no:'読2', title:'ステップ2 会話文', subject:'英語', course:'jen', subj:2, lessons:RD2_LESSONS, drill:'erd2' },
   m2c1:{ no:'1', title:'式の計算', subject:'数学', course:'j2', subj:0, lessons:M2C1_LESSONS, drill:'m2c1', cards:M23_CARDS.m2c1 },
   m2c2:{ no:'2', title:'連立方程式', subject:'数学', course:'j2', subj:0, lessons:M2C2_LESSONS, drill:'m2c2', cards:M23_CARDS.m2c2 },
