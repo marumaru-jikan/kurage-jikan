@@ -361,6 +361,10 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .rdm:last-child{margin-bottom:0}
 .rdm .mh{font-size:.9rem;line-height:1.45;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed #999}
 .rdm p{margin:0}
+.rds{border:1.5px solid #555;border-radius:3px;padding:14px 14px 10px;background:#fff;color:#1a1a1a;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1rem;line-height:1.7;text-align:left}
+.rds p{margin:0 0 8px;text-indent:1em}.rds u{text-underline-offset:4px}
+.rds .nt{text-indent:0;font-size:.82rem;line-height:1.5;color:#444;border-top:1px dashed #aaa;padding-top:6px;margin:8px 0 0}
+.rdd .rds{max-height:45vh;overflow:auto}
 .rdd .rdms{max-height:45vh;overflow:auto;background:var(--sunk);border-radius:12px;padding:10px}
 .rdj p{margin:0 0 8px;font-size:.95rem;line-height:1.7}
 .endmk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
@@ -1241,7 +1245,7 @@ const CATALOG = [
     { id:'jen', name:'英語', k:'英', note:'学年に関係なく、どこからでも', subjects:[
       { name:'英単語・英熟語', k:'単', units:U({ t:'英単語 ステップ1', ready:'ew1' },{ t:'英単語 ステップ2', ready:'ew2' },{ t:'英単語 ステップ3', ready:'ew3' },{ t:'英熟語', ready:'eid' },{ t:'動詞の不規則変化', ready:'irr' }) },
       { name:'文法', k:'文', units:U({ t:'be動詞', ready:'be' },{ t:'一般動詞', ready:'gv' },{ t:'名詞の複数形', ready:'pl' },{ t:'代名詞', ready:'pr' },{ t:'過去形', ready:'past' },{ t:'現在進行形', ready:'prg' },{ t:'過去進行形', ready:'pprg' },{ t:'未来', ready:'futr' },{ t:'現在・過去・未来', ready:'rv1', lab:'💧1' },{ t:'助動詞', ready:'aux' },{ t:'助動詞', ready:'rv2', lab:'💧2' },{ t:'命令文', ready:'imp' },{ t:'疑問詞', ready:'qw' },{ t:'接続詞', ready:'conj' },{ t:'前置詞', ready:'prep' },{ t:'接続詞・前置詞', ready:'rv3', lab:'💧3' },{ t:'There is ～. ／ There are ～.', ready:'there' },{ t:'不定詞', ready:'inf1' },{ t:'5文型', ready:'rv4' },{ t:'動名詞', ready:'ger' },{ t:'形容詞・副詞', ready:'adjv' },{ t:'比較', ready:'cpr' },{ t:'受動態', ready:'psv' },{ t:'現在完了', ready:'pf' },{ t:'現在完了進行形', ready:'pfp' },{ t:'分詞', ready:'ptp' },{ t:'関係代名詞', ready:'rel' },{ t:'分詞・関係代名詞', ready:'rv5', lab:'💧4' },{ t:'間接疑問文・付加疑問文', ready:'iq' },{ t:'原形不定詞', ready:'bi' },{ t:'仮定法', ready:'sj' }) },
-      { name:'読解', k:'読', units:U({ t:'ステップ1 資料問題', ready:'rd1' },{ t:'ステップ2 会話文', ready:'rd2' },{ t:'ステップ3 メール', ready:'rd3' },'ステップ4 スピーチ','ステップ5 ものがたり文','ステップ6 説明文') },
+      { name:'読解', k:'読', units:U({ t:'ステップ1 資料問題', ready:'rd1' },{ t:'ステップ2 会話文', ready:'rd2' },{ t:'ステップ3 メール', ready:'rd3' },{ t:'ステップ4 スピーチ', ready:'rd4' },'ステップ5 ものがたり文','ステップ6 説明文') },
       { name:'英作文', k:'作', units:U('ステップ1 質問への答え','ステップ2 感想','ステップ3 意見','ステップ4 テーマ') },
       { name:'リスニング', k:'聞', units:U('リスニング ステップ1','リスニング ステップ2','リスニング ステップ3') } ] },
     { id:'jso', name:'社会', k:'社', note:'地理・歴史・公民', subjects:[
@@ -17650,6 +17654,27 @@ const RD3_LESSONS = [
   <section class="panel"><h3>読み方の コツ</h3>${rule('① from 〜 to …（〜から…まで）で、期間と 日数を 確かめる<br>② the first day（1日目）と the other days（ほかの日）で、決まりが ちがうことに 注意<br>③ 持ち物は「持ってくるもの」と「持ってこなくてよいもの（don\'t need to）」を 分ける')}</section>` },
   ...RD3Z.map((Z,n)=>({ id:'3-6-'+(n+1), ...(n?{}:{ sec:'章末テスト（全訳）' }), t:Z.key.split('　')[1], sub:Z.key.split('　')[0]+' の全訳', test:true, plan:Array(6).fill('rd3z'+(n+1)), body:()=>`<section class="panel"><h3>英文を 通して読もう</h3><p>3-${n+1}のメールです。意味を考えながら、最後まで読もう。テストでは、この文の全訳の（　）に入る言葉を 6つ選びます。</p>${Z.en()}</section>` })),
 ];
+/* ===== 英語　読解 ステップ4 スピーチ ===== */
+const RD41 = `<div class="rds">
+<p>Hello, everyone. Today I'm going to talk about my junior high school life.</p>
+<p>When I entered junior high school, I joined the brass band. I wanted to play the trumpet, but I could not make a good sound at first. Other new members could play some songs after a month, but <u>① I could not play even one song</u>. I felt sad, and I sometimes thought about leaving the club.</p>
+<p>One day, Ms. Kimura, our music teacher, said to me, "Aoi, you look tired. What's wrong?" I told her about <u>② my problem</u>. She smiled and said, "When I was a junior high school student, I couldn't play well, either. You don't have to play perfectly now. Just practice a little every day, and listen to your sound carefully." After that, I practiced for twenty minutes every morning before class.</p>
+<p>In the summer, our band had a concert at the city hall. I had a short solo part in one song. Before the concert, my hands were shaking. Then Kenta, a third-year student, said to me, "③（ミスをすることを こわがる必要はないよ。） Enjoy the music!" Because of his words, I could play my part to the end. After the concert, many people clapped for us. I was very happy.</p>
+<p>Through these experiences, I learned <u>④ two important things</u>. First, we should not give up even when things are difficult. Second, kind words from others can give us power. Now I'm a second-year student, and we have some new members in our club. I want to help them like Ms. Kimura and Kenta helped me. Thank you for listening.</p>
+<p class="nt">（注）brass band 吹奏楽部　trumpet トランペット　sound 音　leave 〜 〜をやめる　perfectly 完ぺきに　solo part ソロのパート　shake ふるえる　clap 拍手する　experience 経験　give up あきらめる</p></div>`;
+const rdQS = (P,q,a,w,hint,exp,extra) => mq2(`${q}<details class="rdd"><summary>本文を見る</summary>${P}</details>`, '', a, w, hint, exp, { words:true, math:false, ...extra });
+Object.assign(G, {
+  rd41a(){ return rdQS(RD41,"【問1】次の文が 下線部①と ほぼ同じ内容に なるように、（　）に入るものは？<br><b>… I (　　　) play even one song.</b>",'was not able to',["didn't have to",'must not','was able to'],'could not 〜 は「〜できなかった」。同じ意味の 3語は？','could not ＝ was not able to（〜することができなかった）。don\'t have to は「〜する必要はない」、must not は「〜してはいけない」。',{ en:true }); },
+  rd41b(){ return rdQS(RD41,"【問2】下線部② my problem の内容として 最も適切なものは？",'トランペットで よい音が出せず、1曲も ふけないこと。',['先生に きびしく しかられたこと。','朝の練習に 参加する 時間がないこと。','ほかの部員と なかよく できないこと。'],'②より前の 第2段落を 読もう。','I could not make a good sound と I could not play even one song が あおいの なやみ。だから部活を やめようかと 考えていた。'); },
+  rd41c(){ return rdQS(RD41,"【問3】③の（　）内の日本文に 合う英文は？",'You don\'t have to be afraid of making mistakes.',['You must not be afraid of making mistakes.','You have to be afraid of making mistakes.','You will be afraid of making mistakes.'],'「〜する必要はない」を表す 表現は？','「〜する必要はない」は don\'t have to 〜。must not 〜 は「〜してはいけない」で 意味がちがう。be afraid of 〜ing「〜することをこわがる」。',{ en:true }); },
+  rd41d(){ return rdQS(RD41,"【問4】下線部④ two important things の内容として 最も適切なものは？",'難しいときも あきらめないこと と、人からの 親切な言葉が 力をくれること。',['毎朝 20分 練習すること と、自分の音を よく聞くこと。','ソロのパートを ひくこと と、多くの人に 拍手をもらうこと。','新しい部員を 手伝うこと と、先生に なやみを 話すこと。'],'④のすぐあとの First, 〜. Second, 〜. を 読もう。','First, we should not give up even when things are difficult. Second, kind words from others can give us power. の2つ。'); },
+  rd41e(){ return rdQS(RD41,"【問5】本文の内容に 合っているものは？","Kenta's words helped Aoi play her part to the end.",['Aoi could play some songs one month after she joined the club.','Ms. Kimura told Aoi to practice for a long time every night.','Aoi is a third-year student and has some new members in her club.'],'選択肢を 1つずつ 本文と比べよう。',"Because of his words, I could play my part to the end. とある。1か月後に曲をふけたのは ほかの部員。木村先生は「毎日 少しずつ」と言った。あおいは今 2年生。",{ en:true }); },
+});
+const RD4_LESSONS = [
+  { id:'4-1', sec:'スピーチ', t:'中学校生活', sub:'助動詞（can・have to・should）', plan:['rd41a','rd41b','rd41c','rd41d','rd41e'], body:()=>`<section class="panel"><h3>スピーチを 読もう</h3><p>中学2年生の あおい（Aoi）が、英語の授業で 自分の中学校生活について スピーチを しました。</p>${RD41}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['could not 〜','〜できなかった（＝ was not able to 〜）'],["don't have to 〜",'〜する必要はない'],['should not 〜','〜するべきではない'],['be afraid of 〜','〜をこわがる'],['because of 〜','〜のおかげで、〜のために'],['to the end','最後まで'],['through 〜','〜を通して']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① スピーチは「はじめ（話題）→ 経験 → 学んだこと」の 順に 進むことが多い<br>② my problem・two important things などは、前後の文に 具体的な 内容が ある<br>③ must not（〜してはいけない）と don\'t have to（〜する必要はない）を 区別する')}</section>` },
+];
 /* ===== 英語　読解 ステップ2 会話文 ===== */
 /* 会話の1行 [話し手, 英文, 訳] */
 const rdTalk = L => `<div class="rdt">${L.map(x=>`<p><b>${x[0]}</b><span>${x[1]}</span></p>`).join('')}</div>`;
@@ -17957,6 +17982,7 @@ const UNITS = {
   sj:{ no:'文27', title:'仮定法', subject:'英語', course:'jen', subj:1, lessons:SJ_LESSONS },
   rd1:{ no:'読1', title:'ステップ1 資料問題', subject:'英語', course:'jen', subj:2, lessons:RD1_LESSONS, drill:'erd1' },
   rd3:{ no:'読3', title:'ステップ3 メール', subject:'英語', course:'jen', subj:2, lessons:RD3_LESSONS, drill:'erd3' },
+  rd4:{ no:'読4', title:'ステップ4 スピーチ', subject:'英語', course:'jen', subj:2, lessons:RD4_LESSONS },
   rd2:{ no:'読2', title:'ステップ2 会話文', subject:'英語', course:'jen', subj:2, lessons:RD2_LESSONS, drill:'erd2' },
   m2c1:{ no:'1', title:'式の計算', subject:'数学', course:'j2', subj:0, lessons:M2C1_LESSONS, drill:'m2c1', cards:M23_CARDS.m2c1 },
   m2c2:{ no:'2', title:'連立方程式', subject:'数学', course:'j2', subj:0, lessons:M2C2_LESSONS, drill:'m2c2', cards:M23_CARDS.m2c2 },
