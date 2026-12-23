@@ -17447,10 +17447,37 @@ Object.assign(G, {
   rd21f(){ return rdQ(RD21,"【問6】次の問いに 英語で答えよう。<br><b>What does Emma's father make every Friday?</b>",'He makes curry.',['He make curry.','She makes curry.','He makes music.'],"Emma's father を 代名詞にすると？ 動詞の形にも 注意。",'My father … makes curry every Friday. とある。主語が He なので、動詞は makes。',{ en:true }); },
   rd21g(){ return rdQ(RD21,"【問7】本文の内容に 合っているものは？",'春斗は、家で母親といっしょに よくカレーを作っている。',['春斗は、クラスの多くの生徒と同じように スポーツをしている。','ジャックは音楽が好きで、エマといっしょに ピアノをひいている。','エマは春斗に、夕食の前に いっしょに音楽を演奏しようと言っている。'],'選択肢の内容を、本文と 1つずつ 比べよう。','I often make curry with my mother at home. とある。春斗はスポーツをしない。ジャックは楽器を演奏しない。音楽を演奏するのは「夕食のあと（After dinner）」。',{ viz:rdJa(RD21) }); },
 });
+const RD22 = [
+ ['Mio',"Last Saturday ①(be) Lucy's birthday. She likes Japanese things, so I ②(make) a small bag for her from my grandmother's old kimono, but....",'この前の土曜日はルーシーの誕生日だったの。彼女は日本のものが好きだから、祖母の古い着物で小さなバッグを作ってあげたんだけど……。',"Last Saturday was Lucy's birthday. She likes Japanese things, so I made a small bag for her from my grandmother's old kimono, but."],
+ ['Leo','［　　③　　］','何があったの？','What happened?'],
+ ['Mio',"She opened the box and said, “It's so beautiful!” But yesterday I visited her house and saw the bag on the wall of her room. She didn't use it. I was a little sad.",'彼女は箱を開けて「とてもきれい！」と言ってくれたの。でも昨日、彼女の家に行ったら、バッグが部屋の壁にかかっているのが見えたの。使っていなかったのよ。少し悲しかったわ。'],
+ ['Leo','<u>④Why (　　) (　　) sad?</u>','なぜ悲しかったの？','Why were you sad?'],
+ ['Mio',"We use bags to carry things. I wanted to see her with the bag at school. Maybe she didn't like it.",'バッグはものを運ぶために使うでしょう。学校で彼女がバッグを持っているところを見たかったの。気に入らなかったのかもしれない。'],
+ ['Leo',"I don't think so. In my family, we put important things on the wall because we want to see them every day. For Lucy, your bag is like a picture.",'ぼくはそうは思わないよ。ぼくの家族は、大切なものを壁にかざるんだ。毎日見たいからね。ルーシーにとって、きみのバッグは絵のようなものなんだよ。'],
+ ['Mio',"Really? I didn't know that.",'本当？ それは知らなかったわ。'],
+ ['Leo',"Oh, I ⑤(meet) Lucy at the library this morning. She talked about your bag. She said, “It is my treasure. I don't want to make it dirty.”",'そうだ、今朝、図書館でルーシーに会ったよ。きみのバッグのことを話していた。「私の宝物なの。汚したくないの」と言っていたよ。',"Oh, I met Lucy at the library this morning. She talked about your bag. She said, It is my treasure. I don't want to make it dirty."],
+ ['Mio',"I'm happy to hear that! But I also want to give her something for school.",'それを聞いてうれしい！ でも、学校で使えるものもあげたいな。'],
+ ['Leo','You still have some cloth from the kimono, right? If you make a small key ring with it and give it to her, she can use it every day.','着物の布はまだ残っているよね？ それで小さなキーホルダーを作ってあげたら、彼女は毎日使えるよ。'],
+ ['Mio',"Wow! <u>⑥Your idea</u> is great. I'll make one this weekend. Can you help me?",'わあ！ あなたのアイデアはすばらしいわ。今週末に作るね。手伝ってくれる？',"Wow! Your idea is great. I'll make one this weekend. Can you help me?"],
+ ['Leo','Of course! I want to make one, too.','もちろん！ ぼくも1つ作りたいな。'],
+];
+Object.assign(G, {
+  rd22a(){ return rdQ(RD22,"【問1①】（　）内の語を 適する形に しよう。<br><b>Last Saturday ①(be) Lucy's birthday.</b>",'was',['is','were','be'],'Last Saturday は「この前の土曜日」。いつの話？','過去のことで、主語は単数なので was。',{ en:true, words:false }); },
+  rd22b(){ return rdQ(RD22,"【問1②】（　）内の語を 適する形に しよう。<br><b>She likes Japanese things, so I ②(make) a small bag for her.</b>",'made',['maked','makes','making'],'誕生日に バッグを「作った」。不規則動詞だよ。','make の過去形は made（不規則動詞）。',{ en:true, words:false }); },
+  rd22c(){ return rdQ(RD22,"【問1⑤】（　）内の語を 適する形に しよう。<br><b>I ⑤(meet) Lucy at the library this morning.</b>",'met',['meeted','meets','meeting'],'今朝「会った」。不規則動詞だよ。','meet の過去形は met（不規則動詞）。',{ en:true, words:false }); },
+  rd22d(){ return rdQ(RD22,"【問2】③の［　］に 入る文は？",'What happened?',['Whose birthday was it?','How much was it?','Why are you happy?'],'美緒は but.... と 言いよどんでいる。このあと、美緒は 何を話している？','but.... と言いよどんだ美緒に「何があったの？」とたずねている。このあと美緒が、そのときのことを話している。',{ en:true }); },
+  rd22e(){ return rdQ(RD22,"【問3】下線部④が「あなたはなぜ悲しかったのですか」という意味になるように しよう。<br><b>Why (　　) (　　) sad?</b>",'were you',['did you','are you','was you'],'sad は「悲しい」という形容詞。be動詞？ 一般動詞？','sad は形容詞なので be動詞を使う。主語が you で過去の文なので were you。',{ en:true, words:false }); },
+  rd22f(){ return rdQ(RD22,"【問4】下線部⑥ <b>Your idea</b> の内容は？",'残っている着物の布で 小さなキーホルダーを作り、ルーシーにあげること',['バッグをもう1つ作り、ルーシーの部屋の壁に かざること','着物の布を ルーシーにあげて、キーホルダーを作ってもらうこと','新しいキーホルダーを買って、バッグに つけること'],'すぐ前の レオの言葉 If you make 〜 を 読もう。','If you make a small key ring with it and give it to her … とある。it は残っている着物の布。'); },
+  rd22g(){ return rdQ(RD22,"【問5(1)】次の問いに 英語で答えよう。<br><b>What did Mio make for Lucy's birthday?</b>",'She made a small bag.',['She makes a small bag.','She made a key ring.','She did a small bag.'],'did でたずねられているので、答えの動詞も 過去形に。','I made a small bag for her とある。キーホルダーは、これから作るもの。',{ en:true }); },
+  rd22h(){ return rdQ(RD22,"【問5(2)】次の問いに 英語で答えよう。<br><b>Who met Lucy at the library this morning?</b>",'Leo did.',['Mio did.','Yes, he did.','Leo was.'],'⑤の文を 言ったのは だれ？','⑤の文を言ったのは Leo。Who が主語の疑問文には「主語＋did.」で答える。',{ en:true, viz:rdJa(RD22) }); },
+});
 const RD2_LESSONS = [
   { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21,true)}<p class="small muted">🔊を押すと、①②④に答えが入った英文が流れます。先に自分で考えてから聞いてみよう。</p></section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① だれが 話しているかを 確かめる<br>② it や them が出てきたら、前の文から 指すものを さがす<br>③ 質問の文の すぐあとに、答えが ある')}</section>` },
+  { id:'2-2', t:'プレゼント', sub:'過去形の会話', plan:['rd22a','rd22b','rd22c','rd22d','rd22e','rd22f','rd22g','rd22h'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>カナダに留学中の 美緒（Mio）が、友達の ルーシー（Lucy）に プレゼントを贈ったときのことを、クラスメートの レオ（Leo）に 話しています。</p>${rdTalk(RD22,true)}<p class="small muted">🔊を押すと、①〜⑤に答えが入った英文が流れます。先に自分で考えてから聞いてみよう。</p></section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['carry','〜を運ぶ'],['treasure','宝物'],['dirty','汚れた'],['cloth','布'],['key ring','キーホルダー'],['Maybe 〜.','〜かもしれない。'],["I don't think so.",'そうは思いません。']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① last 〜・yesterday・this morning など、いつの話かを 確かめる<br>② 空所は、すぐ前と すぐあとの 文から 考える<br>③ Your idea の内容は、相手が 直前に言ったことから さがす')}</section>` },
 ];
 
 const UNITS = {
