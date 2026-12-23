@@ -17976,6 +17976,20 @@ WRP_LESSONS.push(
   <h4>別の解答例</h4><div class="wrm"><p>Our town has a fireworks show. The fireworks are very beautiful. Would you like to come? I <u>want</u> to watch them <u>together</u> with you.</p></div>
   ${rule('want 人 to 〜「人に〜してほしい」も 招待で 使える 形。I want you to come.「あなたに来てほしい」。')}</section>`)}</section>` }
 );
+/* 1-5 お知らせ：吹奏楽部 定期演奏会 */
+const WR5CARD = (body) => `<div class="wrcard"><div class="ttl">Brass Band Concert</div><p style="text-align:center;margin:4px 0 8px">・Date: Sunday, March 15<br>・Time: 1:30 p.m. ～ 3:30 p.m.<br>・Place: Minami City Hall<br>・Free</p><p>To all students and people in our town,</p>${body}<p>Minami Junior High School Brass Band</p></div>`;
+WRP_LESSONS.push(
+  { id:'1-5', t:'お知らせ', sub:'吹奏楽部の定期演奏会', plan:[], body:()=>`<section class="panel"><h3>問題</h3><div class="wrcond">あなたは 吹奏楽部の 部員です。毎年 3月に 行われる「定期演奏会」の お知らせを、学校の 生徒や 町の人に 向けて 英語で 書くことに なりました。【指示】に したがって、お知らせの 本文を 書きなさい。<br><b>【指示】</b><br>・来てほしい 気持ちを 表す 英文を ふくめて、<b>4文以上</b>で、まとまりのある 内容に すること。<br>・<b>practice</b> と <b>enjoy</b> の 2つの 語を 必ず 使うこと。ただし、必要なら 適する形に かえて かまわない。<br>・お知らせに 書かれている <b>日付・時間・場所</b>、無料であることは 英文に ふくめないこと。</div>${WR5CARD('<div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>')}</section>
+  <section class="panel"><h3>ヒント：お知らせで 使える表現</h3>${kmTbl([['We will have 〜.','〜を 行います。'],['We will play 〜.','〜を 演奏します。'],['We have practiced 〜 for …','…の間 〜を 練習してきました。'],['You can enjoy 〜.','〜を 楽しめます。'],['Please come and 〜!','ぜひ 来て 〜してください！']],['英語','意味'])}
+  ${rule('メモの 例：演奏会がある → どんな曲を 演奏するか → がんばって 練習してきた → 来て 楽しんでほしい<br>practice は「練習してきた」なら have practiced、「毎日練習した」なら practiced に かえて使える。')}</section>
+  <section class="panel"><h3>書いてみよう</h3>${wrWrite('<p>To all students and people in our town,</p>','15〜35',['4文以上 書いた','practice と enjoy を 使った','日付・時間・場所・無料 を 書いていない','来てほしい 気持ちを 書いた'])}
+  ${wrReveal(`<section class="panel" style="margin:0"><h3>模範解答</h3>${WR5CARD('<p>Our brass band will have a concert. We will play ten songs, such as popular Japanese songs and movie music. We have <u>practiced</u> very hard for this concert. Please come and <u>enjoy</u> our music!</p>')}
+  <p class="small muted">4文／practice（practiced）・enjoy を使用／日付・時間・場所・無料は ふくめていない</p>
+  <h4>別の解答例</h4><div class="wrm"><p>This is the last concert for the third-year students. We <u>practiced</u> every day after school. You can <u>enjoy</u> many kinds of music. Please come with your family and friends.</p></div>
+  <h4>採点の ポイント</h4>${kmTbl([['文の数','4文以上 あるか（ピリオド・！の数で 数える）'],['必ず使う語','practice と enjoy が 入っているか（practiced なども OK）'],['書かない 情報','日付・時間・場所・Free を 書いていないか'],['まとまり','「演奏会がある → 内容 → 練習 → 来てほしい」と つながっているか']],['見るところ','チェック'])}
+  ${rule('「ぜひ来てください」は Please come! だけでも OK。Please come and enjoy 〜! と つなげると 指示の 語も 使えて 一石二鳥。')}</section>`)}</section>` }
+);
+
 
 
 
