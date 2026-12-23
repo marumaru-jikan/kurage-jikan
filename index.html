@@ -17470,6 +17470,30 @@ Object.assign(G, {
   rd22g(){ return rdQ(RD22,"【問5(1)】次の問いに 英語で答えよう。<br><b>What did Mio make for Lucy's birthday?</b>",'She made a small bag.',['She makes a small bag.','She made a key ring.','She did a small bag.'],'did でたずねられているので、答えの動詞も 過去形に。','I made a small bag for her とある。キーホルダーは、これから作るもの。',{ en:true }); },
   rd22h(){ return rdQ(RD22,"【問5(2)】次の問いに 英語で答えよう。<br><b>Who met Lucy at the library this morning?</b>",'Leo did.',['Mio did.','Yes, he did.','Leo was.'],'⑤の文を 言ったのは だれ？','⑤の文を言ったのは Leo。Who が主語の疑問文には「主語＋did.」で答える。',{ en:true, viz:rdJa(RD22) }); },
 });
+const RD23 = [
+ ['Ms. Mori','Anna, ①(are / what flowers / looking for / you)?','アンナ、どんな花をさがしているのですか。'],
+ ['Anna',"I'm looking for big, red ones. Oh, look! Those students are ②(cut) the stems in the water. Why are they doing that?",'大きくて赤い花をさがしています。あ、見てください！ あの生徒たちは水の中で茎を切っています。なぜそうしているのですか。'],
+ ['Ms. Mori','If we cut the stems in the water, the flowers can drink water well. So they live longer.','水の中で茎を切ると、花が水をよく吸うことができます。だから、より長もちするのです。'],
+ ['Anna',"I see. I'll do that, too.",'なるほど。私もそうします。'],
+ ['Anna（20分後）',"Ms. Mori, I'm finished! I used twenty flowers. How is it?",'森先生、できました！ 花を20本使いました。どうですか。'],
+ ['Ms. Mori',"It's bright and pretty! Now, look at my ikebana. I'm using only three flowers.",'明るくて、きれいですね！ では、私の生け花を見てください。私は花を3本だけ使っています。'],
+ ['Anna','There is a lot of space between the flowers. Are you going to put more flowers there?','花と花の間に、たくさんの空間がありますね。そこにもっと花を入れるつもりですか。'],
+ ['Ms. Mori',"No, I'm not. In ikebana, space is important, too. If there are too many flowers, ［　　③　　］. But when there is some space, the shape of each flower looks beautiful.",'いいえ。生け花では、空間も大切なのです。花が多すぎると、それぞれの花がよく見えません。でも、空間があると、それぞれの花の形が美しく見えます。'],
+ ['Anna',"That's interesting! In my country, we usually put many flowers in a vase. I didn't think about space. Oh, one of your flowers is still a bud. Why did you choose it?",'おもしろいですね！ 私の国では、ふつう花びんにたくさんの花を入れます。空間のことは考えませんでした。あ、先生の花の1つは、まだつぼみですね。なぜそれを選んだのですか。'],
+ ['Ms. Mori','Good question! It will open in a few days. Then my ikebana will look different. We can enjoy the change every day.','よい質問ですね！ それは数日後に開きます。すると、私の生け花はちがって見えるでしょう。毎日、変化を楽しむことができるのです。'],
+ ['Anna','So your ikebana is changing little by little!','では、先生の生け花は、少しずつ変わっているのですね！'],
+ ['Ms. Mori',"That's right. Flowers are living things, so they are a little different every day.",'そのとおりです。花は生き物なので、毎日少しずつちがいます。'],
+ ['Anna',"That's wonderful! I'll take away some flowers and make some space. I want to use a bud, too.",'すばらしいですね！ 花をいくつか取り除いて、空間を作ります。つぼみも使いたいです。'],
+ ['Ms. Mori','Great! Then you can enjoy your ikebana today and tomorrow.','いいですね！ そうすれば、今日も明日も、あなたの生け花を楽しめますよ。'],
+];
+Object.assign(G, {
+  rd23a(){ return rdQ(RD23,"【問1】①の（　）内の語（句）を 意味が通るように 並べかえよう。<br><b>Anna, (are / what flowers / looking for / you)?</b>",'what flowers are you looking for',['what flowers you are looking for','what flowers looking for are you','are you what flowers looking for'],"アンナは I'm looking for big, red ones. と答えている。",'「what＋名詞」のあとに、現在進行形の疑問文「are＋主語＋〜ing」が続く。look for 〜 で「〜をさがす」。',{ en:true }); },
+  rd23b(){ return rdQ(RD23,"【問2】②の（　）内の語を 適する形に しよう。<br><b>Those students are ②(cut) the stems in the water.</b>",'cutting',['cuting','cuts','cut'],'直前に are がある。「〜しているところ」の文だよ。','are があるので現在進行形。cut は t を重ねて cutting。',{ en:true, words:false }); },
+  rd23c(){ return rdQ(RD23,"【問3】③の［　］に 入るものは？<br><b>If there are too many flowers, ［　③　］.</b>",'we cannot see each flower well',['they can drink water well','we can enjoy the space','they will be buds again'],'次の文は But（しかし）で 始まっている。反対の内容を 考えよう。','「花が多すぎると、それぞれの花がよく見えない」。次の「でも、空間があると、それぞれの花の形が美しく見える」と反対の内容になる。',{ en:true }); },
+  rd23d(){ return rdQ(RD23,"【問4(1)】次の問いに 英語で答えよう。<br><b>Did Anna use twenty flowers?</b>",'Yes, she did.',["No, she didn't.",'Yes, she was.','Yes, she does.'],'アンナの「できました！」の あとの文を 読もう。','I used twenty flowers. とある。Did 〜? には did を使って答える。',{ en:true }); },
+  rd23e(){ return rdQ(RD23,"【問4(2)】次の問いに 英語で答えよう。<br><b>What will the bud do in a few days?</b>",'It will open.',['It opened.','It will drink water.','She will open it.'],'bud は「つぼみ」。森先生が つぼみを選んだ 理由を 読もう。','It will open in a few days. とある。the bud は it で受け、will を使って答える。',{ en:true }); },
+  rd23f(){ return rdQ(RD23,"【問5】本文の内容に 合っているものは？",'アンナは、花を減らして空間を作り、つぼみも使いたいと思っている。',['水の中で茎を切ると、花の色が明るくなる。','森先生は、花と花の間の空間に、あとから花を加えるつもりである。','アンナの国では、ふつう花びんに少しの花だけを入れる。'],'選択肢の内容を、本文と 1つずつ 比べよう。',"I'll take away some flowers and make some space. I want to use a bud, too. とある。水の中で茎を切るのは、花が水をよく吸って長もちするから。森先生は花を加えるつもりはない。アンナの国では、ふつうたくさんの花を入れる。",{ viz:rdJa(RD23) }); },
+});
 const RD2_LESSONS = [
   { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
@@ -17477,6 +17501,9 @@ const RD2_LESSONS = [
   { id:'2-2', t:'プレゼント', sub:'過去形の会話', plan:['rd22a','rd22b','rd22c','rd22d','rd22e','rd22f','rd22g','rd22h'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>カナダに留学中の 美緒（Mio）が、友達の ルーシー（Lucy）に プレゼントを贈ったときのことを、クラスメートの レオ（Leo）に 話しています。</p>${rdTalk(RD22)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['carry','〜を運ぶ'],['treasure','宝物'],['dirty','汚れた'],['cloth','布'],['key ring','キーホルダー'],['Maybe 〜.','〜かもしれない。'],["I don't think so.",'そうは思いません。']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① last 〜・yesterday・this morning など、いつの話かを 確かめる<br>② 空所は、すぐ前と すぐあとの 文から 考える<br>③ Your idea の内容は、相手が 直前に言ったことから さがす')}</section>` },
+  { id:'2-3', t:'生け花', sub:'進行形の会話', plan:['rd23a','rd23b','rd23c','rd23d','rd23e','rd23f'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>留学生の アンナ（Anna）が、森先生（Ms. Mori）の教室で 生け花（ikebana）の体験を しています。</p>${rdTalk(RD23)}</section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['stem','茎'],['space','空間'],['shape','形'],['vase','花びん'],['bud','つぼみ'],['little by little','少しずつ'],['living thing','生き物'],['take away 〜','〜を取り除く']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① 質問の文は、答えの文と 合わせて 考える<br>② be動詞のあとの動詞は「〜ing（〜している）」を 考える<br>③ But の前とあとは、反対の内容に なることが 多い')}</section>` },
 ];
 
 const UNITS = {
