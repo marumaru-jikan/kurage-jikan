@@ -123,7 +123,7 @@ async function load(){
     if (data.error) throw new Error(data.error === 'key' ? '先生キーがちがいます' : data.error);
     ROWS = (data.rows || []).map(r => Object.assign(r, { t: new Date(r.at).getTime(), score: Number(r.score)||0, total: Number(r.total)||0, sec: Number(r.sec)||0 })).filter(r => r.code && !isNaN(r.t)).sort((a,b) => b.t - a.t);
     if ($('remember').checked) localStorage.setItem(LS, JSON.stringify({ url, key })); else localStorage.removeItem(LS);
-    $('msg').textContent = ROWS.length + '件の記録を読みこみました（' + fmtD(Date.now()) + '）';
+    $('msg').textContent = (data.teacher ? data.teacher + '　' : '') + ROWS.length + '件の記録を読みこみました（' + fmtD(Date.now()) + '）';
     const schools = [...new Set(ROWS.map(r => r.school).filter(Boolean))].sort();
     $('school').innerHTML = '<option value="">すべての学校</option>' + schools.map(s => `<option value="${esc(s)}">学校 ${esc(s)}</option>`).join('');
     $('dash').classList.remove('hide');

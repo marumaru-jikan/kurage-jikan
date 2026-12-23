@@ -4,13 +4,16 @@
  * ・生徒のアプリから届いた記録を「記録」シートに1行ずつ追加します（doPost）
  * ・先生用ページ（teacher.html）から、先生キーを付けて記録を読み出します（doGet）
  *
- * 先生キーは「プロジェクトの設定」→「スクリプト プロパティ」に
- *   プロパティ名：TEACHER_KEYS
- *   値　　　　　：キー:学校の記号 をカンマ区切りで（* はすべての学校。2校以上は記号を続けて書く）
- *   例　　　　　：nagi-admin:*, toyosaka2027:A, minami-chu:BC
- * のように登録します。
+ * だれがどの生徒を見られるかは「先生」シートで決めます（最初に setup を実行すると作られます）。
+ *   A列 先生キー　　　：先生用ページで入れる合言葉（先生ごとにちがうものを）
+ *   B列 先生の名前　　：先生用ページに表示されます
+ *   C列 見られる生徒　：学校の記号（例 A）か生徒番号（例 A101）を、スペースかカンマで区切って並べる。* はすべて
+ *   D列 見られない生徒：C列のうち、見せたくない生徒番号（例 B205）
+ *   例）A先生 → C列「A101 B205」　　D先生 → C列「B」、D列「B205」
  */
 const SHEET = '記録';
+const TSHEET = '先生';
+const THEAD = ['先生キー', '先生の名前', '見られる生徒（学校の記号・生徒番号）', '見られない生徒（生徒番号）'];
 const HEAD = ['日時', '生徒番号', '呼び名', '学校', '教科', '単元', 'しずく', 'タイトル', '種類', '正答', '問題数', '正答率', '時間(秒)'];
 
 function sheet_() {
@@ -52,33 +55,57 @@ function doPost(e) {
   }
 }
 
-/* 先生用ページに記録を返す（先生キーで、見られる学校をしぼる） */
+/* 先生用ページに記録を返す（先生キーで、見られる生徒をしぼる） */
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  const allow = allowedSchools_(String(p.key || ''));
-  if (!allow) return json_({ error: 'key' });
+  const t = teacher_(String(p.key || ''));
+  if (!t) return json_({ error: 'key' });
   const values = sheet_().getDataRange().getValues();
   values.shift();
   const rows = values
-    .filter(r => r[1] && (allow === '*' || allow.indexOf(String(r[3])) >= 0))
+    .filter(r => r[1] && canSee_(t, String(r[1]).toUpperCase()))
     .map(r => ({
       at: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
       code: r[1], name: r[2], school: r[3], subject: r[4], unit: r[5], lesson: r[6], title: r[7],
       kind: r[8], score: r[9], total: r[10], pct: r[11], sec: r[12]
     }));
-  return json_({ rows: rows, schools: allow });
+  return json_({ rows: rows, teacher: t.name });
 }
 
-function allowedSchools_(key) {
+/* 「先生」シートから、キーに合う先生をさがす */
+function teacher_(key) {
+  key = key.trim();
   if (!key) return null;
-  const conf = PropertiesService.getScriptProperties().getProperty('TEACHER_KEYS') || '';
-  for (const pair of conf.split(',')) {
-    const i = pair.indexOf(':');
-    if (i < 0) continue;
-    const k = pair.slice(0, i).trim(), v = pair.slice(i + 1).trim().toUpperCase();
-    if (k && k === key) return v === '*' ? '*' : v.replace(/[^A-Z]/g, '').split('');
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TSHEET);
+  if (!sh) return null;
+  const list = sh.getDataRange().getValues().slice(1);
+  for (const r of list) {
+    if (String(r[0]).trim() && String(r[0]).trim() === key) {
+      return { name: String(r[1] || ''), allow: tokens_(r[2]), deny: tokens_(r[3]) };
+    }
   }
   return null;
+}
+function tokens_(v) { return String(v || '').toUpperCase().split(/[\s,、，・\/]+/).filter(Boolean); }
+
+/* 見られる生徒かどうか（学校の記号＝生徒番号の1文字目、または生徒番号そのもの） */
+function canSee_(t, code) {
+  if (t.deny.indexOf(code) >= 0) return false;
+  return t.allow.some(a => a === '*' || a === code || (a.length === 1 && code.charAt(0) === a));
+}
+
+/* 最初に1回だけ実行：「記録」「先生」シートを作ります */
+function setup() {
+  sheet_();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss.getSheetByName(TSHEET)) {
+    const sh = ss.insertSheet(TSHEET);
+    sh.appendRow(THEAD);
+    sh.appendRow(['（ここに管理者のキー）', '管理者', '*', '']);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, THEAD.length).setFontWeight('bold').setBackground('#D3E8F3');
+    sh.setColumnWidths(1, 4, 220);
+  }
 }
 
 function json_(o) {
