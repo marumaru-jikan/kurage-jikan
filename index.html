@@ -344,6 +344,7 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .rdt p{margin:0;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1.05rem;font-weight:400;line-height:1.7}
 .rdt b{display:block;font-size:.82rem;color:var(--teal)}
 .rdt u{text-underline-offset:4px}
+.rdte{font-family:Andika,"BIZ UDPGothic",sans-serif;font-weight:400;font-size:1.2rem;line-height:1.6}
 .rdd{margin-top:12px;text-align:left}
 .rdd summary{cursor:pointer;font-size:.95rem;font-weight:700;color:var(--accent-ink);padding:6px 0}
 .rdd .rdt{max-height:45vh;overflow:auto;background:var(--sunk);border-radius:12px;padding:12px}
@@ -17544,6 +17545,46 @@ Object.assign(G, {
   rd25e(){ return rdQ(RD25,"【問5(1)】本文の内容に 合っているものは？",'オリバーは、カナダで 日本語を学んだことがある。',['オリバーは、サッカー部に入る前から「ぶち」の意味を知っていた。','サッカー部の少年は、オリバーに対して 怒っていた。','オリバーが広島弁を使うと、部員は話しかけてくれなくなった。'],'オリバーの サッカー部の話を 読み返そう。',"I learned Japanese in Canada とある。「ぶち」は知らなかった。少年は怒っていたのではなく「とても速い」とほめていた。広島弁を使うと、たくさんの部員が話しかけてくれるようになった。"); },
   rd25f(){ return rdQ(RD25,"【問5(2)】本文の内容に 合っているものは？",'ひなの祖父は、職場の人に 自分の言葉をほめられたことがある。',['ひなは、ふだんから 広島弁をよく使っている。','ひなの祖父は、東京で 広島弁を笑われた。','ひなの祖父は、日曜日に 東京へ行く予定である。'],'「思ったこと」と「実際に起きたこと」を 分けて 読もう。',"会社の人に Your words are warm. I like them. と言われている。笑われると思っていただけで、笑われたとは書かれていない。ひなは広島弁をあまり使わない。日曜日に行くのは公民館。",{ viz:rdJa(RD25) }); },
 });
+/* 章末テスト：日本語訳の穴埋め [英文, 訳（□が空所）, 答え, まちがい, ヒント・ポイント] */
+const RDT = {
+ '2-1　ホームステイ先での自己紹介':[
+  ['We can see a lot of stars at night.','夜には □ が見えます。','たくさんの星',['美しい山','大きな月','多くの人'],'a lot of 〜「たくさんの〜」'],
+  ["Many students in my class play sports, but I'm not one of them.",'クラスの多くの生徒はスポーツをしますが、ぼくは □。','その1人ではありません',['その1人です','スポーツが好きではありません','1人でスポーツをします'],'one of them「彼らのうちの1人」'],
+  ['But he does not play any instruments.','でも、彼は楽器を □ の。','1つも演奏しない',['1つだけ演奏する','たくさん演奏する','上手に演奏する'],'not 〜 any …「1つも〜ない」'],
+  ["It is a picture of the sea near my grandmother's house.",'□ の写真です。','祖母の家の近くの海',['海の近くにある祖母の家','祖母と行った遠くの海','祖母の部屋にある海の絵'],'near 以下が the sea を 後ろから説明している'],
+  ['My father is a good cook, and he makes curry every Friday.','父は □ で、毎週金曜日にカレーを作るの。','料理が上手',['食べるのが好き','よい本が好き','仕事が得意'],'a good cook「料理が上手な人」'],
+  ["After dinner, let's play music together.",'□、いっしょに音楽を演奏しましょう。','夕食のあと',['夕食の前に','夕食を食べながら','昼食のあと'],'after 〜「〜のあとに」'] ],
+ '2-2　プレゼント':[
+  ["Last Saturday was Lucy's birthday.",'□ はルーシーの誕生日だったの。','この前の土曜日',['次の土曜日','毎週土曜日','この前の日曜日'],'last 〜「この前の〜」'],
+  ["I made a small bag for her from my grandmother's old kimono.",'祖母の □ で、小さなバッグを作ってあげたの。','古い着物',['新しい着物','小さな着物','古いバッグ'],'old「古い」'],
+  ['I was a little sad.','□ わ。','少し悲しかった',['とても悲しかった','少しうれしかった','少しも悲しくなかった'],'a little「少し」'],
+  ['We put important things on the wall because we want to see them every day.','ぼくたちは、大切なものを壁にかざるんだ。□ からね。','毎日見たい',['毎日使いたい','一度だけ見たい','だれにも見せたくない'],'want to 〜「〜したい」'],
+  ['For Lucy, your bag is like a picture.','ルーシーにとって、きみのバッグは □ なんだよ。','絵のようなもの',['絵が好きな人のもの','絵をかくためのもの','絵よりも大きいもの'],'この like は「〜のような」。「好き」ではない'],
+  ["I don't want to make it dirty.",'それを □ の。','汚したくない',['洗いたくない','作りたくない','なくしたくない'],'make it dirty「それを汚れた状態にする」'] ],
+ '2-3　生け花':[
+  ['What flowers are you looking for?','どんな花を □ のですか。','さがしている',['育てている','ながめている','えらんだ'],'look for 〜「〜をさがす」'],
+  ['Those students are cutting the stems in the water.','あの生徒たちは、水の中で □。','茎を切っています',['茎を切りました','花を洗っています','葉を切っています'],'are cutting は現在進行形「〜している」。stem「茎」'],
+  ['If there are too many flowers, we cannot see each flower well.','□、それぞれの花がよく見えません。','花が多すぎると',['花が少なすぎると','花が大きすぎると','花が古すぎると'],'too many「多すぎる」'],
+  ['It will open in a few days.','それは □ 開きます。','数日後に',['数日前に','数週間後に','毎日'],'in a few days「数日後に」'],
+  ['So your ikebana is changing little by little!','では、先生の生け花は、□ のですね！','少しずつ変わっている',['少しも変わらない','急に変わった','だんだん小さくなっている'],'little by little「少しずつ」'],
+  ["I'll take away some flowers and make some space.",'花をいくつか □、空間を作ります。','取り除いて',['加えて','水に入れて','買ってきて'],'take away 〜「〜を取り除く」'] ],
+ '2-4　空港へ向かうバス':[
+  ["I'm going to stay in America for a year.",'アメリカに □ だよ。','1年間いる予定',['1か月間いる予定','1年後に行く予定','1年に1回行く予定'],'be going to 〜「〜する予定だ」、for a year「1年間」'],
+  ['Everyone in our class will miss you.','クラスのみんなが、あなたが □ よ。','いなくてさびしく思う',['来るのを楽しみにする','道に迷うのを心配する','帰ってきて喜ぶ'],'miss 〜「〜がいなくてさびしく思う」'],
+  ['We can teach each other.','ぼくたちは □ よ。','おたがいに教え合える',['ほかの人に教えてもらえる','いっしょに先生になれる','1人で勉強できる'],'each other「おたがい（に）」'],
+  ['I learned to make miso soup from my grandmother.','祖母から □ んだ。','みそ汁の作り方を習った',['みそ汁を作ってもらった','みそ汁の材料をもらった','みそ汁の話を聞いた'],'learn to 〜「〜できるように習う」'],
+  ['Everyone in our class wrote a message in it.','クラスのみんなが、その中に □ の。','メッセージを書いた',['名前だけを書いた','絵をかいた','写真をはった'],'wrote は write の過去形'],
+  ["I'm looking forward to that.",'それを □ ね。','楽しみにしている',['さがしている','心配している','前から見ている'],'look forward to 〜「〜を楽しみにする」'] ],
+ '2-5　夕食':[
+  ['Could you pass me the soy sauce, please?','しょうゆを □。','取ってくださいませんか',['取ってもいいですか','取りましょうか','取ることができましたか'],'Could you 〜?「〜してくださいませんか」'],
+  ['People in each area have their own words.','□ が、自分たちの言葉をもっている。','それぞれの地域の人',['すべての国の人','となりの町の人','昔の時代の人'],'each area「それぞれの地域」'],
+  ['Many members started to talk to me.','たくさんの部員が、ぼくに □ んだ。','話しかけてくれるようになった',['話しかけてくれなくなった','話すのをやめてほしいと言った','話を聞かせてほしいと言った'],'start to 〜「〜し始める」'],
+  ['People from other areas may not understand it.','ほかの地域の人には □。','通じないかもしれない',['必ず通じる','通じるにちがいない','通じてはいけない'],'may not 〜「〜ないかもしれない」'],
+  ['I thought people would laugh at my <i>Hiroshima-ben</i>.','広島弁を □ んだ。','笑われると思った',['ほめられると思った','笑ってほしかった','笑われたことがなかった'],'laugh at 〜「〜を（ばかにして）笑う」'],
+  ['You should use your dialect more.','もっと自分の方言を □ よ。','使うべきだ',['使うかもしれない','使ってはいけない','使うつもりだ'],'should 〜「〜するべきだ」'] ],
+};
+const rdtQ = i => { const k=Object.keys(RDT)[i], [e,j,a,w,h]=kaPick(RDT[k]); return mq2(`<span class="small muted">${k}</span><br>日本語訳の（　）に 入る言葉は？<br><b class="rdte">${e}</b><br>${j.replace('□','（　　　）')}`, '', a, w, h, `${j.replace('□',`<b>${a}</b>`)}<br>${h}`, { words:true, math:false }); };
+Object.assign(G, { rdt1(){ return rdtQ(0); }, rdt2(){ return rdtQ(1); }, rdt3(){ return rdtQ(2); }, rdt4(){ return rdtQ(3); }, rdt5(){ return rdtQ(4); } });
 const RD2_LESSONS = [
   { id:'2-1', sec:'会話文', t:'ホームステイ先での自己紹介', sub:'be動詞・一般動詞の会話', plan:['rd21a','rd21b','rd21c','rd21d','rd21e','rd21f','rd21g'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>中学生の春斗（Haruto）が、オーストラリアでの ホームステイの初日に、ホストファミリーの エマ（Emma）と 話しています。</p>${rdTalk(RD21)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['instrument','楽器'],['bathroom','浴室'],['wall','壁'],['free time','ひまな時間'],['Here you are.','はい、どうぞ。'],["I'm glad to hear that.",'それを聞いてうれしいです。']],['英語','意味'])}</section>
@@ -17560,6 +17601,7 @@ const RD2_LESSONS = [
   { id:'2-5', t:'夕食', sub:'助動詞の会話', plan:['rd25a','rd25b','rd25c','rd25d','rd25e','rd25f'], body:()=>`<section class="panel"><h3>会話文を 読もう</h3><p>広島に住む 中学生の ひな（Hina）、カナダからの留学生の オリバー（Oliver）、ひなの 母と祖父が、夕食を食べながら 話しています。</p>${rdTalk(RD25)}</section>
   <section class="panel"><h3>語句</h3>${kmTbl([['soy sauce','しょうゆ'],['area','地域'],['angry','怒って'],['member','部員'],['feeling','気持ち'],['laugh at 〜','〜を（ばかにして）笑う'],['agree with 〜','〜に賛成する'],['community center','公民館']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① Could you 〜? は お願い、Would you like to 〜? は さそい<br>② 知らない単語は、前後の文から 意味を 考える<br>③ I thought 〜（〜と思った）は、実際に起きたこととは 限らない')}</section>` },
+  { id:'2-6', sec:'章末テスト', t:'章末テスト', sub:'日本語訳の穴埋め', test:true, plan:['rdt1','rdt1','rdt2','rdt2','rdt3','rdt3','rdt4','rdt4','rdt5','rdt5'], body:()=>`<section class="panel"><h3>ステップ2 会話文の まとめ</h3><p>2-1〜2-5の 会話文から 10問出題します。英文を読んで、日本語訳の（　）に 入る言葉を えらぼう。</p><div class="kwl">${RD2_LESSONS.filter(l=>!l.test).map(l=>`<div><b>${l.id}</b><span>${l.t}</span></div>`).join('')}</div><p class="small muted">問題は 毎回 変わります。まちがえた問題は、そのしずくに 戻って 読み直そう。</p></section>` },
 ];
 
 const UNITS = {
