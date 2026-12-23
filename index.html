@@ -1276,7 +1276,7 @@ const CATALOG = [
       { name:'英単語・英熟語', k:'単', units:U({ t:'英単語 ステップ1', ready:'ew1' },{ t:'英単語 ステップ2', ready:'ew2' },{ t:'英単語 ステップ3', ready:'ew3' },{ t:'英熟語', ready:'eid' },{ t:'動詞の不規則変化', ready:'irr' }) },
       { name:'文法', k:'文', units:U({ t:'be動詞', ready:'be' },{ t:'一般動詞', ready:'gv' },{ t:'名詞の複数形', ready:'pl' },{ t:'代名詞', ready:'pr' },{ t:'過去形', ready:'past' },{ t:'現在進行形', ready:'prg' },{ t:'過去進行形', ready:'pprg' },{ t:'未来', ready:'futr' },{ t:'現在・過去・未来', ready:'rv1', lab:'💧1' },{ t:'助動詞', ready:'aux' },{ t:'助動詞', ready:'rv2', lab:'💧2' },{ t:'命令文', ready:'imp' },{ t:'疑問詞', ready:'qw' },{ t:'接続詞', ready:'conj' },{ t:'前置詞', ready:'prep' },{ t:'接続詞・前置詞', ready:'rv3', lab:'💧3' },{ t:'There is ～. ／ There are ～.', ready:'there' },{ t:'不定詞', ready:'inf1' },{ t:'5文型', ready:'rv4' },{ t:'動名詞', ready:'ger' },{ t:'形容詞・副詞', ready:'adjv' },{ t:'比較', ready:'cpr' },{ t:'受動態', ready:'psv' },{ t:'現在完了', ready:'pf' },{ t:'現在完了進行形', ready:'pfp' },{ t:'分詞', ready:'ptp' },{ t:'関係代名詞', ready:'rel' },{ t:'分詞・関係代名詞', ready:'rv5', lab:'💧4' },{ t:'間接疑問文・付加疑問文', ready:'iq' },{ t:'原形不定詞', ready:'bi' },{ t:'仮定法', ready:'sj' }) },
       { name:'読解', k:'読', units:U({ t:'ステップ1 資料問題', ready:'rd1' },{ t:'ステップ2 会話文', ready:'rd2' },{ t:'ステップ3 メール', ready:'rd3' },{ t:'ステップ4 スピーチ', ready:'rd4' },{ t:'ステップ5 ものがたり文', ready:'rd5' },{ t:'ステップ6 説明文', ready:'rd6' }) },
-      { name:'英作文', k:'作', units:U({ t:'ステップ1 場面描写', ready:'wr1' },{ t:'ステップ2 質問への答え', ready:'wr2' },'ステップ3 感想','ステップ4 意見','ステップ5 テーマ') },
+      { name:'英作文', k:'作', units:U({ t:'ステップ1 条件英作文', ready:'wr1' },{ t:'ステップ2 質問への答え', ready:'wr2' },'ステップ3 感想','ステップ4 意見','ステップ5 テーマ') },
       { name:'リスニング', k:'聞', units:U('リスニング ステップ1','リスニング ステップ2','リスニング ステップ3') } ] },
     { id:'jso', name:'社会', k:'社', note:'地理・歴史・公民', subjects:[
       { name:'コラム　地理とは', k:'コ', grp:'地理', go:'geo0', units:[] },
@@ -17900,7 +17900,7 @@ Object.assign(G, {
   wrp1h(){ return wrPic("絵の 内容に 合わない文は？",'Ken is sitting on the bench.',['Yuki is reading a book.','A dog is running in the park.','The sun is shining in the sky.'],'1文ずつ 絵と 比べよう。','ベンチにすわっているのは ユキ。ケンは サッカーをしている。'); },
 });
 const WRP_LESSONS = [
-  { id:'1-1', sec:'場面描写', t:'場面描写問題の解き方', sub:'絵を見て 英文で説明する', plan:['wrp1a','wrp1b','wrp1c','wrp1d','wrp1e','wrp1f','wrp1g','wrp1h'], body:()=>`<section class="panel"><h3>場面描写問題とは</h3><p>絵を見て、その場面の ようすを 英語で 説明する 問題です。高校入試や 英検の 面接でも よく出ます。</p>${WRP1}</section>
+  { id:'1-1', sec:'場面描写', t:'場面描写 解き方', sub:'絵を見て 英文で説明する', plan:['wrp1a','wrp1b','wrp1c','wrp1d','wrp1e','wrp1f','wrp1g','wrp1h'], body:()=>`<section class="panel"><h3>場面描写問題とは</h3><p>絵を見て、その場面の ようすを 英語で 説明する 問題です。高校入試や 英検の 面接でも よく出ます。</p>${WRP1}</section>
   <section class="panel"><h3>解き方の 5ステップ</h3>${kmTbl([['① メモする','絵を見て「だれが・どこで・何をしている」を 日本語で メモ'],['② 現在進行形','今している動作は 〈is / are＋〜ing〉 で書く'],['③ There is / are','人や物が「いる・ある」は There is（単数）／ There are（複数）'],['④ 場所は前置詞','on（上に）・in（中に）・under（下に）・near（近くに）・next to（となりに）'],['⑤ 見直し','主語と is / are は 合っている？ 〜ing の つづりは 正しい？']],['ステップ','ポイント'])}</section>
   <section class="panel"><h3>例題：上の絵を 説明しよう</h3>
   <h4>① メモ（日本語）</h4><p>公園／ユキ：ベンチで本を読んでいる／ケン：サッカーをしている／犬：ボールを追いかけている</p>
@@ -18391,7 +18391,7 @@ const UNITS = {
   rd3:{ no:'読3', title:'ステップ3 メール', subject:'英語', course:'jen', subj:2, lessons:RD3_LESSONS, drill:'erd3' },
   rd4:{ no:'読4', title:'ステップ4 スピーチ', subject:'英語', course:'jen', subj:2, lessons:RD4_LESSONS, drill:'erd4' },
   rd5:{ no:'読5', title:'ステップ5 ものがたり文', subject:'英語', course:'jen', subj:2, lessons:RD5_LESSONS, drill:'erd5' },
-  wr1:{ no:'作1', title:'ステップ1 場面描写', subject:'英語', course:'jen', subj:2, lessons:WRP_LESSONS },
+  wr1:{ no:'作1', title:'ステップ1 条件英作文', subject:'英語', course:'jen', subj:2, lessons:WRP_LESSONS },
   wr2:{ no:'作2', title:'ステップ2 質問への答え', subject:'英語', course:'jen', subj:2, lessons:WR1_LESSONS, drill:'ewr1' },
   rd6:{ no:'読6', title:'ステップ6 説明文', subject:'英語', course:'jen', subj:2, lessons:RD6_LESSONS, drill:'erd6' },
   rd2:{ no:'読2', title:'ステップ2 会話文', subject:'英語', course:'jen', subj:2, lessons:RD2_LESSONS, drill:'erd2' },
