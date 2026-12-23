@@ -365,6 +365,15 @@ ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
 .rds p{margin:0 0 8px;text-indent:1em}.rds u{text-underline-offset:4px}
 .rds .nt{text-indent:0;font-size:.82rem;line-height:1.5;color:#444;border-top:1px dashed #aaa;padding-top:6px;margin:8px 0 0}
 .rdd .rds{max-height:45vh;overflow:auto}
+.wrm{border:1.5px solid #555;border-radius:6px;padding:12px 14px;background:#fff;color:#1a1a1a;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1rem;line-height:1.65;text-align:left}
+.wrm p{margin:0 0 6px}.wrm p:last-child{margin:0}.wrm u{text-underline-offset:3px}
+.wrm .q{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:#555;font-family:"BIZ UDPGothic",sans-serif}
+.wrm .jp{display:block;font-size:.8rem;color:#667;margin:-2px 0 6px 6px;font-family:"BIZ UDPGothic",sans-serif}
+.wrm .bl{display:inline-block;min-width:3.6em;border-bottom:1.5px solid #333;text-align:center;font-weight:700;color:var(--teal)}
+.wrm .bl.now{background:var(--accent-soft);border-radius:4px 4px 0 0}
+.wrta{width:100%;min-height:130px;font:inherit;font-family:Andika,"BIZ UDPGothic",sans-serif;font-size:1rem;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.wrchk{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:.92rem}
+.wrchk label{display:flex;gap:6px;align-items:center}
 .rdd .rdms{max-height:45vh;overflow:auto;background:var(--sunk);border-radius:12px;padding:10px}
 .rdj p{margin:0 0 8px;font-size:.95rem;line-height:1.7}
 .endmk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
@@ -1256,7 +1265,7 @@ const CATALOG = [
       { name:'英単語・英熟語', k:'単', units:U({ t:'英単語 ステップ1', ready:'ew1' },{ t:'英単語 ステップ2', ready:'ew2' },{ t:'英単語 ステップ3', ready:'ew3' },{ t:'英熟語', ready:'eid' },{ t:'動詞の不規則変化', ready:'irr' }) },
       { name:'文法', k:'文', units:U({ t:'be動詞', ready:'be' },{ t:'一般動詞', ready:'gv' },{ t:'名詞の複数形', ready:'pl' },{ t:'代名詞', ready:'pr' },{ t:'過去形', ready:'past' },{ t:'現在進行形', ready:'prg' },{ t:'過去進行形', ready:'pprg' },{ t:'未来', ready:'futr' },{ t:'現在・過去・未来', ready:'rv1', lab:'💧1' },{ t:'助動詞', ready:'aux' },{ t:'助動詞', ready:'rv2', lab:'💧2' },{ t:'命令文', ready:'imp' },{ t:'疑問詞', ready:'qw' },{ t:'接続詞', ready:'conj' },{ t:'前置詞', ready:'prep' },{ t:'接続詞・前置詞', ready:'rv3', lab:'💧3' },{ t:'There is ～. ／ There are ～.', ready:'there' },{ t:'不定詞', ready:'inf1' },{ t:'5文型', ready:'rv4' },{ t:'動名詞', ready:'ger' },{ t:'形容詞・副詞', ready:'adjv' },{ t:'比較', ready:'cpr' },{ t:'受動態', ready:'psv' },{ t:'現在完了', ready:'pf' },{ t:'現在完了進行形', ready:'pfp' },{ t:'分詞', ready:'ptp' },{ t:'関係代名詞', ready:'rel' },{ t:'分詞・関係代名詞', ready:'rv5', lab:'💧4' },{ t:'間接疑問文・付加疑問文', ready:'iq' },{ t:'原形不定詞', ready:'bi' },{ t:'仮定法', ready:'sj' }) },
       { name:'読解', k:'読', units:U({ t:'ステップ1 資料問題', ready:'rd1' },{ t:'ステップ2 会話文', ready:'rd2' },{ t:'ステップ3 メール', ready:'rd3' },{ t:'ステップ4 スピーチ', ready:'rd4' },{ t:'ステップ5 ものがたり文', ready:'rd5' },'ステップ6 説明文') },
-      { name:'英作文', k:'作', units:U('ステップ1 質問への答え','ステップ2 感想','ステップ3 意見','ステップ4 テーマ') },
+      { name:'英作文', k:'作', units:U({ t:'ステップ1 質問への答え', ready:'wr1' },'ステップ2 感想','ステップ3 意見','ステップ4 テーマ') },
       { name:'リスニング', k:'聞', units:U('リスニング ステップ1','リスニング ステップ2','リスニング ステップ3') } ] },
     { id:'jso', name:'社会', k:'社', note:'地理・歴史・公民', subjects:[
       { name:'コラム　地理とは', k:'コ', grp:'地理', go:'geo0', units:[] },
@@ -17866,6 +17875,70 @@ const RD5_LESSONS = [
   <section class="panel"><h3>読み方の コツ</h3>${rule('① トラブルの お話は「問題が起こる → 困る → 助けられる → 学ぶ」の 流れ<br>② 主人公が 何を 心配しているか（worried about 〜）に 注目<br>③ 最後の learned that 〜 に、お話の テーマが 書かれている')}</section>` },
   ...RD5Z.map((Z,n)=>({ id:'5-6-'+(n+1), ...(n?{}:{ sec:'章末テスト（全訳）' }), t:Z.key.split('　')[1], sub:Z.key.split('　')[0]+' の全訳', test:true, plan:Array(6).fill('rd5z'+(n+1)), body:()=>`<section class="panel"><h3>英文を 通して読もう</h3><p>5-${n+1}のものがたりです。意味を考えながら、最後まで読もう。テストでは、この文の全訳の（　）に入る言葉を 6つ選びます。</p>${Z.en()}</section>` })),
 ];
+/* ===== 英語　英作文 ステップ1 質問への答え ===== */
+/* 穴埋め文：T は {0}{1}… を含む行の配列、A は答え。i 番目を空所に、それより前は答えを入れて表示 */
+const wrLines = (T,A,i,jp) => `<div class="wrm" style="margin-top:8px">${T.map((t,k)=>`<p>${t.replace(/\{(\d)\}/g,(_,n)=>{ n=+n; const m='①②③④⑤'[n]; return n<i?`<span class="bl">${A[n]}</span>`:n===i?`<span class="bl now">${m}</span>`:`<span class="bl">${m}</span>`; })}${jp&&jp[k]?`<span class="jp">${jp[k]}</span>`:''}</p>`).join('')}</div>`;
+const wrDone = (T,A,jp) => wrLines(T,A,99,jp);
+const wrBox = (P,q,a,w,hint,exp,extra) => mq2(`${q}<details class="rdd"><summary>問題を見る</summary>${P}</details>`, '', a, w, hint, exp, { words:true, math:false, ...extra });
+const wrFillQ = (P,T,A,JP,i,w,hint,exp) => mq2(`（ ${'①②③④⑤'[i]} ）に入る語は？${wrLines(T,A,i,JP)}`, '', A[i], w, hint, exp, { words:true, math:false, en:true });
+const wrCount = `(this.value.trim().match(/[A-Za-z0-9']+/g)||[]).length`;
+const wrWrite = (head,goal,chk) => `<div class="wrm" style="margin-bottom:8px">${head}</div>
+  <textarea class="wrta" placeholder="ここに英語で書こう" oninput="this.nextElementSibling.querySelector('b').textContent=${wrCount}"></textarea>
+  <p class="small muted" style="margin:6px 0 0">語数：<b>0</b> 語（目安は ${goal}語）</p>
+  <div class="wrchk">${chk.map(c=>`<label><input type="checkbox"> ${c}</label>`).join('')}</div>
+  <p class="small muted" style="margin-top:8px">※ ここは 採点しません。書いた文は 保存されないので、ノートにも 写しておこう。</p>`;
+
+/* 1-1 QUESTION（Yes/No＋理由2つ） */
+const WR11P = `<div class="wrm"><span class="q">QUESTION</span><p><b><i>Do you like to go to the beach in summer?</i></b></p></div>`;
+const WR11T = ['Yes. I {0} to go to the beach in summer.','I have {1} reasons.','First, I {2} swim in the cool sea.','Second, I {3} eating shaved ice {4} my friends there.'];
+const WR11A = ['like','two','can','enjoy','with'];
+const WR11J = ['はい。私は夏に海に行くのが好きです。','理由は2つあります。','1つ目に、冷たい海で泳ぐことができるからです。','2つ目に、そこで友だちとかき氷を食べるのを楽しめるからです。'];
+Object.assign(G, {
+  wr11a(){ return wrBox(WR11P,"【ステップ1】QUESTION の意味は？",'あなたは 夏に 海に行くのが 好きですか。',['あなたは 夏に 海に 行きましたか。','あなたは 夏に どこへ 行きたいですか。','あなたは なぜ 夏に 海に 行くのですか。'],'Do you like to 〜? は「〜するのが好きですか」。','like to 〜「〜するのが好き」。答えは Yes（好き）か No（好きではない）のどちらか1つ。'); },
+  wr11b(){ return wrBox(WR11P,"【ステップ2】書き出しの 1文として 最も よいものは？",'Yes. I like to go to the beach in summer.',['Yes. I went to the beach last summer.','I want to go to the mountains.','Yes, I did. I like summer.'],'質問の 文の 形を そのまま 使おう。','書き出しは、質問の形を使って「自分の考え」をはっきり書く。Do you 〜? には Yes / No で答え、I like to 〜. と続ける。'); },
+  wr11c(){ return wrBox(WR11P,"【ステップ2】Yes（好き）と答えたとき、理由として 合わないものは？",'海は 遠くて、行くのに 時間がかかるから。',['冷たい海で 泳ぐことが できるから。','友だちと かき氷を 食べられるから。','きれいな 夕日を 見られるから。'],'「好き」の 理由に なっているか 考えよう。','Yes と答えたら、理由も「好き」につながる内容にする。「遠くて時間がかかる」は 好きではない理由。'); },
+  wr11d(){ return wrFillQ(WR11P,WR11T,WR11A,WR11J,0,['likes','liked','want'],'主語は I。質問の like をそのまま使おう。','I like to 〜.「私は〜するのが好きです」。主語が I なので like に s はつかない。'); },
+  wr11e(){ return wrFillQ(WR11P,WR11T,WR11A,WR11J,1,['one','second','twice'],'「理由は2つあります」。','I have two reasons.「理由が2つあります」。このあと First, 〜. Second, 〜. と続ける決まった形。'); },
+  wr11f(){ return wrFillQ(WR11P,WR11T,WR11A,WR11J,2,['must','am','have'],'「泳ぐことが できる」。','can＋動詞の原形「〜できる」。First, 〜.「1つ目に」で理由を書き始める。'); },
+  wr11g(){ return wrFillQ(WR11P,WR11T,WR11A,WR11J,3,['enjoys','enjoyed','enjoying'],'主語は I、今のこと。あとの eating に注目。','enjoy 〜ing「〜するのを楽しむ」。主語が I で今のことなので enjoy。'); },
+  wr11h(){ return wrFillQ(WR11P,WR11T,WR11A,WR11J,4,['and','for','to'],'「友だちと いっしょに」。','with 〜「〜といっしょに」。Second, 〜.「2つ目に」で2つ目の理由を書く。'); },
+});
+
+/* 1-2 メールの質問（2つの質問に答える） */
+const WR12P = `<div class="wrm"><p>Hi,</p><p>Thank you for your e-mail.<br>Your brother told me that you like cooking. I have some questions for you. <u>What do you usually cook?</u> And <u>who do you cook for?</u></p><p>Your friend,<br>Lucas</p></div>`;
+const WR12T = ['Hi, Lucas!<br>Thank you for your e-mail.','I usually {0} curry.','I cook {1} my family {2} Sundays.','They always {3} it is delicious.','Let\'s cook together {4} you come to Japan!','Best wishes,'];
+const WR12A = ['cook','for','on','say','when'];
+const WR12J = ['','私はたいていカレーを作ります。','日曜日に家族のために作ります。','家族はいつも、おいしいと言ってくれます。','あなたが日本に来たら、いっしょに作りましょう！',''];
+Object.assign(G, {
+  wr12a(){ return wrBox(WR12P,"【ステップ1】質問① <b>What do you usually cook?</b> の意味は？",'あなたは たいてい 何を 作りますか。',['あなたは いつ 料理を しますか。','あなたは なぜ 料理が 好きなのですか。','あなたは だれと 料理を しますか。'],'What は「何」、usually は「たいてい」。','What do you usually cook?「たいてい何を作りますか」→ 料理の名前を答える。'); },
+  wr12b(){ return wrBox(WR12P,"【ステップ1】質問② <b>Who do you cook for?</b> の意味は？",'あなたは だれのために 料理を しますか。',['あなたは だれと いっしょに 料理を しますか。','あなたは だれに 料理を 習いましたか。','だれが あなたのために 料理を しますか。'],'cook for 〜 は「〜のために料理する」。','Who 〜 for?「だれのために〜」。最後の for を見落とさないように。'); },
+  wr12c(){ return wrBox(WR12P,"【ステップ2】2つの質問への 答えとして 正しい組み合わせは？",'① カレー　② 家族',['① 日曜日　② 家族','① カレー　② 毎日','① 家族　② カレー'],'質問①は「何を」、質問②は「だれのために」。','2つの質問に 両方 答えるのが いちばん大切。What → 物、Who → 人 を答える。'); },
+  wr12d(){ return wrFillQ(WR12P,WR12T,WR12A,WR12J,0,['cooks','cooked','cooking'],'質問の文 What do you usually cook? の 動詞を そのまま使おう。','I usually cook 〜.「たいてい〜を作る」。主語が I なので cook。'); },
+  wr12e(){ return wrFillQ(WR12P,WR12T,WR12A,WR12J,1,['with','to','at'],'「家族の ために」。','cook for 〜「〜のために料理する」。質問② Who do you cook for? の for を使う。'); },
+  wr12f(){ return wrFillQ(WR12P,WR12T,WR12A,WR12J,2,['in','at','for'],'曜日の前に つける 前置詞は？','on Sundays「（毎週）日曜日に」。曜日には on を使う。'); },
+  wr12g(){ return wrFillQ(WR12P,WR12T,WR12A,WR12J,3,['says','tell','speak'],'主語は They。「〜と言う」。','They say (that) 〜.「彼らは〜と言う」。主語が They なので s はつかない。'); },
+  wr12h(){ return wrFillQ(WR12P,WR12T,WR12A,WR12J,4,['if not','because','but'],'「〜したら、〜するときに」。','when you come to Japan「あなたが日本に来たら」。最後に 相手をさそう 一言を 入れると 自然なメールになる。'); },
+});
+
+const WR_BASIC = `<section class="panel"><h3>英作文の 基本ルール</h3>${kmTbl([['① 質問に 正しく 答える','質問の 意味を まず 確かめる。聞かれたことに 答える'],['② 質問の 形を 使う','Do you like to 〜? → I like to 〜. のように、質問の 文を そのまま 使うと まちがえにくい'],['③ 知っている 単語で 書く','むずかしい 単語より、自信のある かんたんな 英語で'],['④ 大文字と ピリオド','文の 最初は 大文字、最後は ピリオド（.）'],['⑤ 語数を 守る','目安の 語数より 少なすぎても 多すぎても いけない']],['ルール','ポイント'])}</section>`;
+
+const WR1_LESSONS = [
+  { id:'1-1', sec:'質問への答え', t:'質問', sub:'QUESTION に答える（理由2つ）', plan:['wr11a','wr11b','wr11c','wr11d','wr11e','wr11f','wr11g','wr11h'], body:()=>`${WR_BASIC}
+  <section class="panel"><h3>QUESTION の 答え方の 型</h3>${rule('① 自分の考え：Yes. I like to 〜. ／ No. I don\'t like to 〜.<br>② 理由の数：I have two reasons.<br>③ 理由1：First, 〜.<br>④ 理由2：Second, 〜.')}<p class="small">英検3級の QUESTION は 25〜35語が 目安。この型に あてはめれば、だいたい 30語に なるよ。</p></section>
+  <section class="panel"><h3>例題</h3>${WR11P}
+  <h4>ステップ1　質問の意味を 考えよう</h4><p>あなたは 夏に 海に行くのが 好きですか。<br>→ 答えは「好き（Yes）」か「好きではない（No）」の どちらか1つ。</p>
+  <h4>ステップ2　Yes / No を選ぼう。理由は？（日本語で）</h4><p>Yes（好き）／ 理由① 冷たい海で泳げる ／ 理由② 友だちとかき氷を食べられる</p>
+  <h4>ステップ3　英語にしよう</h4>${wrDone(WR11T,WR11A,WR11J)}<p class="small muted">（32語）</p></section>
+  <section class="panel"><h3>こんな ミスに 注意</h3>${kmTbl([['Yes, I do. で終わる','理由がないと 点にならない。必ず 理由を 2つ'],['Yes なのに 好きではない理由','Yes → 好きな理由、No → 好きではない理由'],['I like go to 〜.','like to go（to を忘れない）'],['first, i can swim','First, I can swim.（大文字）']],['よくある ミス','正しくは'])}</section>
+  <section class="panel"><h3>ステップ4　自分なりに 書いてみよう</h3><p>上の QUESTION に、自分の 答えと 理由2つを 書いてみよう。No（好きではない）でも OK。</p>${wrWrite('<span class="q">QUESTION</span><p><b><i>Do you like to go to the beach in summer?</i></b></p>','25〜35',['Yes か No を はっきり 書いた','理由が 2つ ある（First, 〜. Second, 〜.）','大文字・ピリオド OK','語数が 25〜35語'])}</section>` },
+  { id:'1-2', t:'メールの質問', sub:'メールの2つの質問に答える', plan:['wr12a','wr12b','wr12c','wr12d','wr12e','wr12f','wr12g','wr12h'], body:()=>`<section class="panel"><h3>メールの 返信の 型</h3>${rule('① あいさつ：Hi, 〜! Thank you for your e-mail.<br>② 質問1への 答え<br>③ 質問2への 答え<br>④ （あれば）ひとこと<br>⑤ むすび：Best wishes,')}<p class="small">英検3級の Eメールは 15〜25語が 目安（あいさつと むすびは 数えない）。下線の <b>2つの質問に 両方 答える</b> のが いちばん 大切。</p></section>
+  <section class="panel"><h3>例題</h3><p>外国の友だち ルーカス（Lucas）から メールが 届きました。下線部の 2つの質問に 答える 返信を 書きます。</p>${WR12P}
+  <h4>ステップ1　質問の意味を 考えよう</h4>${kmTbl([['What do you usually cook?','たいてい何を作りますか。→ 料理の名前'],['Who do you cook for?','だれのために料理しますか。→ 人']],['質問','意味と 答えること'])}
+  <h4>ステップ2　答えを 考えよう（日本語で）</h4><p>① たいていカレーを作る。　② 日曜日に家族のために作る。</p>
+  <h4>ステップ3　英語にしよう</h4>${wrDone(WR12T,WR12A,WR12J)}<p class="small muted">（本文 25語）</p>
+  ${rule('質問の 文を 使って 答えよう<br>What do you usually cook? → I usually cook 〜.<br>Who do you cook for? → I cook for 〜.')}</section>
+  <section class="panel"><h3>ステップ4　自分なりに 書いてみよう</h3><p>自分のことで、ルーカスへの 返信を 書いてみよう。料理をしない人は、作ってみたい 料理を 書いても いいよ（例：I want to cook 〜.）。</p>${wrWrite('<p>Hi, Lucas!<br>Thank you for your e-mail.</p>','15〜25',['質問に 2つとも 答えた','大文字・ピリオド OK','語数が 15〜25語'])}</section>` },
+];
 /* ===== 英語　読解 ステップ2 会話文 ===== */
 /* 会話の1行 [話し手, 英文, 訳] */
 const rdTalk = L => `<div class="rdt">${L.map(x=>`<p><b>${x[0]}</b><span>${x[1]}</span></p>`).join('')}</div>`;
@@ -18175,6 +18248,7 @@ const UNITS = {
   rd3:{ no:'読3', title:'ステップ3 メール', subject:'英語', course:'jen', subj:2, lessons:RD3_LESSONS, drill:'erd3' },
   rd4:{ no:'読4', title:'ステップ4 スピーチ', subject:'英語', course:'jen', subj:2, lessons:RD4_LESSONS, drill:'erd4' },
   rd5:{ no:'読5', title:'ステップ5 ものがたり文', subject:'英語', course:'jen', subj:2, lessons:RD5_LESSONS, drill:'erd5' },
+  wr1:{ no:'作1', title:'ステップ1 質問への答え', subject:'英語', course:'jen', subj:2, lessons:WR1_LESSONS },
   rd2:{ no:'読2', title:'ステップ2 会話文', subject:'英語', course:'jen', subj:2, lessons:RD2_LESSONS, drill:'erd2' },
   m2c1:{ no:'1', title:'式の計算', subject:'数学', course:'j2', subj:0, lessons:M2C1_LESSONS, drill:'m2c1', cards:M23_CARDS.m2c1 },
   m2c2:{ no:'2', title:'連立方程式', subject:'数学', course:'j2', subj:0, lessons:M2C2_LESSONS, drill:'m2c2', cards:M23_CARDS.m2c2 },
