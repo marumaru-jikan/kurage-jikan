@@ -17491,6 +17491,28 @@ Object.assign(G, {
   rd13d(){ return rdQN(RD13,"【問4】パーティーに 参加したい人が しなければならないことは？",'5月11日までに、職員室の前の紙に 名前を書く。',['5月14日に、担任の先生に 伝える。','5月11日までに、音楽室の前の紙に 名前を書く。','ジェシカに 手紙を送る。'],'最後の文 If you want to join the party, 〜 を 読もう。','write your name on the paper in front of the teachers\' room by Monday, May 11 とある。音楽室はパーティーの場所。'); },
   rd13e(){ return rdQN(RD13,"【問5】掲示の内容に 合っているものは？",'日本について ジェシカに見せるものを 持ってくるように 言われている。',['パーティーは、音楽室で 2時間 行われる。','ジェシカは、すでに 美術部に 入っている。','パーティーでは、ジェシカが アメリカの料理を 作る。'],'選択肢を 1つずつ 掲示と比べよう。','Please bring something to show her about Japan とある。パーティーは4時〜5時30分の1時間30分。ジェシカは美術部に「入りたい」と思っているだけ。'); },
 });
+const RD14 = `<div class="rdn"><h4>Sunny Hill Fruit Farm<br>Apple Picking</h4>
+<p class="c">Come and enjoy apple picking with your family!<br>Our apples are big and sweet this year.</p>
+<p style="padding-left:8%"><b>Season:</b> September 1 – October 31 (closed on Tuesdays)<br><b>Time:</b> 9:00 a.m. – 4:00 p.m. (last entry at 3:00 p.m.)</p>
+<p class="c"><b>Prices</b><br>Adults (13 and over) $10<br>Children (4 to 12) $6<br>Children under 4 free</p>
+<p class="c">You can eat as many apples as you like on the farm for 40 minutes. If you want to take apples home, you can buy them for $3 a bag.</p>
+<p><b>Rules</b></p>
+<ul><li>Please do not climb the trees.</li><li>Pick only the apples on the trees. Do not pick up apples from the ground.</li><li>Pets cannot come into the farm.</li></ul>
+<p class="c">The farm is very crowded on weekends, so please call us before you come.</p></div>`;
+const RD14J = `<div class="rdj"><p><b>サニーヒル果樹園　りんご狩り</b></p>
+<p>ご家族でりんご狩りを楽しみに来てください！ 今年のりんごは大きくてあまいです。</p>
+<p>期間：9月1日〜10月31日（火曜日は休み）<br>時間：午前9時〜午後4時（最終入園は午後3時）</p>
+<p><b>料金</b><br>大人（13歳以上）10ドル<br>子ども（4〜12歳）6ドル<br>4歳未満の子ども　無料</p>
+<p>40分間、農園の中でりんごを好きなだけ食べられます。りんごを家に持ち帰りたい場合は、1袋3ドルで買うことができます。</p>
+<p><b>ルール</b><br>・木に登らないでください。<br>・木になっているりんごだけをとってください。地面に落ちているりんごは拾わないでください。<br>・ペットは農園に入れません。</p>
+<p>週末は農園がとても混み合うので、来る前にお電話ください。</p></div>`;
+Object.assign(G, {
+  rd14a(){ return rdQN(RD14,"【問1】次の問いの答えとして 最も適切なものは？<br><b>How long can people eat apples on the farm?</b>",'For 40 minutes.',['For 30 minutes.','For one hour.','For four hours.'],'You can eat as many apples as you like 〜 の文を 読もう。','for 40 minutes とある。as many apples as you like は「好きなだけ たくさんのりんご」。',{ en:true }); },
+  rd14b(){ return rdQN(RD14,"【問2】次の問いの答えとして 最も適切なものは？<br><b>How much will a father and his eight-year-old son pay to enter the farm?</b>",'$16.',['$10.','$12.','$20.'],'Prices を見よう。8歳は どの料金？','父親は大人で10ドル、8歳の息子は子ども（4〜12歳）で6ドル。10＋6＝16ドル。',{ en:true }); },
+  rd14c(){ return rdQN(RD14,"【問3】文を完成させるのに 最も適切なものは？<br><b>People cannot</b>",'bring their dogs to the farm.',['buy apples in bags.','eat apples on the farm.','visit the farm on Sundays.'],'Rules の3つめを 読もう。','Pets cannot come into the farm. とある。犬はペットなので連れて入れない。休みは火曜日で、日曜日は開いている。',{ en:true }); },
+  rd14d(){ return rdQN(RD14,"【問4】農園の ルールとして 正しいものは？",'地面に 落ちている りんごを 拾ってはいけない。',['木に登って、高い所の りんごを とってもよい。','りんごは 1人 1袋までしか 買えない。','りんごは 午後4時まで 好きなだけ 食べられる。'],'Rules の3つの文を 1つずつ 確かめよう。','Do not pick up apples from the ground. とある。木に登るのは禁止。袋の数の決まりはなく、食べられるのは40分間。'); },
+  rd14e(){ return rdQN(RD14,"【問5】掲示の内容に 合っているものは？",'週末に行くときは、前もって 電話したほうがよい。',['午後3時30分でも 入園できる。','3歳の子どもは 6ドル かかる。','りんご狩りは 11月まで 楽しめる。'],'選択肢を 1つずつ 掲示と比べよう。','The farm is very crowded on weekends, so please call us before you come. とある。最終入園は午後3時、4歳未満は無料、期間は10月31日まで。'); },
+});
 const RD1_LESSONS = [
   { id:'1-1', sec:'資料問題', t:'社会の宿題', sub:'お知らせ（掲示）を読む', plan:['rd11a','rd11b','rd11c','rd11d','rd11e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>社会科の先生が、アサヒ町の歴史を調べる 宿題について、お知らせを 出しました。</p>${RD11}<details class="rdd"><summary>全訳を見る</summary>${RD11J}</details></section>
   <section class="panel"><h3>語句</h3>${kmTbl([['notice','お知らせ、掲示'],['history','歴史'],['newspaper','新聞'],['following','次の'],['closed','閉まっている、休みの'],['old days','昔'],['town hall','町役場'],["teachers' room",'職員室']],['英語','意味'])}</section>
@@ -17501,6 +17523,9 @@ const RD1_LESSONS = [
   { id:'1-3', t:'留学生ジェシカのウェルカムパーティー', sub:'お知らせ（掲示）を読む', plan:['rd13a','rd13b','rd13c','rd13d','rd13e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>学校の掲示板に、アメリカから来る 留学生ジェシカの ウェルカムパーティーの お知らせが はってあります。</p>${RD13}<details class="rdd"><summary>全訳を見る</summary>${RD13J}</details></section>
   <section class="panel"><h3>語句</h3>${kmTbl([['welcome party','歓迎会'],['hometown','ふるさと、故郷'],['join','（部活動などに）入る、参加する'],['together','いっしょに'],['something to 〜','〜するためのもの'],['like 〜','（例えば）〜のような'],['in front of 〜','〜の前に'],['by 〜','〜までに']],['英語','意味'])}</section>
   <section class="panel"><h3>読み方の コツ</h3>${rule('① Date・Time・Place は、日にち・時間・場所を まとめて 確かめる<br>② 「〜したい（wants to）」と「〜した・〜している」を 区別する<br>③ by 〜（〜までに）の しめ切りに 注意する')}</section>` },
+  { id:'1-4', t:'果実農園', sub:'お知らせ（掲示）を読む', plan:['rd14a','rd14b','rd14c','rd14d','rd14e'], body:()=>`<section class="panel"><h3>掲示を 読もう</h3><p>果樹園の入り口に、りんご狩りの お知らせが はってあります。</p>${RD14}<details class="rdd"><summary>全訳を見る</summary>${RD14J}</details></section>
+  <section class="panel"><h3>語句</h3>${kmTbl([['pick','（果物などを）つむ、とる'],['season','季節、期間'],['last entry','最終入場'],['under 〜','〜未満'],['as many 〜 as you like','好きなだけ多くの〜'],['a bag','1袋につき'],['ground','地面'],['crowded','混み合った']],['英語','意味'])}</section>
+  <section class="panel"><h3>読み方の コツ</h3>${rule('① 料金は、年れいの区分を 確かめてから 計算する<br>② Rules の「〜しないで（Do not 〜）」「〜できない（cannot）」に 注目<br>③ 開いている日・休みの日、最終入場の時こくを 確かめる')}</section>` },
 ];
 
 /* ===== 英語　読解 ステップ2 会話文 ===== */
