@@ -2728,11 +2728,9 @@ const FT_S = [
 const FT_USE = [
   ['電話が鳴った。「私が出ます。」','I □ answer it.','w','その場で決めたことなので will。'],
   ['もうチケットを買ってある。「来週、京都へ行く予定です。」','I □ visit Kyoto next week.','g','前から決めていた予定なので be going to。'],
-  ['天気予報を見て。「明日は晴れるでしょう。」','It □ be sunny tomorrow.','w','予想を表すので will。'],
   ['荷物が重そうな友だちに。「手伝うよ。」','I □ help you.','w','その場で決めたことなので will。'],
   ['お金をためている。「この夏、新しい自転車を買うつもりです。」','I □ buy a new bike this summer.','g','前から決めていたことなので be going to。'],
   ['留学の準備をしている。「彼は来年カナダで勉強する予定です。」','He □ study in Canada next year.','g','前から決めていた予定なので be going to。'],
-  ['「たぶん彼女はパーティーに来るでしょう。」','She □ come to the party.','w','予想を表すので will。'],
   ['部屋が寒い。「窓を閉めるね。」','I □ close the window.','w','その場で決めたことなので will。'],
   ['先週から話し合っていた。「私たちは明日、公園でサッカーをする予定です。」','We □ play soccer in the park tomorrow.','g','前から決めていた予定なので be going to。'],
   ['黒い雲がたくさん出ている。「雨が降りそうだ。」','It □ rain.','g','目の前の様子から「〜しそうだ」というときは be going to。'],
@@ -2778,7 +2776,7 @@ Object.assign(G, {
     return { prompt:'場面に合うのは？', expr:x[1]+ftJ(x[0]), enExpr:true, en:true, words:true, choices:['will', g], answer:ok,
       hint:'前から決めていた予定 → be going to。その場で決めたこと・予想 → will。', explain:x[3], viz:null }; },
   ftEJ(){ const x=pick(FT_S), g=Math.random()<.5, en=g?ftG(x):ftW(x), a=g?x[3]:x[4];
-    const pair=/でしょう。$/.test(x[4]) ? [g?x[4]:x[3]] : [];
+    const pair=[]; /* will と be going to の訳がどちらも成り立つので、同じ文のもう一方の訳は選択肢に入れない */
     const ws=shuffle(FT_S.filter(y=>y!==x)).slice(0,3-pair.length).map(y=>g?y[3]:y[4]);
     return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:shuffle([...new Set([a, ...pair, ...ws])]), answer:a,
       hint:'be going to は「〜するつもりです（予定）」、will は「〜するでしょう（予想）・〜します（意志）」。', explain:`${en}<br>→ ${a}`, viz:null }; },
@@ -2815,7 +2813,7 @@ Object.assign(G, {
 const FT_LESSONS = [
   { id:'8-1', t:'未来とは', sub:'これからのことを表す', plan:['ftTime','ftTime','ftTime','ftBase','ftBase'], body:()=>`
     <section class="panel"><h3>基本文</h3>${beEx('He <b>is going to play</b> the guitar.','彼はギターを弾くつもりです。')}${beEx('He <b>will play</b> the guitar tomorrow.','彼は明日、ギターを弾くでしょう。')}</section>
-    <section class="panel"><h3>未来の文</h3>${rule('これからのことは be going to か will を使う<br>後ろの動詞は いつも原形')}
+    <section class="panel"><h3>未来の文</h3>${rule('未来を表す代表的な表現には be going to と will がある<br>後ろの動詞は原形')}<p class="small muted">現在形や現在進行形でも、決まっている予定を表すことがあります（The train leaves at 7. ／ I’m meeting Ken tomorrow.）。</p>
     ${ftTlSVG()}
     <table class="dtab"><tr><th></th><th>例</th></tr>
     <tr><td>現在</td><td style="text-align:left">He <b>plays</b> the guitar.<br><span class="small muted">彼はギターを弾きます。</span></td></tr>
@@ -2829,7 +2827,7 @@ const FT_LESSONS = [
     <section class="panel"><h3>be は主語で変わる</h3>
     <table class="dtab"><tr><th>主語</th><th>形</th></tr><tr><td>I</td><td><b>am</b> going to play</td></tr><tr><td>he・she・it・1人（1つ）</td><td><b>is</b> going to play</td></tr><tr><td>you・we・they・2人以上</td><td><b>are</b> going to play</td></tr></table>
     ${beEx('I <b>am going to</b> visit Kyoto next week.','私は来週、京都を訪れるつもりです。')}${beEx('They <b>are going to</b> watch a movie tonight.','彼らは今夜、映画を見るつもりです。')}</section>
-    <section class="panel"><h3>注意</h3><p><b style="color:var(--bad)">×</b> He is going to plays the guitar.<br><b style="color:var(--good)">〇</b> He is going to <b>play</b> the guitar.</p><p class="small muted">to の後ろは、いつも原形です。</p></section>` },
+    <section class="panel"><h3>注意</h3><p><b style="color:var(--bad)">×</b> He is going to plays the guitar.<br><b style="color:var(--good)">〇</b> He is going to <b>play</b> the guitar.</p><p class="small muted">be going to で未来を表す場合、後ろには動詞の原形を置きます。</p></section>` },
   { id:'8-3', t:'will', sub:'〜するでしょう・〜します', plan:['ftWl','ftWl','ftWl','ftBase','ftBase'], body:()=>`
     <section class="panel"><h3>ルール</h3>${rule('will ＋ 動詞の原形<br>→「〜するでしょう」「〜します（するつもりです）」')}
     ${beEx('He <b>will play</b> the guitar tomorrow.','彼は明日、ギターを弾くでしょう。')}</section>
