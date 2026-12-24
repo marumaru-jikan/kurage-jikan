@@ -2560,7 +2560,7 @@ const pgJp = (x,t) => t==='p' ? x[4] : x[4].replace(/います。$/,'いまし�
 const pgJpS = (x,t) => t==='p' ? x[6] : x[6].replace(/ます。$/,'ました。');
 /* 和訳を選ぶ問題用：現在形「ふだん〜します」と現在進行形「今〜しているところです」をはっきり区別する */
 const pgJpHab = (x,t) => t==='p' ? x[6].replace('は','はふだん') : pgJpS(x,t);
-const pgJpNow = (x,t) => t==='p' ? x[4].replace('は','は今').replace(/([てで])います。$/,'$1いるところです。') : pgJp(x,t);
+const pgJpNow = (x,t) => t==='p' ? x[4].replace('は','は今').replace(/([てで])います。$/,'$1いるところです。') : x[4].replace('は','はその時').replace(/([てで])います。$/,'$1いるところでした。');
 const pgJpNeg = (x,t) => t==='p' ? x[4].replace(/います。$/,'いません。') : x[4].replace(/います。$/,'いませんでした。');
 const pgSub = s => /^(I|Ken|Yui)/.test(s) ? s : lowFirst(s);
 const pgJ = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
@@ -2587,7 +2587,10 @@ function pgGen(t){ return {
   be(){ const x=pick(PRG_S), b=pgBeOf(x,t), ch=t==='p'?['am','is','are','was']:['was','were','is','are'];
     return { prompt:'□ に入る be動詞は？', expr:`${x[0]} □ ${x[2]} ${pgR(x,t)}`+pgJ(pgJp(x,t)), enExpr:true, en:true, choices:ch, answer:b,
       hint:t==='p'?'今していること → am・is・are ＋ ing。':'過去にしていたこと → was・were ＋ ing。', explain:`${pgBeWhy(x,t)}<br>${x[0]} ${b} ${x[2]} ${pgR(x,t)}`, viz:null }; },
-  kind(){ const x=pick(PRG_S), prog=Math.random()<.5, en=prog?`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`:`${x[0]} ${t==='p'?x[8]:x[7]} ${x[3]}`, a=prog?pgJpNow(x,t):pgJpHab(x,t);
+  kind(){ const x=pick(PRG_S), prog=Math.random()<.5, en=prog?`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`:`${x[0]} ${t==='p'?x[8]:x[7]} ${t==='x'&&x[7]===x[1]?x[3].replace(/\.$/,' yesterday.'):x[3]}`, a=prog?pgJpNow(x,t):pgJpHab(x,t);
+    if(t==='x'){ const A=prog?'その時、動作が進行中だった（過去進行形）':'過去の出来事・習慣・状態（過去形）';
+      return { prompt:'この文が表しているのは？', expr:en+`<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${prog?pgJpNow(x,t):pgJpHab(x,t)}</span>`, enExpr:true, words:true, choices:['その時、動作が進行中だった（過去進行形）','過去の出来事・習慣・状態（過去形）'], answer:A,
+        hint:'和訳だけで決めず、was・were ＋ ing の形かどうかを見よう。', explain:prog?`${pgBeOf(x,t)} ＋ ${x[2]} の過去進行形なので、その時の動作が進行中だったことを表します。`:`${x[7]} は過去形。過去の出来事・習慣・状態を表します（「〜していました」と訳すこともあります）。`, viz:null }; }
     return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:shuffle([pgJpNow(x,t),pgJpHab(x,t)]), answer:a,
       hint:`be動詞＋ing は「${t==='p'?'（今）〜している':'（その時）〜していた'}」。`, explain:prog?`be動詞＋ing の進行形なので「${a}」。`:`${t==='p'?'現在形':'過去形'}なので「${a}」。`, viz:null }; },
   ej(){ const x=pick(PRG_S), en=`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`, ws=shuffle(PRG_S.filter(y=>y!==x)).slice(0,2).map(y=>pgJpNow(y,t));
@@ -2682,7 +2685,7 @@ const PRG_LESSONS = [
 const PP_LESSONS = [
   { id:'7-1', t:'過去進行形とは', sub:'時間のグラフで考えよう', plan:['ppKind','ppKind','ppBe','ppBe','ppBe'], body:()=>`
     <section class="panel"><h3>過去進行形</h3>${rule('was・were ＋ 動詞の ing 形<br>→「（その時）〜していた」')}
-    <p><b>過去形</b>：過去に1回したこと</p>${tlSVG('past')}${beEx('He <b>played</b> the guitar.','彼はギターを弾きました。')}
+    <p><b>過去形</b>：過去の出来事・習慣・状態を表す</p>${tlSVG('past')}${beEx('He <b>played</b> the guitar.','彼はギターを弾きました。')}${beEx('I <b>played</b> tennis every day.','私は毎日テニスをしていました。（過去の習慣）')}<p class="small muted">過去形も「〜していました」と訳すことがあります。和訳だけで決めず、<b>その時、動作が進行中だったか</b>（was・were ＋ ing）で区別しよう。</p>
     <p><b>過去進行形</b>：過去のある時に、している最中だったこと</p>${tlSVG('pprog')}${beEx('He <b>was playing</b> the guitar then.','彼はその時、ギターを弾いていました。')}</section>
     <section class="panel"><h3>現在進行形とくらべよう</h3>
     <table class="dtab"><tr><th></th><th>現在進行形</th><th>過去進行形</th></tr><tr><td>I</td><td>am playing</td><td><b>was</b> playing</td></tr><tr><td>he・she・it</td><td>is playing</td><td><b>was</b> playing</td></tr><tr><td>you・we・they</td><td>are playing</td><td><b>were</b> playing</td></tr></table>
