@@ -8712,7 +8712,11 @@ const fzCirc = (lab,isD) => m5V(180,150,`<circle cx="90" cy="75" r="60" fill="${
 const fzPoly = n => { let p=[]; for(let i=0;i<n;i++){ const t=-Math.PI/2+2*Math.PI*i/n; p.push([100+70*Math.cos(t),90+70*Math.sin(t)]); } return m5V(200,180,`<path d="M${k6P(p)} Z" fill="${K6F}"/>`,180); };
 const fzTri = (A,B) => { const C=180-A-B, rad=d=>d*Math.PI/180, b=Math.sin(rad(B))/Math.sin(rad(C)); let L=Math.min(190, 115/(b*Math.sin(rad(A)))); const ox=Math.max(0,-L*b*Math.cos(rad(A))); if(L+ox>210) L=210*L/(L+ox);
   const ox2=Math.max(0,-L*b*Math.cos(rad(A))); const P=[20+ox2,140], Q=[20+ox2+L,140], r=[P[0]+L*b*Math.cos(rad(A)), 140-L*b*Math.sin(rad(A))];
-  return m5V(250,165,`<path d="M${k6P([P,Q,r])} Z" fill="${K6F}"/>${m5T(P[0]+(A>90?-10:14),P[1]-6,A+'°','font-size="12"')}${m5T(Q[0]-34,Q[1]-6,B+'°','font-size="12"')}${m5T(r[0]-10,r[1]-6,C+'°','font-size="12"')}`,250); };
+  /* 角の数字：二等分線上の内側に置く。せまくて入らないときは頂点の外側に置く（数字が重ならないように） */
+  const lab=(V,U,W,deg)=>{ const u1=[U[0]-V[0],U[1]-V[1]], u2=[W[0]-V[0],W[1]-V[1]], l1=Math.hypot(...u1), l2=Math.hypot(...u2), bx=u1[0]/l1+u2[0]/l2, by=u1[1]/l1+u2[1]/l2, bl=Math.hypot(bx,by)||1, ux=bx/bl, uy=by/bl;
+    const d=Math.min(48,Math.max(18,12/Math.sin(rad(deg)/2)+4)); const inside=deg>=35&&d<0.45*Math.min(l1,l2); const k=inside?d:-16, x=Math.min(232,Math.max(16,V[0]+ux*k)), y=Math.min(160,Math.max(14,V[1]+uy*k+4));
+    return m5T(x,y,deg+'°','font-size="12" text-anchor="middle"'); };
+  return m5V(250,165,`<path d="M${k6P([P,Q,r])} Z" fill="${K6F}"/>${lab(P,Q,r,A)}${lab(Q,P,r,B)}${lab(r,P,Q,C)}`,250); };
 const fzTick = (P,Q,k) => { const mx=(P[0]+Q[0])/2, my=(P[1]+Q[1])/2, dx=Q[0]-P[0], dy=Q[1]-P[1], L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L, nx=-uy*5, ny=ux*5; let g=''; for(let i=0;i<k;i++){ const o=(i-(k-1)/2)*4; g+=`<line x1="${(mx+ux*o-nx).toFixed(1)}" y1="${(my+uy*o-ny).toFixed(1)}" x2="${(mx+ux*o+nx).toFixed(1)}" y2="${(my+uy*o+ny).toFixed(1)}" stroke="${M5PK}" stroke-width="1.4"/>`; } return g; };
 const fzAng = (V,P,Q,k,r=16) => { const a1=Math.atan2(P[1]-V[1],P[0]-V[0]), a2=Math.atan2(Q[1]-V[1],Q[0]-V[0]); let g=''; for(let i=0;i<k;i++){ const rr=r+i*4, s=[V[0]+rr*Math.cos(a1),V[1]+rr*Math.sin(a1)], e=[V[0]+rr*Math.cos(a2),V[1]+rr*Math.sin(a2)]; let d=a2-a1; while(d<-Math.PI) d+=2*Math.PI; while(d>Math.PI) d-=2*Math.PI; g+=`<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${rr} ${rr} 0 0 ${d>0?1:0} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" stroke="${M5BL}" stroke-width="1.4"/>`; } return g; };
 const fzCongFig = (t) => { const T1=[[50,20],[15,110],[120,110]], off=[140,0], T2=T1.map(([x,y])=>[x+off[0],y+off[1]]); let g='';
@@ -9256,10 +9260,10 @@ function w5TriF(b,c,o={}){ const a=180-b-c, AB=Math.sin(w5d(c))/Math.sin(w5d(a))
   return w5svg(270,196,g,'三角形'); }
 /* 凹四角形（ブーメラン） */
 function w5Boom(a,b,c,x,aux){ const A=[135,18], B=[24,180], C=[246,180], P=[150,118];
-  let g=w5L(A,B)+w5L(A,C)+w5L(B,P)+w5L(P,C)+w5arc(A,B,C,a,{r:16,lr:30})+w5arc(B,C,A,b,{r:18,lr:34})+w5arc(C,A,B,c,{r:18,lr:34})+w5arc(P,B,C,x,{r:12,lr:24});
+  let g=w5L(A,B)+w5L(A,C)+w5L(B,P)+w5L(P,C)+w5arc(A,B,C,a,{r:16,lr:30})+w5arc(B,A,P,b,{r:32,lr:54})+w5arc(C,P,A,c,{r:32,lr:54})+w5arc(P,B,C,x,{r:12,lr:24})+w5T(A[0],A[1]-6,'A','gv')+w5T(B[0]-4,B[1]+6,'B','gv','end')+w5T(C[0]+4,C[1]+6,'C','gv','start')+w5T(P[0]+2,P[1]-10,'P','gv');
   if(aux){ const d=[P[0]-B[0],P[1]-B[1]], e=[C[0]-A[0],C[1]-A[1]], den=d[0]*e[1]-d[1]*e[0], t=((A[0]-B[0])*e[1]-(A[1]-B[1])*e[0])/den, Q=[B[0]+d[0]*t,B[1]+d[1]*t];
     g+=w5L(P,Q,'stroke:#e07b39;stroke-dasharray:5 4;stroke-width:1.6')+w5T(Q[0]+6,Q[1]-4,'Q','gv','start')+w5arc(Q,C,P,aux,{r:14,lr:28}); }
-  return w5svg(270,196,g,'へこんだ四角形'); }
+  return w5svg(280,200,g,'へこんだ四角形'); }
 /* 合同条件の図（kind 0：3辺、1：2辺とその間の角、2：1辺とその両端の角） */
 function w5CondF(kind){ const tri=(o,s)=>[[o[0]+s*.34,o[1]-s*.62],[o[0],o[1]],[o[0]+s,o[1]]];
   const draw=([A,B,C])=>{ let g=g5pg(A,B,C); if(kind===0) g+=g5tick(A,B,1)+g5tick(B,C,2)+g5tick(C,A,3); if(kind===1) g+=g5tick(A,B,1)+g5tick(B,C,2)+w5arc(B,C,A,'',{r:13}); if(kind===2) g+=g5tick(B,C,2)+w5arc(B,C,A,'',{r:13})+w5arc(C,A,B,'',{r:11})+w5arc(C,A,B,'',{r:15}); return g; };
@@ -9434,7 +9438,7 @@ const M2C4_LESSONS = [
     ${w5E('五角形は、1つの頂点からひいた対角線で 3 個の三角形に分けられる<br>180°×3＝540°')}
     <table class="dtab mth"><tr><th>三角形</th><td>180°</td></tr><tr><th>四角形</th><td>360°</td></tr><tr><th>五角形</th><td>540°</td></tr><tr><th>六角形</th><td>720°</td></tr></table></section>` },
   { id:'1-9', t:'多角形の外角の和', sub:'いつも 360°', plan:Array(5).fill('w5PolyEx'), body:()=>`
-    <section class="panel"><h3>多角形の外角の和</h3>${rule('多角形の外角の和は 360°（何角形でも同じ）')}
+    <section class="panel"><h3>多角形の外角の和</h3>${rule('凸多角形の各頂点で外角を1つずつとると、その和は 360°（何角形でも同じ）')}<p class="small muted">中学校では、へこみのない多角形（凸多角形）について考えます。</p>
     <svg class="gfig" viewBox="0 0 340 180" role="img" aria-label="多角形の外角の和"><path d="M95 25 L110.5 12.4 A20 20 0 0 1 111.4 36.4 Z" style="fill:#f2a7b5"/><line x1="95" y1="25" x2="127.6" y2="-1.5" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/><path d="M160 70 L176.4 81.4 A20 20 0 0 1 154.8 89.3 Z" style="fill:#f7c873"/><line x1="160" y1="70" x2="194.5" y2="93.9" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/><path d="M140 145 L134.8 164.3 A20 20 0 0 1 120.0 146.2 Z" style="fill:#a8dcf5"/><line x1="140" y1="145" x2="129.2" y2="185.6" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/><path d="M55 150 L35.0 151.2 A20 20 0 0 1 48.4 131.1 Z" style="fill:#b8e3a1"/><line x1="55" y1="150" x2="13.1" y2="152.5" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/><path d="M30 78 L23.4 59.1 A20 20 0 0 1 45.5 65.4 Z" style="fill:#c9b8ec"/><line x1="30" y1="78" x2="16.2" y2="38.3" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/><polygon points="95,25 160,70 140,145 55,150 30,78" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><path d="M285 92 L285.0 50.0 A42 42 0 0 1 325.4 80.3 Z" style="fill:#f2a7b5;stroke:#fff;stroke-width:1"/><path d="M285 92 L325.4 80.3 A42 42 0 0 1 309.6 126.0 Z" style="fill:#f7c873;stroke:#fff;stroke-width:1"/><path d="M285 92 L309.6 126.0 A42 42 0 0 1 260.4 126.1 Z" style="fill:#a8dcf5;stroke:#fff;stroke-width:1"/><path d="M285 92 L260.4 126.1 A42 42 0 0 1 245.5 77.6 Z" style="fill:#b8e3a1;stroke:#fff;stroke-width:1"/><path d="M285 92 L245.5 77.6 A42 42 0 0 1 285.0 50.0 Z" style="fill:#c9b8ec;stroke:#fff;stroke-width:1"/><text x="212" y="96" text-anchor="middle" style="font-size:20px;font-style:normal">→</text><text x="285" y="158" text-anchor="middle" style="font-size:13px;font-style:normal;font-weight:700">集めると 360°</text></svg>
     ${w5E('正八角形の1つの外角は　360°÷8＝45°')}<p class="small muted">（内角の和）＋（外角の和）＝180°×n なので、外角の和は 180°×n−180°×(n−2)＝360° になります。</p></section>` },
   { id:'1-10', t:'合同な図形と記号≡', sub:'対応する頂点を順に', plan:['w5CongPick','w5Cong','w5CongPick','w5Cong','w5CongPick'], body:()=>`
