@@ -11222,7 +11222,7 @@ Object.assign(G, {
     if(t===0){ const k=ri(2,10); return fq7('∠B＝45° の直角二等辺三角形で、<i>x</i> の値を求めなさい。（単位は cm）', f7Tri({BC:k,AB:'x',angB:'45°'}), SE([k,2]), [SE([2*k]), SE([k,3]), SE([k*2,2])], '直角二等辺三角形の3辺の比は 1：1：√2', `1：√2＝${k}：<i>x</i> より <i>x</i>＝${k}√2`); }
     if(t===1){ const h=2*ri(2,8); return fq7('∠B＝45° の直角二等辺三角形で、<i>x</i> の値を求めなさい。（単位は cm）', f7Tri({AB:h,BC:'x',angB:'45°'}), SE([h,2,2]), [SE([h/2]), SE([h,2]), SE([h,3,2])], '1：1：√2 の比を使おう。分母の有理化も忘れずに。', `<i>x</i>＝${frH(h,'√2')}＝${sfmt(SE([h,2,2]))}`); }
     const s=ri(2,9), long=t===2;
-    if(long) return fq7('∠B＝30°、∠C＝90° の直角三角形で、<i>x</i>（BC）の値を求めなさい。（単位は cm）', f7Tri({AB:2*s,BC:'x',angB:'30°'}), SE([s,3]), [SE([s]), SE([2*s,3]), SE([s,2])], '30°、60°、90° の三角形の3辺の比は 1：2：√3', `AC＝${s}（斜辺の半分）、BC＝${s}√3`);
+    if(long) return fq7('∠B＝30°、∠C＝90° の直角三角形で、<i>x</i>（BC）の値を求めなさい。（単位は cm）', f7Tri({AB:2*s,BC:'x',angB:'30°'}), SE([s,3]), [SE([s]), SE([2*s,3]), SE([s,2])], '30°、60°、90° の三角形の辺の比は（30°、60°、90° に向かい合う辺の順に）1：√3：2', `AC＝${s}（斜辺の半分）、BC＝${s}√3`);
     return fq7('∠B＝30°、∠C＝90° の直角三角形で、<i>x</i>（AC）の値を求めなさい。（単位は cm）', f7Tri({AB:2*s,CA:'x',angB:'30°'}), SE([s]), [SE([s,3]), SE([2*s]), SE([s,2])], '30° の角に向かい合う辺は、斜辺の半分です。', `1：2＝<i>x</i>：${2*s} より <i>x</i>＝${s}`); },
   m7Iso(){ if(Math.random()<.5){ const s=2*ri(1,6); const ar=Math.random()<.5;
       if(ar) return mqS7(`1辺 ${s} cm の正三角形の面積は？`, '', SE([s*s,3,4]), [SE([s*s,3,2]), SE([s*s,1,2]), SE([s,3,2])], '高さは 1辺 × √3/2', `高さ ${sfmt(SE([s,3,2]))}、面積 ${s}×${sfmt(SE([s,3,2]))}÷2＝${sfmt(SE([s*s,3,4]))}`, ' cm²');
@@ -11267,8 +11267,8 @@ const M37_LESSONS = [
   { id:'1-5', t:'まとめテスト', sub:'1-1〜1-4の総まとめ', test:true, plan:['m7Hyp','m7Hyp','m7Hyp','m7Leg','m7Leg','m7Leg','m7Conv','m7Conv','m7Area','m7Area'], body:()=>`
     <section class="panel"><h3>ここまでのまとめ</h3><p>1-1〜1-4の範囲から10問出題します。</p><div class="signs"><div><i>a</i>²＋<i>b</i>²＝<i>c</i>²</div><div>斜辺はもっとも長い辺</div></div></section>` },
 
-  { id:'2-1', sec:'2　三平方の定理の利用', t:'特別な直角三角形', sub:'1：1：√2 と 1：2：√3', plan:Array(5).fill('m7Spec'), body:()=>`
-    <section class="panel"><h3>三角定規の辺の比</h3><div class="signs"><div>45°・45°・90°<br>1：1：${rtH(2)}</div><div>30°・60°・90°<br>1：2：${rtH(3)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end">${f7Tri({B:[90,176],Ay:30,BC:'1',CA:'1',AB:s7(1,2),angB:'45°',angA:'45°'})}${f7Tri({BC:s7(1,3),CA:'1',AB:'2',angB:'30°',angA:'60°'})}</div><p class="small muted">30° の角に向かい合う辺がいちばん短く、斜辺の半分です。</p></section>` },
+  { id:'2-1', sec:'2　三平方の定理の利用', t:'特別な直角三角形', sub:'1：1：√2 と 1：√3：2', plan:Array(5).fill('m7Spec'), body:()=>`
+    <section class="panel"><h3>三角定規の辺の比</h3><div class="signs"><div>45°・45°・90°<br>1：1：${rtH(2)}</div><div>30°・60°・90°<br>1：${rtH(3)}：2</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end">${f7Tri({B:[90,176],Ay:30,BC:'1',CA:'1',AB:s7(1,2),angB:'45°',angA:'45°'})}${f7Tri({BC:s7(1,3),CA:'1',AB:'2',angB:'30°',angA:'60°'})}</div><p class="small muted">30° の角に向かい合う辺がいちばん短く、斜辺の半分です。</p></section>` },
   { id:'2-2', t:'二等辺三角形・正三角形', sub:'高さと面積', plan:Array(5).fill('m7Iso'), body:()=>`
     <section class="panel"><h3>考え方</h3>${rule('頂点から底辺に垂線をひくと、底辺は2等分され、直角三角形ができる')}${ex(`〇 AB＝AC＝9 cm、BC＝6 cm の二等辺三角形 ABC の高さ AH を求めよ。`)}${f7IsoFig([110,20],[56,170],[164,170],{AB:'9',AC:'9',BC:'6',AH:'x'})}${ex(`BH＝6÷2＝3<br>AH を <i>x</i> とおくと　<i>x</i>²＋3²＝9²<br><i>x</i>²＝81−9＝72<br><i>x</i>＞0 なので <i>x</i>＝${rtH(72)}＝6${rtH(2)}　→　<b>6${rtH(2)} cm</b>`)}${ex(`〇 1辺 4 cm の正三角形 ABC の高さと面積を求めよ。`)}${f7IsoFig([110,32],[30,170],[190,170],{AB:'4',AC:'4',BC:'4'})}${ex(`BH＝4÷2＝2<br>△ABH は 30°・60°・90° の直角三角形なので<br>AB：BH：AH＝2：1：${rtH(3)}　→　AH＝2${rtH(3)}　→　<b>高さ 2${rtH(3)} cm</b><br>面積＝${frH(1,2)}×4×2${rtH(3)}＝4${rtH(3)}　→　<b>4${rtH(3)} cm²</b>`)}</section>` },
   { id:'2-3', t:'対角線の長さ', sub:'正方形・長方形', plan:Array(5).fill('m7Diag'), body:()=>`
@@ -11284,7 +11284,7 @@ const M37_LESSONS = [
     <section class="panel"><h3>円錐の高さ</h3>${rule('半径² ＋ 高さ² ＝ 母線²')}${ex('〇 底面の半径が 3 cm、母線の長さが 5 cm の円錐の高さを求めよ。')}${f7Cone()}${ex('高さを <i>x</i> とおくと　<i>x</i>²＋3²＝5²<br><i>x</i>²＝25−9＝16、<i>x</i>＞0 なので <i>x</i>＝4　→　<b>4 cm</b>')}</section>
     <section class="panel"><h3>正四角錐の高さ</h3>${rule('頂点 O から底面に垂線 OH。H は底面の対角線の交点')}${ex(`〇 底面が1辺 8 cm の正方形、OA＝10 cm の正四角錐 O-ABCD の高さ OH を求めよ。`)}${f7Pyr()}${ex(`底面の対角線 AC＝8${rtH(2)} なので　AH＝4${rtH(2)}<br>OH を <i>x</i> とおくと　<i>x</i>²＋(4${rtH(2)})²＝10²<br><i>x</i>²＝100−32＝68、<i>x</i>＞0 なので <i>x</i>＝2${rtH(17)}　→　<b>2${rtH(17)} cm</b>`)}</section>` },
   { id:'2-8', t:'まとめテスト', sub:'2-1〜2-7の総まとめ', test:true, plan:['m7Spec','m7Spec','m7Iso','m7Iso','m7Diag','m7Chord','m7Chord','m7Dist','m7Box','m7Cone'], body:()=>`
-    <section class="panel"><h3>ここまでのまとめ</h3><p>2-1〜2-7の範囲から10問出題します。</p><div class="signs"><div>直角三角形を見つける</div><div>1：1：√2、1：2：√3</div></div></section>` },
+    <section class="panel"><h3>ここまでのまとめ</h3><p>2-1〜2-7の範囲から10問出題します。</p><div class="signs"><div>直角三角形を見つける</div><div>1：1：√2、1：√3：2</div></div></section>` },
 
   { id:'3-1', sec:'章末テスト', t:'章末テスト', sub:'7章の総まとめ', test:true, plan:['m7Hyp','m7Leg','m7Conv','m7Spec','m7Iso','m7Diag','m7Chord','m7Dist','m7Box','m7Cone'], body:()=>`
     <section class="panel"><h3>7章のまとめ</h3><p>7章全体から10問出題します。間違えた問題は、そのしずくに戻って復習しよう。</p></section>` },
