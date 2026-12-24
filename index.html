@@ -1786,11 +1786,11 @@ Object.assign(G, {
   beNegC(){ const x=pick(BE_S), ok=x[0]==='I'?'am not':BE_NOT[x[1]];
     const ch = x[0]==='I' ? ['am not',"amn't","isn't","don't"] : ["isn't","aren't","don't","doesn't"];
     return { prompt:'否定文にしよう。□ に入るのは？', expr:`${x[0]} □ ${x[2]}`+beJp(beJpNeg(x[3])), enExpr:true, en:true, choices:ch, answer:ok,
-      hint:'be動詞の否定文は、be動詞のすぐ後ろに not。is not → isn’t、are not → aren’t。', explain:x[0]==='I'?'I am not は I’m not と短くできます。am not を短くした形はありません。':`${x[1]} not を短くして ${ok}。do・does は使いません。`, viz:null }; },
+      hint:'be動詞の否定文は、be動詞のすぐ後ろに not。is not → isn’t、are not → aren’t。', explain:x[0]==='I'?'I am not は I’m not と短くできます。am not を短くした形はありません。':`${x[1]} not を短くして ${ok}。do・does は使いません。<br>短縮形の指定がないときは、${x[1]} not も ${ok} も、どちらも正解です。`, viz:null }; },
   beNeg(){ const x=pick(BE_S), ok=beNeg(x), dn=['is'].includes(x[1])||x[0]==='I'?(x[0]==='I'?"don't":"doesn't"):"don't";
     const opts=[ok, `${x[0]} not ${x[1]} ${x[2]}`, `${x[0]} ${dn} ${x[2]}`, `${x[0]} ${dn} ${x[1]} ${x[2]}`];
     return { prompt:'正しい否定文は？', expr:beJpNeg(x[3]), en:true, words:true, choices:shuffle(opts), answer:ok,
-      hint:'be動詞の後ろに not を置きます。do・does は使いません。', explain:`${beSen(x)} の ${x[1]} の後ろに not を置いて ${ok}`, viz:null }; },
+      hint:'be動詞の後ろに not を置きます。do・does は使いません。', explain:`${beSen(x)} の ${x[1]} の後ろに not を置いて ${ok}`+(x[0]==='I'?'':`<br>短縮形の指定がないときは、${x[0]} ${x[1]} not ${x[2]} も ${ok} も、どちらも正解です。`), viz:null }; },
   beQ(){ const x=pick(BE_S.filter(y=>y[5])), ok=beQs(x), dd=x[1]==='is'?'Does':'Do', wb=x[1]==='is'?'Are':'Is';
     const opts=[ok, `${x[0]} ${x[1]} ${x[2].replace(/\.$/,'?')}`, `${dd} ${beSub(x[0])} ${x[2].replace(/\.$/,'?')}`, `${wb} ${beSub(x[0])} ${x[2].replace(/\.$/,'?')}`];
     return { prompt:'正しい疑問文は？', expr:x[3].replace(/。$/,'か。'), en:true, words:true, choices:shuffle([...new Set(opts)]), answer:ok,
@@ -1839,7 +1839,7 @@ const BE_LESSONS = [
     ${beEx('John is a musician.','ジョンは音楽家です。')}<p style="text-align:center">↓</p>${beEx('John is <b>not</b> a musician.','ジョンは音楽家ではありません。')}</section>
     <section class="panel"><h3>短くした形（短縮形）</h3>
     <table class="dtab"><tr><th>もとの形</th><th>短縮形</th></tr><tr><td>is not</td><td><b>isn’t</b></td></tr><tr><td>are not</td><td><b>aren’t</b></td></tr><tr><td>I am not</td><td><b>I’m not</b></td></tr></table>
-    <p class="small muted">am not を短くした形はありません。I’m not を使います。</p></section>
+    <p class="small muted">am not を短くした形はありません。I’m not を使います。</p><p><b>短縮形の指定がないときは、どちらの形も正解です。</b></p><table class="dtab"><tr><th>短縮しない形</th><th>短縮形</th></tr><tr><td>is not</td><td>isn’t</td></tr><tr><td>are not</td><td>aren’t</td></tr><tr><td>We are not classmates.</td><td>We aren’t classmates.</td></tr></table><p class="small muted">「短縮形を使って」などの指示があるときは、その指示にしたがいます。</p></section>
     <section class="panel"><h3>よくある間違い</h3><p><b style="color:var(--bad)">×</b> He doesn’t a teacher.<br><b style="color:var(--bad)">×</b> He not is a teacher.<br><b style="color:var(--good)">〇</b> He <b>is not</b>（isn’t）a teacher.</p>
     <p class="small muted">do・does を使うのは一般動詞の否定文です。</p></section>` },
   { id:'1-5', t:'疑問文', sub:'be動詞を主語の前に', plan:['beQ','beQ','beAns','beAns','beAns'], body:()=>`
