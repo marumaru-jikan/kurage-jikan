@@ -7177,16 +7177,16 @@ const M2C1_LESSONS = [
     <section class="panel"><h3>累乗をふくむ式</h3>${rule('指数をふくむ式は、かけ算になおして計算する')}${w2E('(−6x)²＝(−6x)×(−6x)＝36x²')}<p class="small muted">−(−8a)² は、(−8a)² の前に − がつくので −64a²。</p></section>` },
   { id:'1-10', t:'単項式の除法', sub:'分数の形にして約分', plan:Array(5).fill('w2DivM'), body:()=>`
     <section class="panel"><h3>単項式の除法</h3>${rule('分数の形にしてから約分する　A÷B＝'+frH('A','B'))}
-    ${w2E('15ab÷3b＝'+frH('15ab','3b')+'＝5a')}${w2E('6xy÷3x＝'+frH('6xy','3x')+'＝2y')}</section>
+    ${w2E('15ab÷3b＝'+frH('15ab','3b')+'＝5a')}${w2E('6xy÷3x＝'+frH('6xy','3x')+'＝2y')}<p class="small muted">0 でわることはできません。文字をふくむ式でわるときや、文字を約分するときは、その文字（わる式）が 0 でないことを前提としています。（上の例では b≠0、x≠0）</p></section>
     <section class="panel"><h3>わる数が分数のとき</h3>${rule('逆数をかける計算になおす　A÷'+frH('C','B')+'＝A×'+frH('B','C'))}
     ${w2E(frH('9','2')+'xy²÷'+frH('3','2')+'xy＝'+frH('9xy²','2')+'×'+frH('2','3xy')+'＝3y')}<p class="small muted">${frH('3','2')}xy の逆数は ${frH('2','3xy')}。${frH('2','3')}xy ではありません。</p></section>` },
   { id:'1-11', t:'3つの式の乗除', sub:'1つの分数にまとめる', plan:Array(5).fill('w2MD3'), body:()=>`
     <section class="panel"><h3>乗法と除法の混じった計算</h3>${rule('A÷B×C＝'+frH('A×C','B')+'　　A÷B÷C＝'+frH('A','B×C'))}
-    ${w2E('18x²y×(−3x)÷2xy<br>＝−'+frH('18x²y×3x','2xy')+'<br>＝−27x²')}<p class="small muted">符号のミスを防ぐため、まず答えの符号を決めます。</p></section>` },
+    ${w2E('18x²y×(−3x)÷2xy<br>＝−'+frH('18x²y×3x','2xy')+'<br>＝−27x²')}<p class="small muted">符号のミスを防ぐため、まず答えの符号を決めます。</p><p class="small muted">わる式は 0 でないものとします。（上の例では x≠0、y≠0）</p></section>` },
   { id:'2-1', sec:'2　文字式の利用', t:'偶数と奇数・倍数の説明', sub:'文字式を使って説明', plan:['w2Rep','w2Rep','w2Expl','w2Expl','w2Expl'], body:()=>`
     <section class="panel"><h3>整数の表し方</h3>
     <table class="dtab"><tr><th>数</th><th>表し方（m・n は整数）</th></tr><tr><td>偶数</td><td class="mth">2m</td></tr><tr><td>奇数</td><td class="mth">2m+1</td></tr><tr><td>3の倍数</td><td class="mth">3n</td></tr><tr><td>連続する3つの整数</td><td class="mth">n−1、n、n+1</td></tr></table>
-    <p class="small muted">2つの数を表すときは、m と n のように別の文字を使います。（同じ文字だと、2と4のような特別な場合だけになってしまう）</p></section>
+    <p class="small muted">2つの数を表すときは、m と n のように別の文字を使います。任意の2つの偶数を表す場合は、2m、2n のように別々の文字を使います。同じ文字を使うと、2つの数が同じ値に限定されてしまいます。</p></section>
     <section class="panel"><h3>説明のしかた</h3>${rule('奇数から偶数をひいた差は奇数になる')}
     <p>m、n を整数とすると、偶数は 2m、奇数は 2n+1 と表される。このとき、奇数から偶数をひいた差は</p>
     ${w2E('(2n+1)−2m<br>＝2n−2m+1<br>＝2(n−m)+1')}<p>n−m は整数だから、2(n−m)+1 は奇数である。<br>したがって、奇数から偶数をひいた差は奇数である。</p>
@@ -7199,7 +7199,7 @@ const M2C1_LESSONS = [
   { id:'2-3', t:'等式の変形', sub:'〔　〕の文字について解く', plan:Array(5).fill('w2Solve'), body:()=>`
     <section class="panel"><h3>等式の変形</h3>${rule('等式を方程式と同じように変形して、x＝〜 の形にすることを<br>「x について解く」という')}
     ${w2E('4x−8y＝12　〔x〕<br>4x＝12+8y　（−8y を移項）<br>x＝3+2y　（両辺を4でわる）')}
-    ${w2E('S＝abc　〔a〕<br>bc×a＝S<br>a＝'+frH('S','bc'))}</section>` },
+    ${w2E('S＝abc　〔a〕　ただし、b≠0、c≠0 とする<br>bc×a＝S<br>a＝'+frH('S','bc')+'　（両辺を bc でわる）')}<p class="small muted">等式の両辺を文字式でわるときは、その文字式が 0 でないという条件が必要です。</p></section>` },
   { id:'3-1', sec:'章末テスト', t:'章末テスト', sub:'1章の総まとめ', test:true, plan:['w2Mono','w2Deg','w2Like','m3SubP','w2Paren','w2Frac','w2Val2','w2Mul','w2DivM','w2MD3','w2Expl','w2Solve'], body:()=>`
     <section class="panel"><h3>1章　式の計算　章末テスト</h3><p>1節・2節の範囲から12問出題します。</p><p class="small muted">まちがえた問題は、もう一度その小単元を見直しましょう。</p></section>` },
 ];
