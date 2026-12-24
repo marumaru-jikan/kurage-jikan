@@ -8768,7 +8768,7 @@ Object.assign(G,{
   fz2Right(){ const t=ri(0,1), nm=t?'斜辺と他の1辺がそれぞれ等しい':'斜辺と1つの鋭角がそれぞれ等しい'; return mq2('図で、同じ印は等しいことを表す。直角三角形 ABC と DEF が合同になる条件は？', fzRightFig(t), nm, ['斜辺と1つの鋭角がそれぞれ等しい','斜辺と他の1辺がそれぞれ等しい','2組の辺とその間の角がそれぞれ等しい','3組の角がそれぞれ等しい'].filter(v=>v!==nm), '直角三角形の合同条件は2つ。どちらも「斜辺」が等しい。', nm, { words:true }); },
   fz2Quad(){ const q=pick(FZQUAD); return mq2('図の印から考えて、この四角形の名前は？', fzQuadFig(q), q[0], ['正方形','長方形','ひし形','平行四辺形','台形'].filter(v=>v!==q[0]), '辺の印（同じ長さ）と直角の印を見よう。', q[0]); },
   fz2Tree(){ const n=ri(2,3), t=ri(0,1), tot=2**n; if(t===0) return mq2(`硬貨を${n}枚投げるときの樹形図です。表と裏の出方は全部で何通り？`, fzTree(n), tot+'通り', [tot/2,tot+2,n*2,n+2,tot*2].filter(x=>x!==tot).map(x=>x+'通り'), '樹形図の右はしの数を数えよう。', `2×${n===2?'2':'2×2'}＝${tot}通り`);
-    const k=ri(1,n-1), c=n===2?2:3; return mq2(`硬貨を${n}枚投げるときの樹形図です。表がちょうど${k}枚出る確率は？`, fzTree(n), frH(c,tot), [frH(1,tot),frH(1,2),frH(c+1,tot),frH(1,n)].filter(x=>x!==frH(c,tot)), '全部の出方のうち、表が'+k+'枚のものを数える。', `${tot}通りのうち${c}通り → ${frH(c,tot)}`); },
+    const k=ri(1,n-1), c=n===2?2:3, g=gcd(c,tot), A=g>1?frH(c/g,tot/g):frH(c,tot); return mq2(`硬貨を${n}枚投げるときの樹形図です。表がちょうど${k}枚出る確率は？`, fzTree(n), A, [frH(1,tot),frH(1,2),frH(c+1,tot),frH(1,n),frH(1,3),frH(3,4)], '全部の出方のうち、表が'+k+'枚のものを数える。', `${tot}通りのうち${c}通り → ${frH(c,tot)}${g>1?'＝'+A:''}`); },
   fz2Dice(){ const s=ri(3,11), c=6-Math.abs(7-s), g=gcd(c,36), A=frH(c/g,36/g); return mq2(`2つのさいころを投げるとき、出る目の和が ${s} になる確率は？（表の色の部分）`, fzDice(s), A, [frH(c,6),frH(c+1,36),frH(1,6),frH(1,36),frH(c,12)].filter(x=>x!==A), '全部で36通り。色の部分の数を数えよう。', `色の部分は${c}通り → ${frH(c,36)}＝${A}`); },
   fz3ParSign(){ const a=pick([[1,1],[2,1],[1,2],[1,4],[3,1]]), neg=Math.random()<.5, aa=neg?[-a[0],a[1]]:a, t=ri(0,1), fig=parSVG([{a:aa}],{X:5,Y:8,ys:2,cy:neg?24:216});
     return t? mq2('このグラフは y＝ax² のグラフです。a は正の数？負の数？', fig, neg?'負の数':'正の数', [neg?'正の数':'負の数','0','決まらない'], '上に開く → a＞0、下に開く → a＜0', neg?'下に開いているので負の数':'上に開いているので正の数', { figq:true })
@@ -8960,7 +8960,7 @@ const w4yx = (a,b=0) => `y＝${w4rhs(a,b)}`;
 const w4P = (x,y) => `(${w4n(x)}, ${w4n(y)})`;
 const w4inv = (k) => `y＝${k<0?'−':''}${frH(Math.abs(k),'x')}`;
 const w4alt = (ans,k) => { const m=[...ans.matchAll(/(−?)(\d+)/g)]; if(!m.length) return null; const t=m[m.length-1], v=(t[1]?-1:1)*(+t[2]), nv=[v+1,v-1,-v,v+2,v-2,v+3,v+4][k]; if(nv===0||nv===v) return null; return ans.slice(0,t.index)+(nv<0?'−':'')+Math.abs(nv)+ans.slice(t.index+t[0].length); };
-function w4m(prompt, expr, ans, wrongs, ...rest){ const w=wrongs.filter(z=>z&&z!==ans); for(let k=0;k<7&&uniq([ans,...w]).length<4;k++){ const z=w4alt(ans,k); if(z&&z!==ans) w.push(z); } return mq2(prompt, expr, ans, w, ...rest); }
+function w4m(prompt, expr, ans, wrongs, ...rest){ const w=wrongs.filter(z=>z&&z!==ans); for(let k=0;k<7&&new Set([ans,...w].map(chKey)).size<4;k++){ const z=w4alt(ans,k); if(z&&z!==ans) w.push(z); } return mq2(prompt, expr, ans, w, ...rest); }
 const w4sb = (a,b) => `${w4n(a)}−${w4v(b)<0?'('+w4n(b)+')':w4n(b)}`;
 const w4fr = (n,d) => `${n*d<0?'−':''}${frH(Math.abs(n),Math.abs(d))}`;
 let w4N=0;
@@ -9917,8 +9917,16 @@ const pr = ts => '('+termsH(ts)+')';
 const dfm = x => String(+x.toFixed(6)).replace('-','−');
 const plainT = s => s.replace(/<[^>]+>/g,'');
 const lt = ' &lt; ', le = ' ≦ ';
+/* 選択肢の数値（分数・整数・小数）を読む。読めなければ null */
+function chVal(c){ if(c==null) return null; const t=String(c).replace(/\s/g,'');
+  let m=t.match(/^([−-]?)<spanclass="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>([^<]*)$/); if(m){ const d=+m[3]; if(!d) return null; return (m[1]?-1:1)*(+m[2])/d+'|'+m[4]; }
+  m=t.match(/^([−-]?)(\d+(?:\.\d+)?)([^\d<]*)$/); if(m) return (m[1]?-1:1)*(+m[2])+'|'+m[3];
+  return null; }
+function chKey(c){ const v=chVal(c); if(v==null) return 's:'+c; const [x,u]=v.split('|'); return 'v:'+(+x).toFixed(9)+'|'+u; }
 function mq2(prompt, expr, ans, wrongs, hint, explain, extra){
-  const ch = uniq([ans, ...wrongs.filter(w=>w && w!==ans)]).slice(0,4);
+  /* 約分すると同じ値になる選択肢（2/4 と 1/2 など）は誤答に入れない */
+  const seenV=new Set();
+  const ch=[]; for(const c of [ans, ...wrongs.filter(w=>w && w!==ans)]){ const k=chKey(c); if(seenV.has(k)) continue; seenV.add(k); ch.push(c); if(ch.length>=4) break; }
   return Object.assign({ prompt, expr, math:true, rich:true, words:ch.some(c=>plainT(c).length>9), choices:shuffle(ch), answer:ans, hint, explain, viz:null }, extra||{});
 }
 /* 値の違う誤答だけを残す（式 Map 用） */
@@ -11317,8 +11325,8 @@ Object.assign(G, {
     const title=names[0]==='表'?'ペットボトルのキャップを投げると、表、横、裏のいずれかになります。下の表は、それぞれの起こりやすさを調べた実験の結果です。':'下の表は、ある形のさいころ（1、2、3 の目がある）を投げた実験の結果です。';
     const fig=tb8([['回数',...ns],[names[0],...c1],[names[1],...c2],[names[2],...c3]]); const k=ri(0,2), C=[c1,c2,c3][k];
     const r2=v=>(Math.round(v*100)/100).toFixed(2), ans=r2(C[4]/1000);
-    const w=[r2(C[0]/200), r2([c1,c2,c3][(k+1)%3][4]/1000), (C[4]/1000).toFixed(3), r2(1-C[4]/1000), r2(C[2]/600)];
-    return mq2(title+`${names[k]}になる確率を、小数第3位を四捨五入して求めなさい。`, fig, ans, uniq(w.filter(x=>x!==ans)).slice(0,3), '回数がいちばん多い 1000 回の結果から、相対度数を求めよう。', `${C[4]}÷1000＝${d8(C[4]/1000)} → 約 ${ans}`, { figq:true }); },
+    const w=[r2(C[0]/200), r2([c1,c2,c3][(k+1)%3][4]/1000), r2(C[4]/1000+0.02), r2(1-C[4]/1000), r2(C[2]/600), r2(C[4]/1000-0.02)];
+    return mq2(title+`${names[k]}になる確率を、小数第3位を四捨五入して求めなさい。`, fig, ans, uniq(w.filter(x=>x!==ans)), '回数がいちばん多い 1000 回の結果から、相対度数を求めよう。', `${C[4]}÷1000＝${d8(C[4]/1000)} → 約 ${ans}`, { figq:true }); },
 
   /* --- 1 標本調査 --- */
   m8Kind(){ const t=ri(0,2);
