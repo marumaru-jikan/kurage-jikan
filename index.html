@@ -1759,7 +1759,8 @@ const beAnsN = x => x[5]==='I' ? "No, I'm not." : `No, ${x[5]} ${x[5]==='they'?"
 const beJp = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
 const beHi = (x, be=x[1]) => `${x[0]} <b style="color:var(--accent)">${be}</b> ${x[2]}`;
 const beNeg = x => x[0]==='I' ? 'I am not '+x[2] : `${x[0]} ${BE_NOT[x[1]]} ${x[2]}`;
-const beJpNeg = jp => jp.replace(/です。$/,'ではありません。').replace(/います。$/,'いません。').replace(/あります。$/,'ありません。').replace(/いです。$/,'くありません。');
+/* 形容詞（〜いです）は「〜くありません」、名詞・形容動詞（〜です）は「〜ではありません」、存在（います・あります）は「いません・ありません」 */
+const beJpNeg = jp => /いです。$/.test(jp)&&!/(きれい|ていねい|有名い)です。$/.test(jp) ? jp.replace(/いです。$/,'くありません。') : jp.replace(/います。$/,'いません。').replace(/あります。$/,'ありません。').replace(/です。$/,'ではありません。');
 const beBeWhy = x => x[0]==='I' ? '主語が I なので am。' : x[1]==='is' ? `主語の ${x[0]} は1人（1つ）で、I・you 以外なので is。` : x[0]==='You' ? '主語が you なので are。' : `主語の ${x[0]} は2人（2つ）以上なので are。`;
 
 Object.assign(G, {
@@ -1816,7 +1817,7 @@ const BE_LESSONS = [
     <section class="panel"><h3>一般動詞とのちがい</h3>
     <table class="dtab"><tr><th>be動詞</th><th>一般動詞</th></tr><tr><td>He <b>is</b> a teacher.<br><span class="small muted">彼は先生です。</span></td><td>He <b>likes</b> music.<br><span class="small muted">彼は音楽が好きです。</span></td></tr></table>
     <p class="small muted">日本語の「〜です」にまどわされず、動詞がどんな働きをしているかで見分けよう。「好きです」は like（一般動詞）です。</p>
-    <p class="small"><b style="color:var(--bad)">×</b> He is like music.　1つの文に be動詞と一般動詞は並べません。</p></section>` },
+    <p class="small"><b style="color:var(--bad)">×</b> He is like music.　現在形の基本的な文では、be動詞の直後に一般動詞の原形をそのまま置きません。</p></section>` },
   { id:'1-2', t:'例文', sub:'be動詞の文を読もう', plan:['beEJ','beEJ','beEJ','beJE','beJE'], body:()=>`
     <section class="panel"><h3>文の形</h3>${rule('主語（だれが）→ be動詞 → 残り')}</section>
     <section class="panel"><h3>〜です</h3>
