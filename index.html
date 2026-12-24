@@ -11353,7 +11353,7 @@ Object.assign(G, {
     return mq2(`クラスから 10 人を無作為に抽出する方法として、${ok?'適切なもの':'適切でないもの'}はどれですか。`, '', ok?G1[0]:B1[0], ok?B1.slice(0,3):G1.slice(0,3), '「無作為」とは、だれが選ばれるかが同じように起こりやすく、かたよりがないこと。', ok?`${G1[0]}　選び方にかたよりがありません。`:`${B1[0]}　選ばれる人にかたよりが出てしまいます。`, { words:true }); },
   m8Table(){ const N=pick([30,32,35,36,38,40]), k=5; let seq, ans, raw;
     for(let tries=0;tries<50;tries++){ const v=shuffle([...Array(N)].map((_,i)=>i+1)).slice(0,k); seq=[]; const used=[];
-      v.forEach((x,i)=>{ if(Math.random()<.5) seq.push(ri(N+1,99)); seq.push(x); used.push(x); if(i===2) seq.push(pick(used.slice(0,2))); });
+      v.forEach((x,i)=>{ if(Math.random()<.5) seq.push(ri(N+1,99)); seq.push(x); used.push(x); if(i===2) seq.push(pick(used.slice(0,2))); if(i===1&&Math.random()<.5) seq.push(0); });
       while(seq.length<16) seq.push(ri(1,99)); seq=seq.slice(0,16);
       const sel=[]; for(const x of seq){ if(x>=1&&x<=N&&!sel.includes(x)) sel.push(x); if(sel.length===k) break; }
       if(sel.length<k) continue; ans=sel; raw=seq; break; }
@@ -11363,14 +11363,14 @@ Object.assign(G, {
     const w4=[]; for(const x of raw){ const y=x>N?x-N:x; if(y>=1&&!w4.includes(y)) w4.push(y); if(w4.length===k) break; }
     const pad=s=>s.toString().padStart(2,'0');
     const fig=`<div class="rnd">${raw.map((x,i)=>i===0?`<b>${pad(x)}</b>`:pad(x)).join(' ')}</div>`;
-    return mq2(`3年2組（${N} 人）から、乱数表を使って ${k} 人を無作為に選びます。下の数は乱数表の一部で、<b>太字</b>の数から右へ順に読みます。選ばれる ${k} 人の出席番号を、番号の小さい順に答えなさい。`, fig, A, uniq([fmtL(dup),w1,fmtL(w3),fmtL(w4),fmtL([...ans.slice(0,4),N]),fmtL([...ans.slice(1),N-1===ans[0]?N-2:N-1].filter((x,i,a)=>a.indexOf(x)===i))].filter(s=>s!==A&&s.split('，').length===k&&new Set(s.split('，')).size===k||s===fmtL(dup)&&s!==A)).slice(0,3), `${N} より大きい数と、すでに出た数はとばします。`, `${N} をこえる数と、2回目に出た数をとばして、${ans.join('、')} を選びます。小さい順に ${A}。`, { figq:true, words:true }); },
+    return mq2(`3年2組（${N} 人）から、乱数表を使って ${k} 人を無作為に選びます。下の数は乱数表の一部で、<b>太字</b>の数から右へ順に読みます。選ばれる ${k} 人の出席番号を、番号の小さい順に答えなさい。`, fig, A, uniq([fmtL(dup),w1,fmtL(w3),fmtL(w4),fmtL([...ans.slice(0,4),N]),fmtL([...ans.slice(1),N-1===ans[0]?N-2:N-1].filter((x,i,a)=>a.indexOf(x)===i))].filter(s=>s!==A&&s.split('，').length===k&&new Set(s.split('，')).size===k||s===fmtL(dup)&&s!==A)).slice(0,3), `00、${N} より大きい数、すでに出た数はとばします。`, `00 と ${N} をこえる数、2回目に出た数をとばして、${ans.join('、')} を選びます。小さい順に ${A}。`, { figq:true, words:true }); },
 
   /* --- 2 標本調査の活用 --- */
   m8Ratio(){ const t=ri(0,2);
     if(t===0){ const n=pick([50,100,200,40,80,250]); let d,N; do{ d=ri(1,6); N=pick([5000,6000,8000,10000,12000,4000,20000]); }while((N*d)%n);
       return mq2(`ある工場で大量に製造される品物から ${n} 個を無作為に抽出したところ、そのうち ${d} 個が不良品でした。${N} 個の品物を製造したとき、発生する不良品の数は、およそ何個と推定されますか。`, '', `およそ ${N*d/n} 個`, [`およそ ${Math.round(N/d)} 個`, `およそ ${N*d/100===N*d/n?N*d/n*2:N*d/100} 個`, `およそ ${N-N*d/n} 個`, `およそ ${N*d/n*10} 個`], `不良品の割合は ${d}／${n}。それを ${N} 個にかけよう。`, `${N}×${frH(d,n)}＝${N*d/n}（個）`); }
     if(t===1){ const c=pick([30,32,35,36,40]), m=ri(3,12); let S; do{ S=ri(200,800); }while((S*m)%c);
-      return mq2(`A さんの中学校の生徒数は ${S} 人です。今日、A さんのいる ${c} 人のクラスで、昨日のサッカーの大会をテレビで見た人が ${m} 人いることを知りました。この大会をテレビで見た A さんの中学校の生徒数は、およそ何人と推定されますか。`, '', `およそ ${S*m/c} 人`, [`およそ ${S-S*m/c} 人`, `およそ ${Math.round(S*m/(c-m))} 人`, `およそ ${S*m/c+m} 人`, `およそ ${S*m/c*2} 人`], `クラスを標本と考えます。見た人の割合 ${m}／${c} を全校生徒にかけよう。`, `${S}×${frH(m,c)}＝${S*m/c}（人）`); }
+      return mq2(`A さんの中学校の全校生徒 ${S} 人の中から、無作為に ${c} 人を選んで調べたところ、昨日のサッカーの大会をテレビで見た人が ${m} 人いました。この大会をテレビで見た A さんの中学校の生徒数は、およそ何人と推定されますか。`, '', `およそ ${S*m/c} 人`, [`およそ ${S-S*m/c} 人`, `およそ ${Math.round(S*m/(c-m))} 人`, `およそ ${S*m/c+m} 人`, `およそ ${S*m/c*2} 人`], `無作為に選んだ ${c} 人を標本と考えます。見た人の割合 ${m}／${c} を全校生徒にかけよう。`, `${S}×${frH(m,c)}＝${S*m/c}（人）`); }
     const T=pick([240,300,400,360,500,600]); let s,w; do{ s=pick([20,30,40,50]); w=ri(3,s-3); }while((T*w)%s);
     const W=T*w/s; return mq2(`袋の中に、同じ大きさの白玉と赤玉があわせて ${T} 個はいっています。よくかき混ぜてから ${s} 個の玉を取り出したところ、白玉は ${w} 個でした。袋の中の白玉は、およそ何個と推定されますか。`, '', `およそ ${W} 個`, [`およそ ${T-W} 個`, `およそ ${T*w/(s-w)===Math.round(T*w/(s-w))?T*w/(s-w):Math.round(T*w/(s-w))} 個`, `およそ ${W+w} 個`, `およそ ${W*2} 個`], `取り出した玉で、白玉の割合は ${w}／${s}。母集団でも同じ割合と考えます。`, `${T}×${frH(w,s)}＝${W}（個）。赤玉はおよそ ${T-W} 個です。`); },
   m8Mix(){ const t=ri(0,1);
@@ -11408,11 +11408,11 @@ const M38_LESSONS = [
   { id:'1-3', t:'無作為に抽出する', sub:'かたよりなく選ぶ', plan:Array(5).fill('m8Rand'), body:()=>`
     <section class="panel"><h3>無作為抽出</h3>${rule('母集団を代表するように、かたよりなく標本を取り出すことを、無作為に抽出するという')}<div class="signs"><div>乱数さい</div><div>乱数表</div><div>コンピュータ</div><div>くじ・カード</div></div><p class="small muted">「希望者」「委員」「1番から順に」などは、かたよりが出るので無作為ではありません。</p></section>` },
   { id:'1-4', t:'乱数表の使い方', sub:'番号を読みとる', plan:Array(5).fill('m8Table'), body:()=>`
-    <section class="panel"><h3>読み方</h3>${rule('はじめの数を決めて、決めた向きに順に読む<br>・母集団の番号より大きい数はとばす<br>・すでに出た数はとばす')}${ex('35 人から選ぶ<br>59　97　84　14　90　14　21<br>→ 14、21 …（59、97、84、90、2回目の 14 はとばす）')}</section>` },
+    <section class="panel"><h3>読み方</h3>${rule('はじめの数を決めて、決めた向きに順に読む<br>・00 はとばす（0 番の人はいない）<br>・母集団の番号より大きい数はとばす<br>・すでに出た数はとばす')}${ex('出席番号 1〜35 の 35 人から選ぶ<br>59　97　00　84　14　90　14　21<br>→ 14、21 …（59、97、00、84、90、2回目の 14 はとばす）')}</section>` },
   { id:'1-5', t:'まとめテスト', sub:'1-1〜1-4の総まとめ', test:true, plan:['m8Kind','m8Kind','m8Kind','m8Term','m8Term','m8Term','m8Rand','m8Rand','m8Table','m8Table'], body:()=>`
     <section class="panel"><h3>ここまでのまとめ</h3><p>1-1〜1-4の範囲から10問出題します。</p><div class="signs"><div>母集団 → 標本</div><div>無作為に抽出</div></div></section>` },
 
-  { id:'2-1', sec:'2　標本調査の活用', t:'割合で推定する', sub:'標本の割合 ＝ 母集団の割合', plan:Array(5).fill('m8Ratio'), body:()=>`
+  { id:'2-1', sec:'2　標本調査の活用', t:'割合で推定する', sub:'標本の割合 ≒ 母集団の割合', plan:Array(5).fill('m8Ratio'), body:()=>`
     <section class="panel"><h3>考え方</h3>${rule('無作為に抽出した標本での割合は、母集団での割合とおよそ等しいと考えてよい')}${ex(`〇 製品を無作為に 50 個取り出すと、不良品が 2 個あった。1日に 6000 個製造すると、不良品はおよそ何個？<br>6000×${frH(2,50)}＝240　→　<b>およそ 240 個</b>`)}${ex(`〇 白と黒の碁石が合わせて 300 個ある。無作為に 20 個取り出すと、白が 12 個あった。白はおよそ何個？<br>300×${frH(12,20)}＝180　→　<b>およそ 180 個</b>`)}</section>` },
   { id:'2-2', t:'比例式で推定する', sub:'白玉を入れて数える', plan:Array(5).fill('m8Mix'), body:()=>`
     <section class="panel"><h3>白玉を入れる方法</h3>${rule('（箱の黒玉）：（入れた白玉）＝（取り出した黒玉）：（取り出した白玉）')}${ex('〇 箱の中に黒玉がたくさん入っている。白玉 100 個を入れてよくかき混ぜ、無作為に 100 個取り出すと、白玉が 8 個ふくまれていた。箱の中の黒玉はおよそ何個？<br>取り出した黒玉：100−8＝92 個<br><i>x</i>：100＝92：8<br>8<i>x</i>＝9200、<i>x</i>＝1150　→　<b>およそ 1150 個</b>')}<p class="small muted">「一の位を四捨五入」などの指示があれば、最後にそろえます。</p></section>` },
