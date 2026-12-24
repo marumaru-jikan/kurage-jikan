@@ -2331,7 +2331,7 @@ const PL_REG = [
 const PL_IRR = [['child','children','子ども'],['foot','feet','足'],['man','men','男性'],['woman','women','女性'],['tooth','teeth','歯'],['mouse','mice','ネズミ'],['person','people','人'],['fish','fish','魚'],['sheep','sheep','羊']];
 const PL_UNC = [['milk','牛乳'],['water','水'],['tea','紅茶'],['juice','ジュース'],['bread','パン'],['rice','米・ごはん'],['money','お金'],['paper','紙'],['music','音楽'],['homework','宿題'],['snow','雪'],['rain','雨']];
 const PL_AN = [['apple','an'],['egg','an'],['orange','an'],['umbrella','an'],['eraser','an'],['album','an'],['animal','an'],['old car','an'],['hour','an'],['book','a'],['dog','a'],['pen','a'],['bag','a'],['desk','a'],['banana','a'],['big apple','a'],['cat','a'],['uniform','a']];
-const plRule = sg => PL_IRR.some(v=>v[0]===sg) ? '不規則に変化する名詞。' : /[^aeiou]y$/.test(sg) ? 'パターン③ 語尾が〈子音字＋y〉→ y を i にかえて es。' : /(fe|f)$/.test(sg) ? 'パターン④ 語尾が f・fe → f(e) を v にかえて es。' : /(s|sh|ch|o|x)$/.test(sg) ? 'パターン② 語尾が s・sh・ch・o・x → es。' : 'パターン① ふつうは s。';
+const plRule = sg => PL_IRR.some(v=>v[0]===sg) ? '不規則に変化する名詞。' : /[^aeiou]y$/.test(sg) ? 'パターン③ 語尾が〈子音字＋y〉→ y を i にかえて es。' : /(fe|f)$/.test(sg) ? 'パターン④ 語尾が f・fe → f(e) を v にかえて es。（例外：roof → roofs、chief → chiefs）' : /o$/.test(sg) ? 'パターン② 語尾が o → es。（例外：photo → photos、piano → pianos）' : /(s|sh|ch|x)$/.test(sg) ? 'パターン② 語尾が s・sh・ch・x → es。' : 'パターン① ふつうは s。';
 const plJ = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
 const PL_NUM = [['I have two □.','私は{}を2つ持っています。',2],['I have a □.','私は{}を1つ持っています。',1],['There are three □ here.','ここに{}が3つあります。',3],['I want one □.','私は{}が1つほしいです。',1],['We need some □.','私たちはいくつかの{}が必要です。',2],['Look at those □.','あれらの{}を見て。',2],['This □ is nice.','この{}はすてきです。',1]];
 
@@ -2340,7 +2340,7 @@ Object.assign(G, {
     return { prompt:'どちらの名詞？', expr:`${w[0]}<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${c?w[2]:w[1]}</span>`, enExpr:true, words:true, choices:['数えられる名詞','数えられない名詞'], answer:a,
       hint:'1つ、2つと数えられるかどうか。液体・材料・形の決まっていないものは数えられません。', explain:c?`${w[0]} は数えられる名詞。複数形は ${w[1]}。`:`${w[0]} は数えられない名詞。a・an を付けず、複数形にもしません。`, viz:null }; },
   plA(){ const r=Math.random(); if(r<.2){ const w=pick(PL_UNC);
-      return { prompt:'□ に入るのは？', expr:`I want □ ${w[0]}.`+plJ(`${w[1]}がほしいです。`), enExpr:true, en:true, words:true, choices:['a','an','何も入らない'], answer:'何も入らない',
+      return { prompt:'□ に入るのは？', expr:`I like □ ${w[0]}.`+plJ(`私は${w[1]}が好きです。`), enExpr:true, en:true, words:true, choices:['a','an','何も入らない'], answer:'何も入らない',
         hint:'数えられない名詞には a・an を付けません。', explain:`${w[0]} は数えられない名詞なので、a・an は付けません。`, viz:null }; }
     const w=pick(PL_AN), note = w[0]==='hour'?'hour の h は読まないので、発音は「アワー」＝母音で始まる。': w[0]==='uniform'?'uniform は「ユ」の音（子音）で始まるので a。': w[0].includes(' ')?`すぐ後ろの ${w[0].split(' ')[0]} の発音で決まる。`:'';
     return { prompt:'□ に入るのは？', expr:`This is □ ${w[0]}.`, enExpr:true, en:true, words:true, choices:['a','an','何も入らない'], answer:w[1],
