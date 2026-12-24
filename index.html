@@ -2092,7 +2092,8 @@ const QW_LESSONS = [
     <section class="panel"><h3>文の形</h3>${rule('疑問詞 ＋ 疑問文 ?')}
     ${beEx('Is this a pen?','これはペンですか。')}<p style="text-align:center">↓</p>${beEx('<b>What</b> is this?','これは何ですか。')}
     ${beEx('Do you like music?','あなたは音楽が好きですか。')}<p style="text-align:center">↓</p>${beEx('<b>What</b> do you like?','あなたは何が好きですか。')}
-    ${beEx('Did you go to the park?','あなたは公園へ行きましたか。')}<p style="text-align:center">↓</p>${beEx('<b>Where</b> did you go?','あなたはどこへ行きましたか。')}</section>
+    ${beEx('Did you go to the park?','あなたは公園へ行きましたか。')}<p style="text-align:center">↓</p>${beEx('<b>Where</b> did you go?','あなたはどこへ行きましたか。')}
+    <p class="small"><b style="color:var(--bad)">注意！</b> 疑問詞が主語のときは、疑問文の形にしません。〈疑問詞 ＋ 動詞 〜?〉の語順になります。</p>${beEx('<b>Who plays</b> the piano?','だれがピアノを弾きますか。')}</section>
     <section class="panel"><h3>基本文</h3>
     ${beEx('<b>What</b> is he writing? — He is writing a song.','彼は何を書いていますか。— 曲を書いています。')}
     ${beEx('<b>Who</b> sings this song? — We do.','だれがこの歌を歌いますか。— 私たちが歌います。')}
@@ -2117,10 +2118,13 @@ const QW_LESSONS = [
     ${qwRow('who','だれ','Who is your English teacher?','<b>Ms. Brown</b> is.')}
     ${qwRow('whose＋名詞','だれの〜','Whose guitar is this?','It is <b>mine</b>.')}
     ${qwRow('whose','だれのもの','Whose is this guitar?','It is <b>mine</b>.')}</table></section>
-    <section class="panel"><h3>who が主語のとき</h3>${rule('who は 三人称単数現在 あつかい → 動詞に s')}
-    ${beEx('<b>Who plays</b> the piano? — Yui <b>does</b>.','だれがピアノを弾きますか。— ユイです。')}
-    ${beEx('<b>Who made</b> this cake? — My sister <b>did</b>.','だれがこのケーキを作りましたか。— 姉です。')}
-    <p class="small muted">答えは「主語 ＋ does（do・did）.」の形にします。</p></section>
+    <section class="panel"><h3>who が主語のとき</h3>${rule('Who ＋ 動詞 〜?（疑問文の語順にしない）<br>現在の一般動詞は、ふつう三人称単数あつかい → 動詞に s')}
+    <table class="dtab"><tr><th>動詞</th><th>質問</th><th>答え方</th></tr>
+    <tr><td>一般動詞</td><td style="text-align:left"><b>Who plays</b> the piano?</td><td style="text-align:left">Yui <b>does</b>.<br>（We <b>do</b>.）</td></tr>
+    <tr><td>一般動詞（過去）</td><td style="text-align:left"><b>Who made</b> this cake?</td><td style="text-align:left">My sister <b>did</b>.</td></tr>
+    <tr><td>be動詞</td><td style="text-align:left"><b>Who is</b> busy?</td><td style="text-align:left">Ken <b>is</b>.</td></tr>
+    <tr><td>助動詞</td><td style="text-align:left"><b>Who can</b> swim?</td><td style="text-align:left">I <b>can</b>.</td></tr></table>
+    <p class="small muted">答えは〈主語 ＋ 質問の動詞に合わせた語〉。一般動詞なら do・does・did、be動詞なら am・is・are、助動詞ならその助動詞を使います。答える主語（We・Yui など）に合わせて do・does を選びます。答えが複数だとはっきりしている場合は、Who <b>are</b> those girls? のように数に合わせることもあります。</p></section>
     <section class="panel"><h3>「〜のもの」</h3><table class="dtab"><tr><th>私の</th><th>私のもの</th></tr><tr><td>my</td><td><b>mine</b></td></tr><tr><td>your</td><td><b>yours</b></td></tr><tr><td>Ken’s</td><td><b>Ken’s</b></td></tr></table></section>` },
   { id:'11-4', t:'when・where・why・how', sub:'いつ・どこ・なぜ・どのように', plan:['qwWw','qwWw','qwWw','qwWwA','qwWwA'], body:()=>`
     <section class="panel"><h3>when・where・why・how</h3>
@@ -2285,7 +2289,8 @@ const PT_LESSONS = [
     <table class="dtab"><tr><th></th><th>付け方</th><th>例</th></tr>
     <tr><td>パターン①</td><td>原形＋<b>ed</b></td><td>play → play<b>ed</b></td></tr>
     <tr><td>パターン②<br><span class="small">語尾が e</span></td><td>原形＋<b>d</b></td><td>like → like<b>d</b></td></tr>
-    <tr><td>パターン③<br><span class="small">子音字＋y</span></td><td>y → <b>ied</b></td><td>study → stud<b>ied</b></td></tr><tr><td>パターン④<br><span class="small">短母音＋子音字</span></td><td>最後の子音字を重ねて <b>ed</b></td><td>stop → stop<b>ped</b><br>plan → plan<b>ned</b><br>drop → drop<b>ped</b></td></tr></table>
+    <tr><td>パターン③<br><span class="small">子音字＋y</span></td><td>y → <b>ied</b></td><td>study → stud<b>ied</b></td></tr><tr><td>パターン④<br><span class="small">強く読む短母音＋子音字1つ</span></td><td>最後の子音字を重ねて <b>ed</b></td><td>stop → stop<b>ped</b><br>plan → plan<b>ned</b><br>drop → drop<b>ped</b></td></tr></table>
+    <p class="small"><b style="color:var(--bad)">注意！</b> 重ねるのは、〈短母音＋子音字1つ〉で終わり、<b>最後の音節を強く読む</b>語が基本です。<br>visit → visit<b>ed</b>（最後の音節を強く読まない）　fix → fix<b>ed</b>（x・w・y で終わる語は重ねない）</p>
     <p class="small"><b style="color:var(--bad)">注意！</b> play → <b>played</b>（a＋y は母音字＋y なので、そのまま ed）</p></section>
     <section class="panel"><h3>パターン⑤　不規則動詞</h3>${rule('ed を付けずに、不規則に形が変わる')}
     ${beEx('He <b>wrote</b> a song.','彼は曲を書きました。（write → wrote）')}${beEx('She <b>took</b> a picture.','彼女は写真をとりました。（take → took）')}
@@ -2651,8 +2656,8 @@ const PRG_LESSONS = [
     <section class="panel"><h3>ing の付け方</h3>
     <table class="dtab"><tr><th></th><th>付け方</th><th>例</th></tr>
     <tr><td>パターン①</td><td>原形＋<b>ing</b></td><td>play → play<b>ing</b></td></tr>
-    <tr><td>パターン②<br><span class="small">語尾が e</span></td><td>e をとって <b>ing</b></td><td>make → mak<b>ing</b></td></tr>
-    <tr><td>パターン③<br><span class="small">短母音＋子音字</span></td><td>最後の1字を重ねて <b>ing</b></td><td>swim → swim<b>ming</b></td></tr></table>
+    <tr><td>パターン②<br><span class="small">語尾が発音しない e</span></td><td>e をとって <b>ing</b></td><td>make → mak<b>ing</b></td></tr>
+    <tr><td>パターン③<br><span class="small">強く読む短母音＋子音字1つ</span></td><td>最後の1字を重ねて <b>ing</b></td><td>swim → swim<b>ming</b></td></tr></table>
     <p class="small muted">ほとんどの動詞はパターン①です。パターン③になる動詞は、下の一覧で確認しておきましょう。</p></section>
     <section class="panel"><h3>例外・条件に注意</h3>
     <table class="dtab"><tr><th>ルール</th><th>例</th></tr>
@@ -2687,6 +2692,7 @@ const PP_LESSONS = [
     <section class="panel"><h3>過去進行形</h3>${rule('was・were ＋ 動詞の ing 形<br>→「（その時）〜していた」')}
     <p><b>過去形</b>：過去の出来事・習慣・状態を表す</p>${tlSVG('past')}${beEx('He <b>played</b> the guitar.','彼はギターを弾きました。')}${beEx('I <b>played</b> tennis every day.','私は毎日テニスをしていました。（過去の習慣）')}<p class="small muted">過去形も「〜していました」と訳すことがあります。和訳だけで決めず、<b>その時、動作が進行中だったか</b>（was・were ＋ ing）で区別しよう。</p>
     <p><b>過去進行形</b>：過去のある時に、している最中だったこと</p>${tlSVG('pprog')}${beEx('He <b>was playing</b> the guitar then.','彼はその時、ギターを弾いていました。')}</section>
+    <section class="panel"><h3>くらべてみよう</h3>${beEx('I <b>lived</b> there for five years.','私はそこに5年間住んでいました。（過去形：過去の期間の状態）')}${beEx('I <b>was studying</b> at seven.','私は7時に勉強していました。（過去進行形：7時の時点で進行中）')}<p class="small muted">過去形は「1回だけ」とは限りません。過去の期間・習慣・状態も表します。</p></section>
     <section class="panel"><h3>現在進行形とくらべよう</h3>
     <table class="dtab"><tr><th></th><th>現在進行形</th><th>過去進行形</th></tr><tr><td>I</td><td>am playing</td><td><b>was</b> playing</td></tr><tr><td>he・she・it</td><td>is playing</td><td><b>was</b> playing</td></tr><tr><td>you・we・they</td><td>are playing</td><td><b>were</b> playing</td></tr></table>
     <p class="small muted">then（その時）、at seven yesterday（昨日の7時に）、when I called you（私が電話した時）などといっしょによく使います。</p></section>
@@ -2827,7 +2833,7 @@ const FT_LESSONS = [
     <section class="panel"><h3>be は主語で変わる</h3>
     <table class="dtab"><tr><th>主語</th><th>形</th></tr><tr><td>I</td><td><b>am</b> going to play</td></tr><tr><td>he・she・it・1人（1つ）</td><td><b>is</b> going to play</td></tr><tr><td>you・we・they・2人以上</td><td><b>are</b> going to play</td></tr></table>
     ${beEx('I <b>am going to</b> visit Kyoto next week.','私は来週、京都を訪れるつもりです。')}${beEx('They <b>are going to</b> watch a movie tonight.','彼らは今夜、映画を見るつもりです。')}</section>
-    <section class="panel"><h3>注意</h3><p><b style="color:var(--bad)">×</b> He is going to plays the guitar.<br><b style="color:var(--good)">〇</b> He is going to <b>play</b> the guitar.</p><p class="small muted">be going to で未来を表す場合、後ろには動詞の原形を置きます。</p></section>` },
+    <section class="panel"><h3>注意</h3><p><b style="color:var(--bad)">×</b> He is going to plays the guitar.<br><b style="color:var(--good)">〇</b> He is going to <b>play</b> the guitar.</p><p class="small muted">be going to で未来を表す場合、後ろには動詞の原形を置きます。この to は〈to ＋ 動詞の原形〉（不定詞）の to です。</p><p class="small muted">to の後ろがいつも原形とは限りません。look forward to <b>seeing</b> you（あなたに会うのを楽しみにしている）の to は前置詞なので、後ろは名詞や ing 形になります。</p></section>` },
   { id:'8-3', t:'will', sub:'〜するでしょう・〜します', plan:['ftWl','ftWl','ftWl','ftBase','ftBase'], body:()=>`
     <section class="panel"><h3>ルール</h3>${rule('will ＋ 動詞の原形<br>→「〜するでしょう」「〜します（するつもりです）」')}
     ${beEx('He <b>will play</b> the guitar tomorrow.','彼は明日、ギターを弾くでしょう。')}</section>
@@ -2921,8 +2927,11 @@ const RV1_LESSONS = [
     <tr><td>現在</td><td>He <b>is</b> busy.</td><td>He <b>plays</b> tennis.</td></tr>
     <tr><td>現在進行形</td><td colspan="2">He <b>is playing</b> tennis now.</td></tr>
     <tr><td>未来</td><td colspan="2">He <b>is going to play</b> tennis.<br>He <b>will play</b> tennis tomorrow.</td></tr></table></section>
-    <section class="panel"><h3>時を表す言葉に注目</h3>
-    <div class="kwl"><div><b>yesterday・last 〜・〜 ago</b><span>過去</span></div><div><b>then・when 〜</b><span>過去進行形</span></div><div><b>every 〜・usually</b><span>現在（ふだんのこと）</span></div><div><b>now・Look!</b><span>現在進行形</span></div><div><b>tomorrow・next 〜</b><span>未来</span></div></div>
+    <section class="panel"><h3>時を表す言葉は「目安」</h3>
+    <div class="kwl"><div><b>yesterday・last 〜・〜 ago</b><span>過去</span></div><div><b>then・when 〜</b><span>過去・過去進行形</span></div><div><b>every 〜・usually</b><span>現在（ふだんのこと）</span></div><div><b>now・Look!</b><span>現在・現在進行形</span></div><div><b>tomorrow・next 〜</b><span>未来</span></div></div>
+    <p class="small"><b style="color:var(--bad)">注意！</b> 時を表す言葉は時制を考える<b>目安</b>で、それだけで形は決まりません。</p>
+    ${beEx('I <b>lived</b> there then.','私はその時、そこに住んでいました。（過去の状態 → 過去形）')}${beEx('I <b>know</b> the answer now.','私は今、答えを知っています。（状態 → 現在形）')}${beEx('The train <b>leaves</b> tomorrow.','電車は明日出発します。（時刻表で決まった予定 → 現在形）')}
+    <p class="small muted">動作が進行中か、状態か、習慣か、予定かを、文の意味から判断しよう。</p>
     <p class="small muted">1章〜8章の問題から、毎回ちがう20問がランダムに出ます。</p></section>` },
 ];
 
@@ -2990,7 +2999,7 @@ const AX_CM = [
   ['窓を開けてくれませんか。','□ you open the window?','Can','依頼「〜してくれませんか」→ Can you 〜?'],
   ['彼は病気かもしれません。','He □ be sick.','may','推量「〜かもしれない」→ may。'],
   ['私は100メートルを12秒で走ることができます。','I □ run 100 meters in 12 seconds.','can','能力「〜できる」→ can。'],
-  ['（先生に）入ってもよろしいですか。','□ I come in?','May','ていねいに許可を求める → May I 〜?（Can I 〜? よりていねい）'],
+  ['（先生に、より改まった言い方で）入ってもよろしいですか。','□ I come in?','May','より改まった、ていねいな許可の求め方 → May I 〜?（Can I 〜? も文法的には正しい）'],
   ['鳥は空を飛ぶことができます。','Birds □ fly.','can','能力「〜できる」→ can。'],
   ['彼女は遅れて来るかもしれません。','She □ come late.','may','推量「〜かもしれない」→ may。'],
 ];
@@ -3107,7 +3116,7 @@ const AX_LESSONS = [
     <section class="panel"><h3>助動詞</h3>${rule('助動詞 ＋ 動詞の原形<br>動詞に「できる」「してもいい」「しなければならない」などの意味をそえる')}
     ${beEx('He <b>plays</b> the guitar.','彼はギターを弾きます。')}<p style="text-align:center">↓</p>${beEx('He <b>can play</b> the guitar.','彼はギターを弾くことができます。')}</section>
     <section class="panel"><h3>3つのルール</h3>
-    <p>① どんな主語でも同じ形（<b style="color:var(--bad)">×</b> He cans）</p><p>② 後ろの動詞は原形（<b style="color:var(--bad)">×</b> He can plays）</p><p>③ 否定文は助動詞の後ろに not、疑問文は助動詞を主語の前に</p>
+    <p>① can・may・must・should・will などの助動詞は、どんな主語でも同じ形（<b style="color:var(--bad)">×</b> He cans）</p><p class="small muted">※ have to は助動詞と同じような意味を表しますが、has to・had to のように形が変わります。</p><p>② 後ろの動詞は原形（<b style="color:var(--bad)">×</b> He can plays）</p><p>③ 否定文は助動詞の後ろに not、疑問文は助動詞を主語の前に</p>
     ${beEx('He <b>cannot</b>（can’t）play the guitar.','彼はギターを弾くことができません。')}${beEx('<b>Can</b> he play the guitar?','彼はギターを弾くことができますか。')}</section>
     <section class="panel"><h3>おもな助動詞</h3><div class="kwl"><div><b>can</b><span>〜できる・〜してもいい</span></div><div><b>may</b><span>〜してもいい・〜かもしれない</span></div><div><b>must</b><span>〜しなければならない・〜にちがいない</span></div><div><b>should</b><span>〜すべきだ</span></div><div><b>will</b><span>〜するでしょう・〜します</span></div></div></section>` },
   { id:'9-2', t:'can', sub:'可能・許可・依頼', plan:['axCan','axCan','axCan','axCan','axCan'], body:()=>`
@@ -3123,22 +3132,23 @@ const AX_LESSONS = [
     <table class="dtab"><tr><th>意味</th><th>例</th></tr>
     <tr><td>許可<br>「〜してもいい」</td><td style="text-align:left">You <b>may</b> use this room.<br><span class="small muted">この部屋を使ってもいいです。</span><br><b>May I</b> sit here? — Sure.<br><span class="small muted">ここに座ってもいいですか。— いいですよ。</span></td></tr>
     <tr><td>推量<br>「〜かもしれない」</td><td style="text-align:left">It <b>may</b> rain this afternoon.<br><span class="small muted">今日の午後、雨が降るかもしれません。</span><br>He <b>may</b> be at home.<br><span class="small muted">彼は家にいるかもしれません。</span></td></tr></table></section>
-    <section class="panel"><h3>否定</h3>${beEx('You <b>may not</b> swim here.','ここで泳いではいけません。')}
+    <section class="panel"><h3>否定：may not の2つの意味</h3>${beEx('You <b>may not</b> swim here.','ここで泳いではいけません。（許可しない）')}${beEx('He <b>may not</b> come today.','彼は今日、来ないかもしれません。（推量）')}<p class="small muted">may not には「〜してはいけない」と「〜しないかもしれない」の2つの意味があります。文の流れで判断しよう。</p>
     <p class="small muted">May I 〜? への答えは Sure. ／ Yes, you may. ／ Of course. など。</p></section>` },
   { id:'9-4', t:'使い分け', sub:'can と may', plan:['axCM','axCM','axCM','axCM','axCM'], body:()=>`
     <section class="panel"><h3>can と may</h3>
     <table class="dtab"><tr><th>意味</th><th>can</th><th>may</th></tr>
-    <tr><td>〜できる</td><td>〇</td><td>×</td></tr><tr><td>〜してもいい</td><td>〇</td><td>〇（ていねい）</td></tr><tr><td>〜してくれませんか</td><td>〇 Can you 〜?</td><td>×</td></tr><tr><td>〜かもしれない</td><td>×</td><td>〇</td></tr></table></section>
+    <tr><td>〜できる</td><td>〇</td><td>×</td></tr><tr><td>〜してもいい</td><td>〇</td><td>〇（ていねい）</td></tr><tr><td>〜してくれませんか</td><td>〇 Can you 〜?</td><td>×</td></tr><tr><td>〜かもしれない</td><td>△<br><span class="small">一般的にありうること</span></td><td>〇<br><span class="small">その場の推量</span></td></tr></table>
+    ${beEx('It <b>can</b> be dangerous.','それは危険なこともあります。（一般的にありうること）')}${beEx('It <b>may</b> rain this afternoon.','今日の午後、雨が降るかもしれません。（その場の推量）')}<p class="small muted">中学では「〜かもしれない」は may と覚えておけば大丈夫です。can は「（一般に）〜することがある」という可能性を表すことがあります。</p></section>
     <section class="panel"><h3>許可を求めるとき</h3>${beEx('<b>Can I</b> use your pen?','ペンを使ってもいい？（友だちに）')}${beEx('<b>May I</b> come in?','入ってもよろしいですか。（先生や目上の人に）')}
     <p class="small muted">May I 〜? のほうが、ていねいな言い方です。</p></section>
-    <section class="panel"><h3>見分け方</h3><p>・「〜できる」→ can</p><p>・「〜かもしれない」→ may</p><p>・「〜してくれませんか」→ Can you 〜?</p></section>` },
+    <section class="panel"><h3>見分け方</h3><p>・「〜できる」→ can</p><p>・「（この場合）〜かもしれない」→ may</p><p>・「〜してくれませんか」→ Can you 〜?</p></section>` },
   { id:'9-5', t:'must', sub:'義務・禁止・強い推量', plan:['axMust','axMust','axMust','axMust','axMust'], body:()=>`
     <section class="panel"><h3>must の意味</h3>
     <table class="dtab"><tr><th>形</th><th>意味・例</th></tr>
     <tr><td><b>must</b></td><td style="text-align:left">義務「〜しなければならない」<br>Kate <b>must</b> work today.<br><span class="small muted">ケイトは今日、働かなければなりません。</span></td></tr>
     <tr><td><b>must not</b><br>（mustn’t）</td><td style="text-align:left">禁止「〜してはいけない」<br>You <b>must not</b> drive a car.<br><span class="small muted">あなたは車を運転してはいけません。</span></td></tr>
     <tr><td><b>must</b></td><td style="text-align:left">強い推量「〜にちがいない」<br>He <b>must</b> be tired.<br><span class="small muted">彼は疲れているにちがいありません。</span></td></tr></table>
-    <p class="small muted">must には過去形がないので、過去の文では had to を使います。</p></section>` },
+    <p class="small muted">過去の義務「〜しなければならなかった」は had to で表します。過去の強い推量「〜したにちがいない」は must have ＋ 過去分詞で表します（高校で学習）。</p></section>` },
   { id:'9-6', t:'have to', sub:'義務・不要', plan:['axHave','axHave','axHave','axHaveJ','axHaveJ'], body:()=>`
     <section class="panel"><h3>have to</h3>${rule('have to ＋ 動詞の原形 →「〜しなければならない」')}
     <table class="dtab"><tr><th></th><th>形</th></tr><tr><td>I・you・複数</td><td><b>have to</b> work</td></tr><tr><td>三人称単数</td><td><b>has to</b> work</td></tr><tr><td>過去</td><td><b>had to</b> work</td></tr><tr><td>未来</td><td><b>will have to</b> work</td></tr></table></section>
@@ -3152,23 +3162,13 @@ const AX_LESSONS = [
     <section class="panel"><h3>否定文・疑問文</h3>${beEx('You <b>shouldn’t</b> eat too much.','食べすぎるべきではありません。')}${beEx('What <b>should</b> I do?','私は何をするべきですか。')}
     <p class="small muted">should は must より弱い言い方で、アドバイスによく使います。</p></section>` },
   { id:'9-8', t:'使い分け', sub:'must・have to・should', plan:['axObl','axObl','axObl','axObl','axObl'], body:()=>`
-    <section class="panel"><h3>強さのちがい</h3>
-    <svg viewBox="0 0 320 206" style="width:100%;max-width:380px;display:block;margin:4px auto" role="img" aria-label="should・have to・must の強さのグラフ">
-      <defs><linearGradient id="axg" x1="0" x2="1"><stop offset="0" stop-color="var(--teal-soft)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
-      <text x="8" y="30" font-size="15" font-weight="700" fill="var(--ink)">should</text>
-      <rect x="82" y="16" width="232" height="20" rx="10" fill="var(--sunk)"/><rect x="82" y="16" width="90" height="20" rx="10" fill="url(#axg)"/>
-      <text x="82" y="52" font-size="11.5" fill="var(--muted)">〜すべきだ・〜したほうがいい（アドバイス）</text>
-      <text x="8" y="88" font-size="15" font-weight="700" fill="var(--ink)">have to</text>
-      <rect x="82" y="74" width="232" height="20" rx="10" fill="var(--sunk)"/><rect x="82" y="74" width="172" height="20" rx="10" fill="url(#axg)"/>
-      <text x="82" y="110" font-size="11.5" fill="var(--muted)">〜しなければならない（ルール・事情）</text>
-      <text x="8" y="146" font-size="15" font-weight="700" fill="var(--ink)">must</text>
-      <rect x="82" y="132" width="232" height="20" rx="10" fill="var(--sunk)"/><rect x="82" y="132" width="222" height="20" rx="10" fill="url(#axg)"/>
-      <text x="82" y="168" font-size="11.5" fill="var(--muted)">〜しなければならない（話す人の強い気持ち）</text>
-      <line x1="82" y1="186" x2="308" y2="186" stroke="var(--muted)" stroke-width="1.5"/><path d="M314 186l-8 -4v8z" fill="var(--muted)"/>
-      <text x="82" y="202" font-size="11" fill="var(--muted)">弱い</text><text x="308" y="202" font-size="11" fill="var(--muted)" text-anchor="end">強い</text>
-    </svg>
-    ${beEx('You <b>should</b> study harder.','もっと勉強したほうがいいよ。（アドバイス）')}${beEx('I <b>have to</b> wear a uniform at school.','学校では制服を着なければなりません。（学校のルール）')}${beEx('You <b>must</b> finish it today.','今日中に終わらせなさい。（話す人の強い気持ち）')}
-    <p class="small muted">must と have to はほぼ同じ意味で使えますが、must のほうが話す人の気持ちが強く出ます。</p></section>
+    <section class="panel"><h3>意味のちがい</h3>
+    <table class="dtab"><tr><th>形</th><th>よく使う場面</th></tr>
+    <tr><td><b>should</b></td><td style="text-align:left">〜すべきだ・〜したほうがいい（アドバイス・すすめ）</td></tr>
+    <tr><td><b>must</b></td><td style="text-align:left">〜しなければならない（話す人が「必要だ」と判断している）</td></tr>
+    <tr><td><b>have to</b></td><td style="text-align:left">〜しなければならない（規則・予定・事情などでそうする必要がある）</td></tr></table>
+    ${beEx('You <b>should</b> study harder.','もっと勉強したほうがいいよ。（アドバイス）')}${beEx('I <b>have to</b> wear a uniform at school.','学校では制服を着なければなりません。（学校の規則）')}${beEx('You <b>must</b> finish it today.','今日中に終わらせなければいけません。（話す人の判断）')}
+    <p class="small muted">must と have to は、どちらも義務を表し、ほぼ同じ意味で使えます。どちらが強いかは場面や言い方で変わるので、決まった順位はありません。</p></section>
     <section class="panel"><h3>くらべよう</h3>
     <table class="dtab"><tr><th>形</th><th>意味</th></tr>
     <tr><td><b>must</b>・<b>have to</b></td><td>〜しなければならない</td></tr>
@@ -3187,18 +3187,19 @@ const AX_LESSONS = [
     <section class="panel"><h3>ていねいな依頼</h3>${beEx('<b>Would you</b> help me?','私を手伝っていただけませんか。')}${beEx('<b>Could you</b> tell me the way?','道を教えていただけませんか。')}
     <p class="small muted">Will（Can）you 〜? より Would（Could）you 〜? のほうがていねいです。</p></section>` },
   { id:'9-10', t:'be able to', sub:'〜することができる', plan:['axAble','axAble','axAble','axAble','axAble'], body:()=>`
-    <section class="panel"><h3>be able to</h3>${rule('be able to ＋ 動詞の原形 ＝ can「〜することができる」')}
+    <section class="panel"><h3>be able to</h3>${rule('be able to ＋ 動詞の原形 →「〜することができる」<br>（能力の can とほぼ同じ意味）')}
     ${beEx('I can swim. ＝ I <b>am able to</b> swim.','私は泳ぐことができます。')}</section>
     <section class="panel"><h3>be は主語と時で変わる</h3>
-    <table class="dtab"><tr><th></th><th>形</th></tr><tr><td>現在</td><td><b>am・is・are</b> able to</td></tr><tr><td>過去</td><td><b>was・were</b> able to（＝ could）</td></tr><tr><td>未来</td><td><b>will be</b> able to</td></tr></table>
+    <table class="dtab"><tr><th></th><th>形</th></tr><tr><td>現在</td><td><b>am・is・are</b> able to</td></tr><tr><td>過去</td><td><b>was・were</b> able to</td></tr><tr><td>未来</td><td><b>will be</b> able to</td></tr></table>
     ${beEx('She <b>was able to</b> answer the question.','彼女はその質問に答えることができました。')}${beEx('You <b>will be able to</b> ski next year.','あなたは来年、スキーができるようになるでしょう。')}
-    <p class="small"><b style="color:var(--bad)">×</b> will can　助動詞は2つ並べられないので、will be able to を使います。</p></section>` },
+    <p class="small"><b style="color:var(--bad)">×</b> will can　助動詞は2つ並べられないので、will be able to を使います。</p></section>
+    <section class="panel"><h3>could と was・were able to</h3>${beEx('I <b>could</b> run fast when I was young.','私は若いころ、速く走ることができました。（過去の一般的な能力）')}${beEx('She <b>was able to</b> answer the question.','彼女はその質問に答えることができました。（その場面で実際にできた）')}<p class="small muted">特定の場面で実際にできたことには、was・were able to などを使うことが多いです。</p></section>` },
   { id:'9-11', t:'疑問文', sub:'助動詞を主語の前に', plan:['axQ','axQ','axQ','axAns','axAns'], body:()=>`
     <section class="panel"><h3>ルール</h3>${rule('助動詞 ＋ 主語 ＋ 動詞の原形 〜?')}
     ${beEx('<b>Can</b> you swim? — Yes, I <b>can</b>. ／ No, I <b>can’t</b>.','泳げますか。')}
-    ${beEx('<b>Must</b> I work? — Yes, you <b>must</b>. ／ No, you <b>don’t have to</b>.','働かなければなりませんか。— はい。／いいえ、働かなくてもいいです。')}
+    ${beEx('<b>Must</b> I work? — Yes, you <b>must</b>. ／ No, you <b>don’t have to</b>.（No, you <b>needn’t</b>.）','働かなければなりませんか。— はい。／いいえ、働かなくてもいいです。')}
     ${beEx('<b>Do</b> I <b>have to</b> work? — Yes, you <b>do</b>. ／ No, you <b>don’t</b>.','働かなければなりませんか。')}
-    <p class="small muted">Must I 〜? に「いいえ」と答えるときは don’t have to（〜しなくてもいい）を使います。</p></section>
+    <p class="small muted">Must I 〜? に「いいえ」と答えるときは don’t have to（〜しなくてもいい）を使います。No, you needn’t.（〜する必要はない）と答えることもできます。</p></section>
     <section class="panel"><h3>申し出・さそい・依頼</h3>
     <table class="dtab"><tr><th>表現</th><th>意味・答え方</th></tr>
     <tr><td><b>Shall I</b> 〜?</td><td style="text-align:left">（私が）〜しましょうか<br>— Yes, please. ／ No, thank you.</td></tr>
@@ -3212,7 +3213,7 @@ const AX_LESSONS = [
     <tr><th>can</th><td>〜できる<br>〜してもいい</td><td>can’t</td><td>could</td></tr>
     <tr><th>be able to</th><td>〜できる</td><td>be not able to</td><td>was able to</td></tr>
     <tr><th>may</th><td>〜してもいい<br>〜かもしれない</td><td>may not</td><td></td></tr>
-    <tr><th>must</th><td>〜しなければならない<br>〜にちがいない</td><td>mustn’t<br><span class="small">してはいけない</span></td><td>（had to）</td></tr>
+    <tr><th>must</th><td>〜しなければならない<br>〜にちがいない</td><td>mustn’t<br><span class="small">してはいけない</span></td><td>（義務は had to）</td></tr>
     <tr><th>have to</th><td>〜しなければならない</td><td>don’t have to<br><span class="small">しなくてもいい</span></td><td>had to</td></tr>
     <tr><th>should</th><td>〜すべきだ</td><td>shouldn’t</td><td></td></tr></table></section>
     <section class="panel"><p class="small muted">9-1〜9-11 の問題から、毎回ちがう15問がランダムに出ます。</p></section>` },
@@ -3253,10 +3254,10 @@ Object.assign(G, {
     return { prompt:'英語にすると？', expr:x[1], en:true, words:true, choices:shuffle([x[0],...x[2]]), answer:x[0],
       hint:'be動詞の命令文は、原形の Be で始めます。否定は Don’t be 〜。', explain:`${x[0]}<br>${/Don/.test(x[0])?'Don’t の後ろも原形の be。':'am・is・are の原形は be。'}`, viz:null }; },
   imForm(){ const x=pick(IM_S), k=Math.floor(Math.random()*4), ok=imEn(x,k);
-    return { prompt:'英語にすると？', expr:x[3+k], en:true, words:true, choices:[0,1,2,3].map(i=>imEn(x,i)), answer:ok,
+    return { prompt:k===0?'英語にすると？（please を使わない命令文）':k===2?'英語にすると？（please を使った表現）':'英語にすると？', expr:x[3+k], en:true, words:true, choices:[0,1,2,3].map(i=>imEn(x,i)), answer:ok,
       hint:'〜しなさい→原形、〜してはいけません→Don’t、〜してください→Please、〜しましょう→Let’s。', explain:`「${x[3+k]}」は${['命令文（原形で始める）','否定の命令文（Don’t ＋ 原形）','ていねいな命令文（Please ＋ 原形）','誘う文（Let’s ＋ 原形）'][k]}。<br>${ok}`, viz:null }; },
   imEJ(){ const x=pick(IM_S), k=Math.floor(Math.random()*4), en=Math.random()<.3&&k===2?`${capFirst(x[0])}, please.`:imEn(x,k);
-    return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:[3,4,5,6].map(i=>x[i]), answer:x[3+k],
+    return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:(k===0?[3,4,6]:k===2?[5,4,6]:[3,4,5,6]).map(i=>x[i]), answer:x[3+k],
       hint:'文の最初の語に注目しよう。', explain:`${en}<br>→ ${x[3+k]}`, viz:null }; },
   imLet(){ const x=pick(IM_S), ok=imEn(x,3);
     return { prompt:'英語にすると？', expr:x[6], en:true, words:true, choices:shuffle([ok, `Let’s ${x[1]}.`, `Let’s to ${x[0]}.`, `Let’s ${x[2]}.`]), answer:ok,
@@ -3283,7 +3284,8 @@ const IM_LESSONS = [
     <tr><td>Don’t ＋ 原形 〜.<br><span class="small">〜してはいけません</span></td><td><b>Don’t sing</b> a song.</td><td><b>Don’t be</b> late.</td></tr>
     <tr><td>Please ＋ 原形 〜.<br>＝ 原形 〜, please.<br><span class="small">（どうぞ）〜してください</span></td><td><b>Please</b> sing a song.<br>＝ Sing a song<b>, please</b>.</td><td><b>Please</b> be careful.<br>＝ Be careful<b>, please</b>.</td></tr>
     <tr><td>Let’s ＋ 原形 〜.<br><span class="small">〜しましょう</span></td><td colspan="2"><b>Let’s sing</b> a song.<br>— Yes, let’s. ／ No, let’s not.</td></tr></table>
-    <p class="small muted">please を文の終わりに付けるときは、前にコンマ（,）を入れます。</p></section>` },
+    <p class="small muted">please を文の終わりに付けるときは、前にコンマ（,）を入れます。</p>
+    <p class="small"><b style="color:var(--bad)">注意！</b> Sing a song. も Please sing a song. も、どちらも正しい命令文です。Sing a song. を「歌ってください」と訳すこともあります。please を付けると、ていねいな言い方になります。</p></section>` },
   { id:'10-3', t:'例文', sub:'命令文を読もう', plan:['imEJ','imEJ','imEJ','imBe','imForm'], body:()=>`
     <section class="panel"><h3>〜しなさい</h3>${beEx('<b>Open</b> the window.','窓を開けなさい。')}${beEx('<b>Clean</b> the room.','部屋をそうじしなさい。')}${beEx('Ken, <b>help</b> your mother.','ケン、お母さんを手伝いなさい。')}
     <p class="small muted">呼びかける人の名前は、文の最初か最後にコンマで区切って置きます。</p></section>
@@ -3348,11 +3350,12 @@ const RV2_LESSONS = [
   { id:'2-1', t:'ランダム問題', sub:'助動詞の総まとめ', test:true, plan:Array(20).fill('rv2Mix'), body:()=>`
     <section class="panel"><h3>助動詞のポイント</h3>
     <p>① 助動詞 ＋ 動詞の原形（主語が何でも同じ形）</p>
-    <p>② must に過去形はない → had to</p>
+    <p>② 過去の義務「〜しなければならなかった」→ had to</p>
     <p>③ will と can は並べられない → will be able to</p>
     <p>④ must not（してはいけない）と don’t have to（しなくてもいい）のちがい</p></section>
     <section class="panel"><h3>同じ意味の言いかえ</h3>
-    <div class="kwl"><div><b>can</b><span>＝ be able to</span></div><div><b>must</b><span>＝ have to</span></div><div><b>Don’t 〜.</b><span>＝ You must not 〜.</span></div><div><b>Let’s 〜.</b><span>＝ Shall we 〜?</span></div><div><b>Will you 〜?</b><span>＝ 〜, please.</span></div><div><b>don’t have to</b><span>＝ need not</span></div></div>
+    <div class="kwl"><div><b>can（能力）</b><span>≒ be able to</span></div><div><b>must（義務）</b><span>≒ have to</span></div><div><b>Don’t 〜.</b><span>≒ You must not 〜.</span></div><div><b>Let’s 〜.</b><span>≒ Shall we 〜?</span></div><div><b>Will you 〜?（依頼）</b><span>≒ 〜, please.</span></div><div><b>don’t have to</b><span>≒ need not</span></div></div>
+    <p class="small muted">言いかえは、意味がほぼ同じになる場合に限ります。can ≒ be able to は「能力」、must ≒ have to は「義務」の意味のときです（must の過去の義務は had to）。Don’t 〜. と You must not 〜. は、命令か規則の説明かで強さや語調がちがいます。Will you 〜? は「〜しますか（未来の質問）」の意味にもなり、依頼のときだけ 〜, please. に近い意味になります。</p>
     <p class="small muted">9章の問題と、日本文に合わせる・書きかえる・同じ意味にする問題から、毎回ちがう20問がランダムに出ます。</p></section>` },
 ];
 
@@ -3471,8 +3474,9 @@ const CJ_LESSONS = [
     <tr><td><b>think</b> that 〜</td><td>〜だと思う</td></tr>
     <tr><td><b>hope</b> that 〜</td><td>〜ということを望む</td></tr>
     <tr><td><b>say</b> that 〜</td><td>〜だと言う</td></tr></table></section>
-    <section class="panel"><h3>that は省略できる</h3>${beEx('I know <b>that</b> John stays up late.','')}${beEx('＝ I know John stays up late.','')}
-    <p class="small muted">「〜ということ」を表す that は、省略することができます。</p></section>` },
+    <section class="panel"><h3>that は省略できる（目的語のとき）</h3>${beEx('I know <b>that</b> John stays up late.','')}${beEx('＝ I know John stays up late.','')}
+    <p class="small muted">think・know・say・hope などの目的語になる that（〜ということ）は、ふつう省略できます。</p>
+    <p class="small"><b style="color:var(--bad)">注意！</b> 文の主語になる that は省略できません。<br><b>That</b> he is honest is clear.（彼が正直であることは明らかです。）<br><b style="color:var(--bad)">×</b> He is honest is clear.</p></section>` },
 ];
 
 
@@ -3487,10 +3491,10 @@ const PP_AOI = [
   ['The party is □ May 5.','パーティーは5月5日です。','on','日付 → on。'],
   ['Let’s eat lunch □ noon.','正午に昼食を食べましょう。','at','時刻（noon 正午）→ at。'],
   ['I study □ the morning.','私は午前中に勉強します。','in','in the morning（午前中に）。'],
-  ['I met John □ the station.','私は駅でジョンに会いました。','at','比較的せまい場所・地点 → at。'],
+  ['I met John □ the station.','私は駅（待ち合わせの地点）でジョンに会いました。','at','駅を「地点」としてとらえる → at。'],
   ['There are some pictures □ the wall.','壁には絵が何枚か掛かっています。','on','接触して「〜の上に（くっついて）」→ on。'],
   ['The cat is □ the box.','ネコは箱の中にいます。','in','「〜の中に」→ in。'],
-  ['They live □ Japan.','彼らは日本に住んでいます。','in','比較的広い場所 → in。'],
+  ['They live □ Japan.','彼らは日本に住んでいます。','in','国などの範囲の中 → in。'],
   ['Your book is □ the desk.','あなたの本は机の上にあります。','on','接触して「〜の上に」→ on。'],
   ['My mother is □ the kitchen.','母は台所にいます。','in','「〜の中に」→ in。'],
   ['Look □ this picture.','この絵を見て。','at','look at 〜（〜を見る）。'],
@@ -3528,14 +3532,14 @@ const PP_PAIR = [
   ['I studied a lot □ the winter vacation.','冬休みの間、たくさん勉強しました。','during',['for','during'],'during ＋ どういう時かを表す語（the winter vacation）。'],
   ['She lived in London □ five years.','彼女は5年間ロンドンに住みました。','for',['for','during'],'for ＋ 数字のついた期間（five years）。'],
   ['Don’t talk □ the class.','授業中は話してはいけません。','during',['for','during'],'during ＋ どういう時かを表す語（the class）。'],
-  ['Come home □ six.','6時までに帰ってきなさい。','by',['by','until'],'by は「〜までに」（その時までに1回すればよい）。'],
+  ['Come home □ six.','6時までに帰ってきなさい。','by',['by','until'],'by は「〜までに」（期限）。'],
   ['I stayed at home □ noon.','私は正午までずっと家にいました。','until',['by','until'],'until は「〜までずっと」（その時まで続く）。'],
   ['Return this book □ Friday.','金曜日までにこの本を返してください。','by',['by','until'],'by は「〜までに」。'],
   ['It rained □ evening.','夕方までずっと雨が降っていました。','until',['by','until'],'until は「〜までずっと」。'],
   ['The cat is □ the box.','ネコは箱の中にいます。','in',['in','into'],'in は「〜の中に（いる）」という場所。'],
   ['The cat jumped □ the box.','ネコは箱の中へ飛びこみました。','into',['in','into'],'into は「〜の中へ」という動き。'],
-  ['I met Ken □ the station.','私は駅でケンに会いました。','at',['at','in'],'比較的せまい場所・地点は at。'],
-  ['Ken lives □ Tokyo.','ケンは東京に住んでいます。','in',['at','in'],'比較的広い場所は in。'],
+  ['I met Ken □ the station.','私は駅（待ち合わせの地点）でケンに会いました。','at',['at','in'],'駅を待ち合わせの「地点」としてとらえるので at。駅の建物の中を意識するなら in the station も使えます。'],
+  ['Ken lives □ Tokyo.','ケンは東京に住んでいます。','in',['at','in'],'都市などの範囲の中 → in。'],
   ['I was born □ July 7.','私は7月7日に生まれました。','on',['on','in'],'日付は on。'],
   ['I was born □ July.','私は7月に生まれました。','in',['on','in'],'月は in。'],
   ['See you □ Monday.','月曜日に会いましょう。','on',['at','on'],'曜日は on。'],
@@ -3563,12 +3567,12 @@ const PP_EX = [
   ['Let’s walk along the river.','川に沿って歩きましょう。'],
   ['I can’t live without you.','私はあなたなしでは生きられません。'],
 ];
-const PP_M = { at:'〜に・〜で（時刻・地点）', on:'〜に・〜の上に（曜日・日・接触）', in:'〜に・〜の中に（年・月・季節・広い場所）', for:'〜の間・〜のために', during:'〜の間（どういう時）', from:'〜から', to:'〜まで・〜へ', by:'〜までに・〜のそばに・〜で（交通手段）', after:'〜のあとに', before:'〜の前に', until:'〜までずっと', under:'〜の下に', near:'〜の近くに', around:'〜の周りに', 'in front of':'〜の前に（場所）', into:'〜の中へ', 'out of':'〜から外へ', along:'〜に沿って', through:'〜を通って', about:'〜について', as:'〜として', like:'〜のような', without:'〜なしで', with:'〜といっしょに' };
+const PP_M = { at:'〜に・〜で（時刻・地点）', on:'〜に・〜の上に（曜日・日・接触）', in:'〜に・〜の中に（年・月・季節・内部・範囲）', for:'〜の間・〜のために', during:'〜の間（どういう時）', from:'〜から', to:'〜まで・〜へ', by:'〜までに・〜のそばに・〜で（交通手段）', after:'〜のあとに', before:'〜の前に', until:'〜までずっと', under:'〜の下に', near:'〜の近くに', around:'〜の周りに', 'in front of':'〜の前に（場所）', into:'〜の中へ', 'out of':'〜から外へ', along:'〜に沿って', through:'〜を通って', about:'〜について', as:'〜として', like:'〜のような', without:'〜なしで', with:'〜といっしょに' };
 const prpJ = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
 Object.assign(G, {
   prpAOI(){ const x=pick(PP_AOI);
     return { prompt:'□ に入る前置詞は？', expr:x[0]+prpJ(x[1]), enExpr:true, en:true, choices:['at','on','in'], answer:x[2],
-      hint:'時：時刻 at／曜日・日付 on／年・月・季節 in。場所：地点 at／接触 on／中・広い場所 in。', explain:x[3], viz:null }; },
+      hint:'時：時刻 at／曜日・日付 on／年・月・季節 in。場所：地点 at／接触・面 on／内部・範囲 in。', explain:x[3], viz:null }; },
   prpOth(){ const x=pick(PP_OTH);
     return { prompt:'□ に入る前置詞は？', expr:x[0]+prpJ(x[1]), enExpr:true, en:true, words:true, choices:shuffle([...x[3]]), answer:x[2],
       hint:'日本語の意味から考えよう。', explain:`${x[2]}：${PP_M[x[2]]}`, viz:null }; },
@@ -3605,10 +3609,11 @@ const PREP_LESSONS = [
     <tr><td><b>in</b></td><td>年・月・季節など</td><td>in April（4月に）<br>in 2020（2020年に）<br>in summer（夏に）</td></tr></table></section>
     <section class="panel"><h3>場所を表す at・on・in</h3>
     <table class="dtab"><tr><th></th><th>使うとき</th><th>例</th></tr>
-    <tr><td><b>at</b></td><td>比較的せまい場所<br>「〜に・〜で」</td><td>at the station（駅で）</td></tr>
+    <tr><td><b>at</b></td><td>地点としてとらえる<br>「〜に・〜で」</td><td>at the station（駅で）<br>at the airport（空港で）</td></tr>
     <tr><td><b>on</b></td><td>接触して<br>「〜の上に」</td><td>on the wall（壁に）</td></tr>
-    <tr><td><b>in</b></td><td>「〜の中に」<br>比較的広い場所</td><td>in the box（箱の中に）<br>in Japan（日本に）</td></tr></table>
-    <p class="small muted">on は「上」だけでなく、壁や天井など、くっついているときにも使います。</p></section>
+    <tr><td><b>in</b></td><td>内部・範囲の中<br>「〜の中に」</td><td>in a small box（小さな箱の中に）<br>in Japan（日本に）</td></tr></table>
+    <p class="small muted">on は「上」だけでなく、壁や天井など、接触している面にも使います。</p>
+    <p class="small muted">at と in は、場所の広さではなく「とらえ方」で決まります。待ち合わせの地点としての駅は at the station、駅の建物の中を意識すれば in the station も使えます。</p></section>
     <section class="panel"><h3>その他</h3><div class="kwl"><div><b>look at 〜</b><span>〜を見る</span></div><div><b>on TV</b><span>テレビで（on ＋ テレビ・ラジオなど）</span></div><div><b>in English</b><span>英語で（in ＋ 言語名）</span></div></div></section>` },
   { id:'13-3', t:'その他の前置詞', sub:'時・場所・運動・方向・その他', plan:['prpOth','prpOth','prpOth','prpMean','prpMean'], body:()=>`
     <section class="panel"><h3>いろいろな意味をもつ前置詞</h3>
@@ -3625,14 +3630,14 @@ const PREP_LESSONS = [
   { id:'13-4', t:'使い分け', sub:'まちがえやすい前置詞', plan:['prpPair','prpPair','prpPair','prpPair','prpPair'], body:()=>`
     <section class="panel"><h3>for と during（〜の間）</h3>
     ${beEx('He stayed here <b>for</b> three weeks.','彼はここに3週間滞在しました。')}${beEx('I went to Hokkaido <b>during</b> the summer vacation.','私は夏休みの間に北海道へ行きました。')}
-    <p class="small muted">for は three weeks のように数字（some・a few など）のついた語と、during は the summer vacation のように「どういう時か」を表す語とよく使います。</p></section>
+    <p class="small muted">for は期間の長さ（for three weeks・for a while）、during は出来事・時期の間（during the summer vacation）を表します。</p></section>
     <section class="panel"><h3>by と until（〜まで）</h3>
-    ${beEx('Come home <b>by</b> six.','6時までに帰ってきなさい。（その時までに1回）')}${beEx('I stayed at home <b>until</b> noon.','私は正午までずっと家にいました。（その時まで続く）')}</section>
+    ${beEx('Come home <b>by</b> six.','6時までに帰ってきなさい。（期限：6時までに）')}${beEx('I stayed at home <b>until</b> noon.','私は正午までずっと家にいました。（継続の終わり）')}<p class="small muted">by は「その時までに〜する・〜の状態になっている」という期限、until は「その時まで続く」という継続の終わりを表します。</p></section>
     <section class="panel"><h3>in と into</h3>
     ${beEx('The cat is <b>in</b> the box.','ネコは箱の中にいます。（場所）')}${beEx('The cat jumped <b>into</b> the box.','ネコは箱の中へ飛びこみました。（動き）')}</section>
     <section class="panel"><h3>at・on・in のまとめ</h3>
-    <p>時：<b>at</b> 時刻 ＜ <b>on</b> 曜日・日 ＜ <b>in</b> 月・季節・年</p><p>場所：<b>at</b> 地点 ／ <b>on</b> 接触 ／ <b>in</b> 中・広い場所</p>
-    <p class="small muted">左ほどせまく（短く）、右ほど広く（長く）なります。</p></section>` },
+    <p>時：<b>at</b> 時刻 ＜ <b>on</b> 曜日・日 ＜ <b>in</b> 月・季節・年</p><p>場所：<b>at</b> 地点としてとらえる ／ <b>on</b> 接触・面 ／ <b>in</b> 内部・範囲</p>
+    <p class="small muted">時は、左ほど短く、右ほど長い時間を表します。場所は広さではなく、地点・面・内部のどれとしてとらえるかで決まります。</p></section>` },
   { id:'13-5', t:'例文', sub:'前置詞の文を読もう', plan:['prpEJ','prpEJ','prpEJ','prpMix','prpMix'], body:()=>`
     <section class="panel"><h3>例文</h3>${PP_EX.map(x=>beEx(x[0].replace(/\b(at|on|in|for|by|after|under|until|about|into|along|without)\b/g,'<b>$1</b>'),x[1])).join('')}</section>` },
 ];
@@ -3696,8 +3701,9 @@ const TH_LESSONS = [
   { id:'14-1', t:'肯定文', sub:'There is（are）〜.', plan:['thBeG','thBeG','thBeG','thMake','thMake'], body:()=>`
     <section class="panel"><h3>There is（are）〜.</h3>${rule('There is（are）＋ 名詞 ＋ 場所.<br>→「（場所）に〜があります（います）」')}
     ${beEx('There <b>is</b> a pen on the desk.','机の上にペンがあります。')}${beEx('There <b>are</b> some pictures on the wall.','壁には絵が何枚か掛かっています。')}</section>
-    <section class="panel"><h3>is と are の使い分け</h3>${rule('〈〜〉にくる名詞が 単数なら is、複数なら are')}
-    <table class="dtab"><tr><th>名詞</th><th>形</th></tr><tr><td>単数（a pen・a cat）</td><td>There <b>is</b> 〜.</td></tr><tr><td>複数（some pictures・two dogs）</td><td>There <b>are</b> 〜.</td></tr><tr><td>過去</td><td>There <b>was</b> 〜. ／ There <b>were</b> 〜.</td></tr></table>
+    <section class="panel"><h3>is と are の使い分け</h3>${rule('〈〜〉にくる名詞が 単数の数えられる名詞・数えられない名詞なら is、複数なら are')}
+    <table class="dtab"><tr><th>名詞</th><th>現在</th><th>過去</th></tr><tr><td>単数の数えられる名詞（a pen・a cat）</td><td>There <b>is</b> 〜.</td><td>There <b>was</b> 〜.</td></tr><tr><td>数えられない名詞（water・milk）</td><td>There <b>is</b> 〜.</td><td>There <b>was</b> 〜.</td></tr><tr><td>複数の数えられる名詞（some pictures・two dogs）</td><td>There <b>are</b> 〜.</td><td>There <b>were</b> 〜.</td></tr></table>
+    ${beEx('There <b>is</b> some water in the glass.','コップに水が入っています。')}${beEx('There <b>was</b> a lot of milk in the fridge.','冷蔵庫に牛乳がたくさんありました。')}
     <p class="small muted">There is は There’s と短くできます。</p></section>
     <section class="panel"><h3>注意</h3><p>・there には「そこに」の意味はなく、日本語に訳しません。</p><p>・the・my などがついた特定のものには、ふつう使いません。</p>
     <p class="small"><b style="color:var(--bad)">×</b> There is my bag on the desk.　<b style="color:var(--good)">〇</b> My bag is on the desk.</p></section>` },
@@ -3705,14 +3711,14 @@ const TH_LESSONS = [
     <section class="panel"><h3>ルール</h3>${rule('There is（are）＋ not 〜.<br>→「〜がありません（いません）」')}
     ${beEx('There are some pictures on the wall.','壁には絵が何枚か掛かっています。')}<p style="text-align:center">↓</p>${beEx('There are <b>not any</b> pictures on the wall.','壁には絵が1枚も掛かっていません。')}
     ${beEx('There <b>isn’t</b> a cat under the table.','テーブルの下にはネコがいません。')}</section>
-    <section class="panel"><h3>some → any</h3><p>否定文では、some のかわりに <b>any</b> を使います。</p>
+    <section class="panel"><h3>some → any</h3><p>ふつうの否定文では、some のかわりに <b>any</b> を使います。</p><p class="small muted">There is not 〜. ／ There are not 〜. の短縮形 isn’t・aren’t（過去は wasn’t・weren’t）を使っても、短縮しない形を使っても正しい英文です。</p>
     <p class="small muted">not 〜 any は「1つも〜ない」。There are no pictures on the wall. とも言えます。</p>
     <p class="small"><b style="color:var(--bad)">×</b> There don’t any pictures.　be動詞の文なので do・does は使いません。</p></section>` },
   { id:'14-3', t:'疑問文', sub:'Is（Are）there 〜?', plan:['thQ','thQ','thAns','thAns','thHow'], body:()=>`
     <section class="panel"><h3>ルール</h3>${rule('Is（Are）there 〜?<br>→「〜がありますか（いますか）」')}
     ${beEx('<b>Are there</b> any pictures on the wall?','壁に絵は掛かっていますか。')}${beEx('— Yes, <b>there are</b>. ／ No, <b>there aren’t</b>.','はい、掛かっています。／いいえ、掛かっていません。')}
     ${beEx('<b>Is there</b> a park near your house? — Yes, <b>there is</b>.','あなたの家の近くに公園はありますか。— はい、あります。')}
-    <p class="small muted">疑問文でも、some のかわりに any を使います。答えの文でも there を使います。</p></section>
+    <p class="small muted">ふつうの疑問文でも、some のかわりに any を使います（Would you like some tea? のような申し出・依頼では some を使います）。答えの文でも there を使います。No, there are not. のように短縮しない形で答えても正解です。</p></section>
     <section class="panel"><h3>数をたずねる</h3>${rule('How many ＋ 名詞の複数形 ＋ are there 〜?')}
     ${beEx('<b>How many</b> students <b>are there</b> in your class? — There are thirty.','あなたのクラスには何人の生徒がいますか。— 30人います。')}</section>` },
 ];
@@ -3733,7 +3739,7 @@ const RV3 = [
   ['Mika is a member □ the tennis team.',['of','for','on'],'of','ミカはテニス部の一員です。','a member of 〜「〜の一員」。'],
   ['I visited my uncle □ the winter vacation.',['around','among','during'],'during','私は冬休みの間におじを訪ねました。','どういう時かを表す語 → during。'],
   ['I know □ Ken likes music.',['when','that','because'],'that','私はケンが音楽を好きだということを知っています。','「〜ということ」→ that。'],
-  ['Did you buy this shirt □ that store?',['on','for','at'],'at','あなたはこのシャツをあの店で買いましたか。','比較的せまい場所（店）→ at。'],
+  ['Did you buy this shirt □ that store?',['on','for','at'],'at','あなたはこのシャツをあの店で買いましたか。','店を「地点」としてとらえる → at。'],
   ['There are many birds □ the lake.',['as','around','with'],'around','湖の周りにはたくさんの鳥がいます。','「〜の周りに」→ around。'],
   ['My father goes to work □ car.',['on','by','for'],'by','父は車で仕事に行きます。','by ＋ 乗り物「〜で」。'],
   ['Please answer the question □ English.',['in','by','on'],'in','英語で質問に答えてください。','in ＋ 言語名「〜語で」。'],
@@ -3765,13 +3771,13 @@ Object.assign(G, {
 const RV3_LESSONS = [
   { id:'3-1', t:'ランダム問題', sub:'接続詞・前置詞の総まとめ', test:true, plan:Array(20).fill('rv3Mix'), body:()=>`
     <section class="panel"><h3>接続詞のポイント</h3>
-    <div class="kwl"><div><b>and・but・or・so</b><span>と・しかし・それとも・だから</span></div><div><b>when・if・because</b><span>〜のとき・もし〜なら・〜なので</span></div><div><b>that</b><span>〜ということ（省略できる）</span></div></div>
-    <p class="small muted">when・if の中では、未来のことでも現在形。</p></section>
+    <div class="kwl"><div><b>and・but・or・so</b><span>と・しかし・それとも・だから</span></div><div><b>when・if・because</b><span>〜のとき・もし〜なら・〜なので</span></div><div><b>that</b><span>〜ということ（think・know・say などの目的語のときは省略できることが多い）</span></div></div>
+    <p class="small muted">時・条件を表す when・if のかたまりの中では、未来のことでも現在形。ただし Do you know when he <b>will</b> come?（間接疑問文）のように、名詞のかたまりになる when の中では will を使います。</p></section>
     <section class="panel"><h3>前置詞のポイント</h3>
-    <p>時：<b>at</b> 時刻 ／ <b>on</b> 曜日・日 ／ <b>in</b> 月・季節・年</p><p>場所：<b>at</b> 地点 ／ <b>on</b> 接触 ／ <b>in</b> 中・広い場所</p>
-    <p><b>for</b>（数字のつく期間）と <b>during</b>（どういう時）、<b>by</b>（〜までに）と <b>until</b>（〜までずっと）</p></section>
+    <p>時：<b>at</b> 時刻 ／ <b>on</b> 曜日・日 ／ <b>in</b> 月・季節・年</p><p>場所：<b>at</b> 地点としてとらえる ／ <b>on</b> 接触・面 ／ <b>in</b> 内部・範囲</p>
+    <p><b>for</b>（期間の長さ：for a week・for a while）と <b>during</b>（出来事・時期の間：during the vacation）、<b>by</b>（期限：〜までに）と <b>until</b>（継続の終わり：〜までずっと）</p></section>
     <section class="panel"><h3>セットで覚える表現</h3>
-    <div class="kwl"><div><b>look at 〜</b><span>〜を見る</span></div><div><b>a member of 〜</b><span>〜の一員</span></div><div><b>be different from 〜</b><span>〜と異なる</span></div><div><b>look forward to 〜</b><span>〜を楽しみにする</span></div><div><b>arrive at 〜</b><span>〜に着く</span></div><div><b>by the way</b><span>ところで</span></div><div><b>all over the world</b><span>世界中で</span></div><div><b>from 〜 to …</b><span>〜から…まで</span></div></div>
+    <div class="kwl"><div><b>look at 〜</b><span>〜を見る</span></div><div><b>a member of 〜</b><span>〜の一員</span></div><div><b>be different from 〜</b><span>〜と異なる</span></div><div><b>look forward to 〜</b><span>〜を楽しみにする</span></div><div><b>arrive at 〜 ／ arrive in 〜</b><span>〜に着く（arrive at the station ／ arrive in Japan）</span></div><div><b>by the way</b><span>ところで</span></div><div><b>all over the world</b><span>世界中で</span></div><div><b>from 〜 to …</b><span>〜から…まで</span></div></div>
     <p class="small muted">12章・13章の問題と、3つから選ぶ問題から、毎回ちがう20問がランダムに出ます。</p></section>` },
 ];
 
@@ -4019,7 +4025,7 @@ const INF1_LESSONS = [
   { id:'15-4', t:'形容詞的用法', sub:'〜する（ための）・〜するべき', plan:['infAdj','infAdj','infAdj','infForm','infUse'], body:()=>`
     <section class="panel"><h3>〇 名詞・代名詞を修飾</h3>${rule('名詞・代名詞 ＋ to 〜 →「〜する（ための）」「〜するべき」')}
     ${beEx('He has no <b>time</b> <b>to write a song</b>.','彼には曲を書く時間がありません。')}${beEx('I have a lot of <b>homework</b> <b>to do</b>.','私にはするべき宿題がたくさんあります。')}
-    <p class="small muted">不定詞は、修飾する名詞のすぐ後ろに置きます。日本語とは順番が逆です。</p></section>
+    <p class="small muted">不定詞は、原則として修飾する名詞・代名詞の後ろに置きます。日本語とは順番が逆です。ただし、下の something hot to drink のように、-thing に形容詞がつくときは〈-thing ＋ 形容詞 ＋ to 〜〉と、形容詞が間に入ります。</p></section>
     <section class="panel"><h3>-thing のあと</h3>${rule('-thing（代名詞）＋ 形容詞 ＋ to 〜')}
     ${beEx('He wants <b>something hot to drink</b>.','彼は何か温かい飲み物をほしがっています。')}
     <p class="small muted">「彼は〜がほしい」＋「何か温かい物」＋「飲むための」。something・anything などに形容詞がつくときは、後ろに置きます。</p></section>
@@ -4112,10 +4118,10 @@ Object.assign(G, {
       hint:'〈人に物を〉→〈物を to（for）人に〉。give・show・teach・tell・send は to、make・buy・cook は for。', explain:x[3], viz:null }; },
   fvC(){ const x=pick(FV_C);
     return { prompt:'□ に入るのは？', expr:x[0]+fvJ(x[1]), enExpr:true, en:true, choices:[...x[3]], answer:x[2],
-      hint:'C（補語）には形容詞が入ります。happily のような副詞は C になりません。', explain:`C（補語）なので形容詞の ${x[2]}。主語 ＝ ${x[2]} の関係です。`, viz:null }; },
+      hint:'C（補語）には形容詞が入ります。happily のような副詞は C になりません。', explain:`C（補語）なので形容詞の ${x[2]}。${x[2]} が主語の状態を説明しています。`, viz:null }; },
   fvOC(){ const x=pick(FV_OC);
     return { prompt:'英語にすると？', expr:x[0], en:true, words:true, choices:shuffle([...x[2]]), answer:x[1],
-      hint:'第4文型は〈人 ＋ 物〉、第5文型は〈O ＋ C〉（O ＝ C）の順。', explain:x[1], viz:null }; },
+      hint:'第4文型は〈人 ＋ 物〉、第5文型は〈O ＋ C〉（C が O を説明）の順。', explain:x[1], viz:null }; },
 });
 G.fvMix = () => G[pick(['fvRole','fvType','fvToFor','fvC','fvOC','fv45','fv23'])]();
 const fvEx = t => FV_S.filter(x=>fvType(x)===t).slice(0,4).map(x=>`<div style="margin:4px 0 10px">${fvShow(x)}<p class="small muted">${x.jp}</p></div>`).join('');
@@ -4124,9 +4130,9 @@ const RV4_LESSONS = [
     <section class="panel"><h3>英文をつくる5つの要素</h3>${fvShow(FV_S[18])}<p class="small muted">彼は彼女にプレゼントをあげました。</p></section>
     <section class="panel"><h3>〇 主語（S）とは</h3>${rule('「〜は」「〜が」にあたる語')}<p>文の中心になる人やもの。名詞や代名詞がなります。</p>${beEx('<b>Ken</b> plays tennis.','ケンはテニスをします。')}</section>
     <section class="panel"><h3>〇 動詞（V）とは</h3>${rule('「〜する」「〜です」にあたる語')}<p>主語の動作や状態を表します。be動詞と一般動詞があります。</p>${beEx('Ken <b>plays</b> tennis.','')}</section>
-    <section class="panel"><h3>〇 目的語（O）とは</h3>${rule('「〜を」「〜に」にあたる語')}<p>動詞の動作を受ける人やもの。名詞や代名詞がなります。主語とはちがう人・もの（S ≠ O）です。</p>${beEx('Ken plays <b>tennis</b>.','')}</section>
-    <section class="panel"><h3>〇 補語（C）とは</h3>${rule('主語や目的語が「何か」「どんなようすか」を説明する語')}<p>名詞や形容詞がなります。S ＝ C、または O ＝ C の関係になります。</p>${beEx('Ken is <b>happy</b>.','ケンはうれしい。（Ken ＝ happy）')}</section>
-    <section class="panel"><h3>〇 修飾語（M）とは</h3>${rule('時・場所・ようすなどをくわしくする語')}<p>〈前置詞＋名詞〉や副詞など。なくても文が成り立つので、文型には数えません。</p>${beEx('Ken plays tennis <b>in the park</b>.','ケンは公園でテニスをします。')}</section>` },
+    <section class="panel"><h3>〇 目的語（O）とは</h3>${rule('「〜を」「〜に」にあたる語')}<p>動詞の動作の対象になる人やもの。名詞や代名詞がなります。ふつうは主語とはちがう人・ものですが、I hurt <b>myself</b>.（私はけがをした）／ She introduced <b>herself</b>.（彼女は自己紹介をした）のように、主語と同じ人を表す再帰代名詞（〜self）が O になることもあります。</p>${beEx('Ken plays <b>tennis</b>.','')}</section>
+    <section class="panel"><h3>〇 補語（C）とは</h3>${rule('主語や目的語が「何か」「どんなようすか」を説明する語')}<p>名詞や形容詞がなります。C は主語（または目的語）の性質・身分・状態を説明します。</p>${beEx('Ken is <b>happy</b>.','ケンはうれしい。（happy が Ken の状態を説明）')}<p class="small muted">このテキストの「S ＝ C」は、数学の等号ではなく「C が S を説明する（S is C の関係）」という意味の記号です。</p></section>
+    <section class="panel"><h3>〇 修飾語（M）とは</h3>${rule('時・場所・ようすなどをくわしくする語')}<p>〈前置詞＋名詞〉や副詞など。この章で扱う時・場所の修飾語の多くは、なくても文が成り立つので、文型には数えません。</p>${beEx('Ken plays tennis <b>in the park</b>.','ケンは公園でテニスをします。')}<p class="small muted">ただし、put the book <b>on the desk</b>（机の上に本を置く）のように、動詞によっては場所を表す語句が意味のうえで必要なこともあります。</p></section>` },
   { id:'16-2', t:'5文型', sub:'英文の5つの形', plan:['fvType','fvType','fvType','fvType','fvType'], body:()=>`
     <section class="panel"><h3>5文型</h3>${rule('英文は、M（修飾語）を除くと、5つの形のどれかになる')}
     <table class="dtab" style="font-size:.85rem"><tr><th>文型</th><th>形</th><th>例</th></tr>
@@ -4137,22 +4143,22 @@ const RV4_LESSONS = [
     <tr><td>第5文型</td><td>S ＋ V ＋ O ＋ C</td><td style="text-align:left">We call him Ken.<br><span class="small muted">私たちは彼をケンと呼びます。</span></td></tr></table></section>
     <section class="panel"><h3>見分け方</h3>
     <p>① M（修飾語）を（　）でくくって外す</p><p>② V の後ろに何があるかを見る</p>
-    <p>　・何もない → 第1文型</p><p>　・S ＝ ○ → 第2文型（C）</p><p>　・S ≠ ○ → 第3文型（O）</p><p>　・○ が2つ（人に物を） → 第4文型</p><p>　・2つの関係が ○ ＝ ○ → 第5文型</p></section>` },
+    <p>　・何もない → 第1文型</p><p>　・○ が主語の性質・状態を説明する（S is ○） → 第2文型（C）</p><p>　・○ が動作の対象（〜を・〜に） → 第3文型（O）</p><p>　・○ が2つ（人に物を） → 第4文型</p><p>　・後ろの ○ が前の ○ を説明する（○ is ○） → 第5文型</p><p class="small muted">意味と動詞の使い方（何を後ろにとるか）から判断します。</p></section>` },
   { id:'16-3', t:'第1文型', sub:'S ＋ V', plan:['fv1Role','fv1Role','fv12','fv12','fv12'], body:()=>`
     <section class="panel"><h3>S ＋ V</h3>${rule('主語と動詞だけで文が成り立つ')}${fvEx(0)}
     <p class="small muted">後ろに M（修飾語）がつくことが多いですが、M は文型に数えません。</p></section>
     <section class="panel"><h3>第1文型でよく使う動詞</h3><div class="kwl"><div><b>go・come</b><span>行く・来る</span></div><div><b>run・walk・swim</b><span>走る・歩く・泳ぐ</span></div><div><b>live・work</b><span>住む・働く</span></div><div><b>arrive・rise</b><span>着く・のぼる</span></div><div><b>smile・sing</b><span>ほほえむ・歌う</span></div></div></section>` },
   { id:'16-4', t:'第2文型', sub:'S ＋ V ＋ C', plan:['fv2Role','fv2Role','fvC','fvC','fv23'], body:()=>`
-    <section class="panel"><h3>S ＋ V ＋ C</h3>${rule('S ＝ C の関係になる')}${fvEx(1)}
+    <section class="panel"><h3>S ＋ V ＋ C</h3>${rule('C が S を説明する（S is C の関係）')}${fvEx(1)}
     <p class="small muted">C には名詞（a teacher）か形容詞（happy）が入ります。</p></section>
     <section class="panel"><h3>第2文型でよく使う動詞</h3><div class="kwl"><div><b>be動詞</b><span>〜である</span></div><div><b>become</b><span>〜になる</span></div><div><b>get</b><span>〜になる（ようすの変化）</span></div><div><b>look</b><span>〜に見える</span></div><div><b>sound</b><span>〜に聞こえる</span></div><div><b>feel</b><span>〜と感じる</span></div><div><b>taste</b><span>〜な味がする</span></div></div></section>
     <section class="panel"><h3>注意</h3><p><b style="color:var(--bad)">×</b> He looks happily.　<b style="color:var(--good)">〇</b> He looks happy.</p><p class="small muted">C には副詞（happily）は入りません。</p></section>` },
   { id:'16-5', t:'第3文型', sub:'S ＋ V ＋ O', plan:['fv3Role','fv3Role','fv23','fv23','fv23'], body:()=>`
-    <section class="panel"><h3>S ＋ V ＋ O</h3>${rule('S ≠ O。O は「〜を」「〜に」にあたる')}${fvEx(2)}
+    <section class="panel"><h3>S ＋ V ＋ O</h3>${rule('O は動作の対象。「〜を」「〜に」にあたる')}${fvEx(2)}
     <p class="small muted">英語の文の多くがこの形です。O には名詞・代名詞（me・him など「〜を」の形）が入ります。</p></section>
     <section class="panel"><h3>第2文型とくらべよう</h3>
-    ${beEx('Ken became <b>a doctor</b>.','ケンは医者になりました。（Ken ＝ a doctor → C → 第2文型）')}${beEx('Ken met <b>a doctor</b>.','ケンは医者に会いました。（Ken ≠ a doctor → O → 第3文型）')}
-    <p class="small muted">同じ a doctor でも、主語とイコールかどうかで C か O かが決まります。</p></section>` },
+    ${beEx('Ken became <b>a doctor</b>.','ケンは医者になりました。（a doctor が Ken の身分を説明 → C → 第2文型）')}${beEx('Ken met <b>a doctor</b>.','ケンは医者に会いました。（a doctor は会う相手＝動作の対象 → O → 第3文型）')}
+    <p class="small muted">同じ a doctor でも、主語を説明しているのか、動作の対象なのかで C か O かが決まります。</p></section>` },
   { id:'16-6', t:'第4文型', sub:'S ＋ V ＋ O ＋ O', plan:['fv4Role','fv4Role','fvToFor','fvToFor','fv34'], body:()=>`
     <section class="panel"><h3>S ＋ V ＋ O（人）＋ O（物）</h3>${rule('「（人）に（物）を〜する」')}${fvEx(3)}</section>
     <section class="panel"><h3>第3文型への書きかえ</h3>${rule('〈人 ＋ 物〉→〈物 ＋ to（for）＋ 人〉')}
@@ -4160,15 +4166,15 @@ const RV4_LESSONS = [
     <table class="dtab"><tr><th>to を使う動詞</th><th>for を使う動詞</th></tr><tr><td>give・show・teach<br>tell・send</td><td>make・buy<br>cook</td></tr></table>
     <p class="small muted">to は「相手に届く」動作、for は「相手のために」する動作です。</p></section>` },
   { id:'16-7', t:'第5文型', sub:'S ＋ V ＋ O ＋ C', plan:['fv5Role','fv5Role','fvOC','fvOC','fv45'], body:()=>`
-    <section class="panel"><h3>S ＋ V ＋ O ＋ C</h3>${rule('O ＝ C の関係になる')}${fvEx(4)}</section>
+    <section class="panel"><h3>S ＋ V ＋ O ＋ C</h3>${rule('C が O を説明する（O is C の関係）')}${fvEx(4)}</section>
     <section class="panel"><h3>第5文型でよく使う動詞</h3><div class="kwl"><div><b>call O C</b><span>O を C と呼ぶ</span></div><div><b>name O C</b><span>O を C と名づける</span></div><div><b>make O C</b><span>O を C（の状態）にする</span></div><div><b>keep O C</b><span>O を C にしておく</span></div></div></section>
     <section class="panel"><h3>第4文型とくらべよう</h3>
-    ${beEx('My mother made <b>me</b> <b>a cake</b>.','母は私にケーキを作ってくれました。（me ≠ a cake → 第4文型）')}${beEx('The news made <b>me</b> <b>happy</b>.','そのニュースは私をうれしくさせました。（me ＝ happy → 第5文型）')}
-    <p class="small muted">同じ made でも、後ろの2つがイコールかどうかで文型が変わります。</p></section>` },
+    ${beEx('My mother made <b>me</b> <b>a cake</b>.','母は私にケーキを作ってくれました。（a cake は作ってくれた物 → 第4文型）')}${beEx('The news made <b>me</b> <b>happy</b>.','そのニュースは私をうれしくさせました。（happy が me の状態を説明 → 第5文型）')}
+    <p class="small muted">同じ made でも、後ろの語が前の語を説明しているかどうかで文型が変わります。</p></section>` },
   { id:'16-8', t:'章末テスト', sub:'5文型の総まとめ', test:true, plan:Array(15).fill('fvMix'), body:()=>`
     <section class="panel"><h3>5文型のまとめ</h3>
     <table class="dtab"><tr><th>文型</th><th>形</th><th>ポイント</th></tr>
-    <tr><td>第1</td><td>SV</td><td>M がつくことが多い</td></tr><tr><td>第2</td><td>SVC</td><td>S ＝ C</td></tr><tr><td>第3</td><td>SVO</td><td>S ≠ O</td></tr><tr><td>第4</td><td>SVOO</td><td>人に物を</td></tr><tr><td>第5</td><td>SVOC</td><td>O ＝ C</td></tr></table>
+    <tr><td>第1</td><td>SV</td><td>M がつくことが多い</td></tr><tr><td>第2</td><td>SVC</td><td>C が S を説明</td></tr><tr><td>第3</td><td>SVO</td><td>O は動作の対象</td></tr><tr><td>第4</td><td>SVOO</td><td>人に物を</td></tr><tr><td>第5</td><td>SVOC</td><td>C が O を説明</td></tr></table>
     <p class="small muted">16-1〜16-7 の問題から、毎回ちがう15問がランダムに出ます。</p></section>` },
 ];
 
@@ -4248,7 +4254,7 @@ Object.assign(G, {
       hint:'「〜すること」は動名詞（ing 形）。', explain:`動名詞の ${x[3]}。${/^□/.test(x[0])?'主語の動名詞は三人称単数あつかい（is）。':''}`, viz:null }; },
   gerVerb(){ const x=pick(GER_V), both='どちらも入る', ok=x[2]==='g'?x[4]:x[2]==='t'?'to '+x[3]:both;
     return { prompt:'□ に入るのは？', expr:x[0]+gerJ(x[1]), enExpr:true, en:true, words:true, choices:[x[4],'to '+x[3],both], answer:ok,
-      hint:'enjoy・finish・stop は動名詞、want・hope・need・try・decide は不定詞、like・love・begin・start はどちらも。', explain:`${x[0].split(' ').find(w=>/^(enjoys?|enjoyed|finished|stopped|wants?|hope|need|decided|tried|likes?|love|began|started)$/.test(w))||''} は「${GER_TN[x[2]]}」。`, viz:null }; },
+      hint:'enjoy・finish・stop は動名詞、want・hope・decide は不定詞、like・love・begin・start はどちらも。try・need は形で意味が変わります。', explain:(v=>v==='tried'?'tried to 〜 は「〜しようと努力した」、tried 〜ing は「試しに〜してみた」で、意味が変わります。この文は「開けようと努力しました」なので to open。':v==='need'?'need to 〜 は「〜する必要がある」。need 〜ing は「〜される必要がある」（The car needs washing.）という別の意味になるので、ここでは to study。':`${v} は「${GER_TN[x[2]]}」。`)(x[0].split(' ').find(w=>/^(enjoys?|enjoyed|finished|stopped|wants?|hope|need|decided|tried|likes?|love|began|started)$/.test(w))||''), viz:null }; },
   gerEJ(){ const all=[...GER_ROLE.map(x=>[x[0],x[1]]),...GER_PROG.filter(x=>x[2]==='動名詞').map(x=>[x[0],x[1]])], x=pick(all), ws=shuffle(all.filter(y=>y!==x)).slice(0,3).map(y=>y[1]);
     return { prompt:'日本語の意味は？', expr:x[0].replace(/<\/?b>/g,''), enExpr:true, words:true, choices:shuffle([x[1],...ws]), answer:x[1], hint:'動名詞は「〜すること」。', explain:`${x[0]}<br>→ ${x[1]}`, viz:null }; },
   gerCmp(){ const S=[['彼女は朝食の前に走るのが好きです。','She likes running before breakfast.',['She likes run before breakfast.','She likes to running before breakfast.','She like running before breakfast.']],['彼女は朝食の前に走るのが好きです。','She likes to run before breakfast.',['She likes to runs before breakfast.','She likes to running before breakfast.','She like to run before breakfast.']],['私は買い物に行って楽しみます。','I enjoy going shopping.',['I enjoy to go shopping.','I enjoy go shopping.','I enjoy to going shopping.']],['私は買い物に行きたい。','I want to go shopping.',['I want going shopping.','I want go shopping.','I want to going shopping.']]], x=pick(S);
@@ -4271,7 +4277,13 @@ const GER_LESSONS = [
     <section class="panel"><h3>〇 補語として（be動詞のあと）</h3>${beEx('His job is <b>writing songs</b>.','彼の仕事は曲を書くことです。')}</section>` },
   { id:'17-3', t:'不定詞の名詞的用法との比較', sub:'目的語にする動詞の3つの型', plan:['gerVerb','gerVerb','gerVerb','gerVerb','gerCmp'], body:()=>`
     <section class="panel"><h3>〇 不定詞型動詞</h3><p>不定詞（to 〜）だけを目的語にする動詞</p>
-    <div class="kwl"><div><b>want to 〜</b><span>〜したい</span></div><div><b>hope to 〜</b><span>〜することを望む</span></div><div><b>need to 〜</b><span>〜する必要がある</span></div><div><b>try to 〜</b><span>〜しようと努力する</span></div><div><b>decide to 〜</b><span>〜することを決める</span></div></div></section>
+    <div class="kwl"><div><b>want to 〜</b><span>〜したい</span></div><div><b>hope to 〜</b><span>〜することを望む</span></div><div><b>decide to 〜</b><span>〜することを決める</span></div></div></section>
+    <section class="panel"><h3>〇 形によって意味が変わる動詞</h3>
+    <table class="dtab"><tr><th>to 〜</th><th>〜ing</th></tr>
+    <tr><td style="text-align:left"><b>try to</b> open the box<br><span class="small muted">箱を開けようと努力する</span></td><td style="text-align:left"><b>try opening</b> the box<br><span class="small muted">試しに箱を開けてみる</span></td></tr>
+    <tr><td style="text-align:left"><b>need to</b> wash the car<br><span class="small muted">車を洗う必要がある</span></td><td style="text-align:left">The car <b>needs washing</b>.<br><span class="small muted">車は洗われる必要がある</span></td></tr>
+    <tr><td style="text-align:left"><b>stop to</b> talk<br><span class="small muted">話すために立ち止まる</span></td><td style="text-align:left"><b>stop talking</b><br><span class="small muted">話すのをやめる</span></td></tr></table>
+    <p class="small muted">中学では、「努力する」の try to 〜、「必要がある」の need to 〜 をよく使います。</p></section>
     <section class="panel"><h3>〇 動名詞型動詞</h3><p>動名詞（〜ing）だけを目的語にする動詞</p>
     <div class="kwl"><div><b>enjoy 〜ing</b><span>〜して楽しむ</span></div><div><b>finish 〜ing</b><span>〜し終える</span></div><div><b>stop 〜ing</b><span>〜するのをやめる</span></div></div>
     <p class="small muted">stop to 〜 は「〜するために立ち止まる」という別の意味になります。</p></section>
@@ -4404,12 +4416,13 @@ const AA_LESSONS = [
     <section class="panel"><h3>〇 形容詞表（数・量を表す形容詞）</h3>
     <table class="dtab" style="font-size:.8rem"><tr><th></th><th>数えられる名詞</th><th>数えられない名詞</th></tr>
     <tr><td>たくさんの</td><td><b>many</b><br>a lot of・lots of</td><td><b>much</b><br>a lot of・lots of</td></tr>
-    <tr><td>いくらかの</td><td colspan="2"><b>some</b>（肯定文）・<b>any</b>（否定文・疑問文）</td></tr>
+    <tr><td>いくらかの</td><td colspan="2"><b>some</b>（主に肯定文）・<b>any</b>（主に否定文・疑問文）</td></tr>
     <tr><td>少しの</td><td><b>a few</b></td><td><b>a little</b></td></tr>
     <tr><td>ほとんど〜ない</td><td><b>few</b></td><td><b>little</b></td></tr>
     <tr><td>全く〜ない</td><td colspan="2"><b>no</b></td></tr></table>
     ${beEx('There is <b>much</b> water in the dam.','ダムの中にはたくさんの水があります。')}${beEx('There are <b>many</b> books in the room.','部屋の中にはたくさんの本があります。')}
-    <p class="small muted">a few・a little は「少しある」、few・little は「ほとんどない」。a があるかないかで意味が反対になります。</p></section>` },
+    <p class="small muted">a few・a little は「少しある」、few・little は「ほとんどない」。a があるかないかで意味が反対になります。</p>
+    <p class="small"><b style="color:var(--bad)">注意！</b> some・any の使い分けは「一般的な傾向」です。<br>Would you like <b>some</b> tea?（申し出）／ Can I have <b>some</b> water?（依頼）のように、すすめたり頼んだりする疑問文では some を使います。<br><b>Any</b> student can join.（どの生徒でも参加できます）のように、「どの〜でも」の意味では肯定文でも any を使います。</p></section>` },
   { id:'18-3', t:'形容詞例文', sub:'形容詞の文を読もう', plan:['adjEJ','adjEJ','adjEJ','adjQ','adjPos'], body:()=>`
     <section class="panel"><h3>例文</h3>${EAJ_F.map(x=>beEx(x[0].replace(new RegExp('\\b'+x[1]+'\\b'),'<b>'+x[1]+'</b>'),x[2])).join('')}</section>
     <section class="panel"><h3>数・量</h3>${beEx('I have <b>a few</b> friends in Fukuoka.','私は福岡に何人か友だちがいます。')}${beEx('There is <b>a little</b> milk in the glass.','コップに少し牛乳があります。')}${beEx('He has <b>few</b> friends.','彼にはほとんど友だちがいません。')}${beEx('We had <b>little</b> rain last month.','先月はほとんど雨が降りませんでした。')}</section>` },
@@ -4444,7 +4457,7 @@ const CPR_W = [
   ['beautiful','more beautiful','most beautiful','美しい','m'],['popular','more popular','most popular','人気のある','m'],['interesting','more interesting','most interesting','おもしろい','m'],['famous','more famous','most famous','有名な','m'],['difficult','more difficult','most difficult','難しい','m'],['important','more important','most important','大切な','m'],['slowly','more slowly','most slowly','ゆっくりと','m'],
   ['good','better','best','よい','i'],['well','better','best','上手に','i'],['many','more','most','多くの','i'],
 ];
-const CPR_RULE = { er:'ほとんどの語は er（est）を付ける。', e:'語尾が e の語は r（st）だけ付ける。', y:'語尾が〈子音字＋y〉の語は y を i にかえて er（est）。', w:'語尾が〈短母音＋子音字〉の語は最後の子音字を重ねて er（est）。', m:'つづりの長い語などは more（most）＋ 原級。', i:'不規則に変化する。' };
+const CPR_RULE = { er:'1音節の語は、原則として er（est）を付ける。', e:'語尾が e の語は r（st）だけ付ける。', y:'語尾が〈子音字＋y〉の語は y を i にかえて er（est）。', w:'最後の音節を強く読む〈短母音＋子音字1つ〉で終わる語は、最後の子音字を重ねて er（est）。', m:'3音節以上の語や -ly で終わる副詞は、原則として more（most）＋ 原級。', i:'不規則に変化する。' };
 const cprW = b => CPR_W.find(v=>v[0]===b);
 const CPR_C = [
   ['John is □ than Paul.','old','ジョンはポールよりも年上です。'],
@@ -4530,10 +4543,10 @@ const CPR_LESSONS = [
   { id:'19-2', t:'形容詞・副詞の比較級', sub:'比較級の作り方', plan:['cprEr','cprEr','cprEr','cprEr','cprThan'], body:()=>`
     <section class="panel"><h3>〇 比較級の作り方</h3>
     <h3 style="font-size:.95rem;margin-top:4px">er 型</h3>${cprTbl('c',['er','e','y','w'])}
-    <p class="small muted">〈短母音＋子音字〉は、子音字が1字の場合にかぎります（big → bigger、hot → hotter）。</p>
+    <p class="small muted">〈短母音＋子音字〉は、子音字が1字の場合にかぎります（big → bigger、hot → hotter）。long → longer のように子音字が2つなら重ねません。</p>
     <h3 style="font-size:.95rem;margin-top:8px">more 型</h3>${cprTbl('c',['m'])}
     <h3 style="font-size:.95rem;margin-top:8px">不規則型</h3>${cprTbl('c',['i'])}
-    <p class="small muted">比較の文でよく使う形容詞・副詞は、er 型か more 型かを確認しておきましょう。</p></section>` },
+    <p class="small"><b style="color:var(--bad)">注意！</b> 2音節の語は、語によって異なります（happy → happier、early → earlier ／ careful → more careful、famous → more famous）。</p><p class="small muted">比較の文でよく使う形容詞・副詞は、er 型か more 型かを確認しておきましょう。</p></section>` },
   { id:'19-3', t:'比較級例文', sub:'比較級の文を読もう', plan:['cprEJc','cprEJc','cprEJc','cprThan','cprThan'], body:()=>`
     <section class="panel"><h3>例文</h3>${CPR_C.map(x=>beEx(x[0].replace('□','<b>'+cprW(x[1])[1]+'</b>').replace(' than ',' <b>than</b> '),x[2])).join('')}
     <p class="small muted">I get up <b>earlier</b>（er 型）と I walk <b>more slowly</b>（more 型）のちがいに注意。</p></section>` },
@@ -4555,7 +4568,7 @@ const CPR_LESSONS = [
     <section class="panel"><h3>〇 肯定文</h3>${rule('as ＋ 原級 ＋ as … →「…と同じくらい〜」')}
     ${beEx('John is <b>as old as</b> Bob.','ジョンはボブと同じくらいの年齢です。（形容詞の原級）')}${beEx('Bob gets up <b>as early as</b> Nancy.','ボブはナンシーと同じくらい早く起きます。（副詞の原級）')}</section>
     <section class="panel"><h3>〇 否定文</h3>${rule('not as ＋ 原級 ＋ as … →「…ほど〜ない」')}
-    ${beEx('That song is <b>not as popular as</b> this one.','あの歌はこの歌ほど人気がありません。（be動詞のあとに not）')}${beEx('John <b>doesn’t</b> get up <b>as early as</b> Bob.','ジョンはボブほど早く起きません。（一般動詞の前に not）')}
+    ${beEx('That song is <b>not as popular as</b> this one.','あの歌はこの歌ほど人気がありません。（be動詞のあとに not）')}${beEx('John <b>doesn’t</b> get up <b>as early as</b> Bob.','ジョンはボブほど早く起きません。（does not ＋ 動詞の原形）')}
     <p class="small muted">「…と同じくらいではない」ではなく、「…ほど〜ない」と訳します。</p></section>` },
   { id:'19-8', t:'色々な比較の文', sub:'like … better ・ Which … ・ one of the …', plan:['cprVar','cprVar','cprVar','cprVar','cprVar'], body:()=>`
     <section class="panel"><h3>like A better than B ／ like 〜 the best</h3>
@@ -4563,7 +4576,7 @@ const CPR_LESSONS = [
     <section class="panel"><h3>Which（Who）… 比較級, A or B?</h3>${rule('「A と B では、どちらがより〜か」')}
     ${beEx('<b>Which</b> is <b>more popular</b>, this song <b>or</b> that one? — This song is.','この歌とあの歌では、どちらがより人気がありますか。— この歌です。')}
     ${beEx('<b>Who</b> is <b>older</b>, John <b>or</b> Paul? — John is.','ジョンとポールでは、どちらが年上ですか。— ジョンです。')}
-    <p class="small muted">人を比べるときは who を使います。</p></section>
+    <p class="small muted">人を比べるときは who をよく使います。ただし Which of the two students is taller?（その2人の生徒のうち、どちらが背が高いですか）のように、選ぶ範囲が限られているときは which も使えます。</p></section>
     <section class="panel"><h3>比較級 ＋ than any other ＋ 単数名詞</h3>${rule('「ほかのどの…よりも〜」')}
     ${beEx('He plays the guitar <b>better than any other musician</b>.','彼はほかのどの音楽家よりも上手にギターを弾きます。')}</section>
     <section class="panel"><h3>one of the ＋ 最上級 ＋ 複数名詞</h3>${rule('「最も〜な…の1つ（1人）」')}
@@ -4604,7 +4617,7 @@ Object.assign(G, {
       hint:'主語が単数か複数か、現在か過去かで be動詞を決めよう。', explain:`主語 ${x[0]} は${/^(These|The dishes|The doors)/.test(x[0])?'複数':'単数'}、「${/された|られた|れました|られました|されました/.test(x[4])?'過去':'現在'}」なので ${x[1]}。`, viz:null }; },
   psvPP(){ const x=pick(PSV_S), c=uniq([x[2],x[7],x[6],psvIng(x[6])]);
     return { prompt:'□ に入る形は？', expr:`${x[0]} ${x[1]} □ ${x[3]}`+psvJ(`（${x[6]}）${x[4]}`), enExpr:true, en:true, words:true, choices:shuffle(c), answer:x[2],
-      hint:'受動態は〈be ＋ 過去分詞〉。', explain:`${x[6]} の過去分詞は ${x[2]}。<br>${x[6]} － ${x[7]} － ${x[2]}`, viz:null }; },
+      hint:'受動態は〈be ＋ 過去分詞〉。', explain:`${x[6]} の過去分詞は ${x[2]}。<br>${x[6]} － ${x[7]} － ${x[2]}${x[6]==='read'?'<br>（つづりは同じでも、原形は［riːd］、過去形・過去分詞は［red］と発音します）':''}`, viz:null }; },
   psvConv(){ const x=pick(PSV_S.filter(v=>v[5])), by=x[3].match(/by ([^.]*?)( every day)?\./), ag=by[1], ok=psvFull(x);
     const c=uniq([ok, `${x[0]} ${psvBeW(x[1])} ${x[2]} ${x[3]}`, `${x[0]} ${x[1]} ${x[6]} ${x[3]}`, `${capFirst(ag)} ${x[1]} ${x[2]} by ${psvSub(x[0])}${by[2]||''}.`]);
     return { prompt:'受動態にすると？', expr:x[5], enExpr:true, en:true, words:true, choices:shuffle(c), answer:ok,
@@ -4631,7 +4644,8 @@ const psvIrr = b => IRR.find(v=>irBase(v)===b);
 const PSV_LESSONS = [
   { id:'20-1', t:'受動態とは', sub:'受け身「〜される」', plan:['psvBe','psvBe','psvBe','psvEJ','psvEJ'], body:()=>`
     <section class="panel"><h3>基本文</h3>${beEx('The song <b>was written by</b> John.','その曲はジョンによって書かれました。')}${beEx('The song <b>wasn’t written by</b> Paul.','その曲はポールによって書かれたのではありません。')}</section>
-    <section class="panel"><h3>受動態（受け身）</h3>${rule('主語 ＋ be ＋ 過去分詞 ＋ by ＋ 動作主<br>→「主語は 動作主 によって〜される（された）」')}
+    <section class="panel"><h3>受動態（受け身）</h3>${rule('主語 ＋ be ＋ 過去分詞（＋ by ＋ 動作主）<br>→「主語は（動作主によって）〜される（された）」')}
+    <p class="small muted">by ＋ 動作主 は、だれがしたかが分からないときや言う必要がないときは省略します。by のない受動態もよく使われます。</p>${beEx('English <b>is spoken</b> in many countries.','英語は多くの国で話されています。（by なし）')}
     <p>動作を<b>する</b>人（物）が主語の文を<b>能動態</b>、動作を<b>受ける</b>物（人）が主語の文を<b>受動態</b>といいます。</p>
     ${beEx('John <b>wrote</b> the song.','ジョンはその曲を書きました。（能動態）')}<p style="text-align:center">↓</p>${beEx('The song <b>was written</b> by John.','その曲はジョンによって書かれました。（受動態）')}</section>
     <section class="panel"><h3>be動詞の使い分け</h3>
@@ -4641,7 +4655,7 @@ const PSV_LESSONS = [
   { id:'20-2', t:'能動態と受動態', sub:'肯定文・否定文・疑問文', plan:['psvConv','psvConv','psvNeg','psvQ','psvAns'], body:()=>`
     <section class="panel"><h3>〇 肯定文</h3>
     <table class="dtab" style="font-size:.85rem"><tr><th>能動態</th><th>受動態</th></tr>
-    <tr><td>主語 ＋ 一般動詞 ＋ 目的語</td><td>主語 ＋ be ＋ 過去分詞 ＋ by ＋ 動作主</td></tr>
+    <tr><td>主語 ＋ 一般動詞 ＋ 目的語</td><td>主語 ＋ be ＋ 過去分詞（＋ by ＋ 動作主）</td></tr>
     <tr><td>John wrote <b>the song</b>.</td><td><b>The song</b> was written by John.</td></tr></table>
     <p class="small muted">能動態の<b>目的語</b>が、受動態の<b>主語</b>になります。</p></section>
     <section class="panel"><h3>〇 否定文</h3>${rule('主語 ＋ be ＋ <b>not</b> ＋ 過去分詞 ＋ by ＋ 動作主')}
@@ -4673,7 +4687,7 @@ function pfTL(kind){ const now=230, y=66;
   <text x="22" y="${y+20}" font-size="12" fill="var(--muted)">過去</text><text x="300" y="${y+20}" font-size="12" fill="var(--muted)" text-anchor="end">未来</text>
   <line x1="${now}" y1="${y-26}" x2="${now}" y2="${y+6}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${now}" y="${y+20}" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">今</text>`;
   const top=(t,c)=>`<text x="160" y="22" font-size="13" text-anchor="middle" fill="var(--${c})" font-weight="700">${t}</text>`;
-  if(kind==='past') g+=`<circle cx="90" cy="${y-14}" r="7" fill="var(--teal)"/>`+top('過去形：過去の1点（今のことは言わない）','teal');
+  if(kind==='past') g+=`<circle cx="90" cy="${y-14}" r="7" fill="var(--teal)"/>`+top('過去形：完結した過去のこと（今のことは言わない）','teal');
   if(kind==='perf'||kind==='c') g+=`<rect x="70" y="${y-22}" width="${now-70}" height="16" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="70" cy="${y-14}" r="6" fill="var(--accent)"/>`+top(kind==='c'?'継続：過去から今まで ずっと〜している':'現在完了：過去と今をつなぐ','accent');
   if(kind==='e'){ g+=`<rect x="44" y="${y-24}" width="${now-44}" height="20" rx="10" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>`; for(const x of [80,130,180]) g+=`<circle cx="${x}" cy="${y-14}" r="6" fill="var(--accent)"/>`; g+=top('経験：今までに〜したことがある','accent'); }
   if(kind==='comp') g+=`<circle cx="${now-40}" cy="${y-14}" r="7" fill="var(--accent)"/><line x1="${now-32}" y1="${y-14}" x2="${now-6}" y2="${y-14}" stroke="var(--accent)" stroke-width="2.5"/><path d="M${now-2} ${y-14}l-8 -5v10z" fill="var(--accent)"/>`+top('完了：〜したところ（今その結果がある）','accent');
@@ -4787,8 +4801,8 @@ const PF_LESSONS = [
   { id:'21-1', t:'現在完了とは', sub:'過去と今をつなぐ', plan:['pfHave','pfHave','pfPP','pfPP','pfEJ'], body:()=>`
     <section class="panel"><h3>基本文</h3>${beEx('They <b>have lived</b> in Japan <b>since</b> last year.','彼らは昨年からずっと日本に住んでいます。')}${beEx('My father <b>has never been</b> to India.','私の父は一度もインドに行ったことがありません。')}${beEx('John <b>has already written</b> a song.','ジョンはもう曲を書いてしまいました。')}</section>
     <section class="panel"><h3>現在完了</h3>${rule('have（has）＋ 過去分詞<br>→ 現在の視点から、過去と現在のかかわりを表す')}
-    <p><b>過去形</b>：過去のことだけを言う</p>${pfTL('past')}${beEx('They <b>lived</b> in Japan last year.','彼らは昨年、日本に住んでいました。（今は分からない）')}
-    <p><b>現在完了</b>：過去から今までつながっている</p>${pfTL('perf')}${beEx('They <b>have lived</b> in Japan since last year.','彼らは昨年からずっと日本に住んでいます。（今も住んでいる）')}</section>
+    <p><b>過去形</b>：完結した過去の時・期間のことだけを言う</p>${pfTL('past')}${beEx('They <b>lived</b> in Japan last year.','彼らは昨年、日本に住んでいました。（今は分からない）')}${beEx('I <b>lived</b> there for five years.','私はそこに5年間住んでいました。（過去の期間・今は住んでいない）')}<p class="small muted">過去形は「1点」だけでなく、過去の期間や、くり返したことも表します。</p>
+    <p><b>現在完了</b>：現在の視点から、過去と今のつながりを表す</p>${pfTL('perf')}${beEx('They <b>have lived</b> in Japan since last year.','彼らは昨年からずっと日本に住んでいます。（今も住んでいる）')}</section>
     <section class="panel"><h3>3つの用法</h3>
     <table class="dtab"><tr><th>用法</th><th>意味</th></tr><tr><td><b>継続</b></td><td>（ずっと）〜している</td></tr><tr><td><b>経験</b></td><td>〜したことがある</td></tr><tr><td><b>完了</b></td><td>〜したところだ<br>〜してしまった</td></tr></table>
     <p class="small muted">主語が3人称単数のときは has を使います。</p></section>` },
@@ -4927,7 +4941,8 @@ const PFP_LESSONS = [
     <section class="panel"><h3>現在完了進行形</h3>${rule('主語 ＋ have（has）＋ been ＋ 動詞の ing 形<br>→「（ずっと）〜している」')}
     <p><b>現在進行形</b>：今している最中のこと</p>${tlSVG('prog')}${beEx('I <b>am studying</b> English now.','私は今、英語を勉強しています。')}
     <p><b>現在完了進行形</b>：過去に始めた動作を、今までずっと続けている</p>${pfpTL('pp')}${beEx('I <b>have been studying</b> English for three hours.','私は3時間ずっと英語を勉強しています。')}
-    <p class="small muted">現在完了（have ＋ 過去分詞）と、進行形（be ＋ ing）を合わせた形です。be の過去分詞 been を使います。主語が3人称単数のときは has。</p></section>` },
+    <p class="small muted">現在完了（have ＋ 過去分詞）と、進行形（be ＋ ing）を合わせた形です。be の過去分詞 been を使います。主語が3人称単数のときは has。</p>
+    <p class="small muted">現在完了進行形は、続いている動作や、その動作の過程を強調するときに使います。I’m tired. I’ve been running.（疲れた。走っていたんだ）のように、ついさっきまで続いていた動作を表すこともあります。</p></section>` },
   { id:'22-2', t:'現在完了進行形', sub:'（ずっと）〜している', plan:['pfpSF','pfpSF','pfpNeg','pfpQ','pfpHL'], body:()=>`
     <section class="panel"><h3>〇 肯定文</h3>${rule('主語 ＋ have（has）＋ been ＋ ing …')}
     ${beEx('I <b>have been playing</b> the piano <b>for</b> four hours.','私は4時間ずっとピアノをひいています。')}${beEx('My mother <b>has been cleaning</b> the kitchen <b>since</b> six.','私の母は6時からずっと台所をそうじしています。')}
@@ -4944,7 +4959,8 @@ const PFP_LESSONS = [
     <tr><td>形</td><td>have ＋ 過去分詞</td><td>have been ＋ ing</td></tr>
     <tr><td>使う動詞</td><td><b>状態</b>を表す動詞<br>know・have・like・be・live など</td><td><b>動作</b>を表す動詞<br>study・play・rain・wait・run など</td></tr>
     <tr><td>例</td><td style="text-align:left">I <b>have known</b> Ken for five years.</td><td style="text-align:left">I <b>have been studying</b> for three hours.</td></tr></table>
-    <p class="small muted">状態を表す動詞は、ふつう進行形にしません。×I have been knowing Ken.<br>live（住んでいる）は、どちらの形でも使えます。</p></section>` },
+    <p class="small muted">状態を表す動詞は、ふつう進行形にしません。×I have been knowing Ken.<br>live（住んでいる）は、どちらの形でも使えます。</p>
+    <p class="small"><b style="color:var(--bad)">注意！</b> 動作を表す動詞でも、現在完了〈継続〉を使うことがあります。<br>I <b>have studied</b> English for three years.（私は3年間英語を勉強しています）<br>I <b>have been studying</b> English for three hours.（私は3時間ずっと英語を勉強しています）<br>動作が今まさに続いていることや、その過程を強調したいときは現在完了進行形が自然です。どちらの形を使うか指定がない問題では、文の意味に合えば両方とも正解になることがあります。</p></section>` },
   { id:'22-4', t:'例文', sub:'現在完了進行形の文を読もう', plan:['pfpEJ','pfpEJ','pfpEJ','pfpForm','pfpSF'], body:()=>`
     <section class="panel"><h3>例文</h3>${PFP_S.map(x=>beEx(`${x[0]} <b>${pfpH(x)} been ${x[2]}</b> ${x[3].replace(/\b(since|for) (?!the bus)/,'<b>$1</b> ')}`,x[5])).join('')}
     ${beEx('How long has it been raining? — Since last night.','どのくらいの間、雨がずっと降っているのですか。— 昨夜からです。')}</section>` },
@@ -5020,23 +5036,24 @@ const PTP_LESSONS = [
     <p class="small muted">進行形の文で使った〜ing 形のことを「現在分詞」といいます。動名詞と形は同じですが、働きが違います。</p></section>
     <section class="panel"><h3>〇 後ろから名詞を修飾</h3>${rule('名詞 ＋ 現在分詞 ＋ 語（句）')}
     ${beEx('I know the <u>man</u> <b>singing this song</b>.','私は［この歌を歌っている］男性を知っています。')}
-    <p class="small muted">分詞に語句がつくときは、名詞の<b>後ろ</b>に置きます。</p></section>
+    <p class="small muted">分詞に語句がつくときは、基本的に名詞の<b>後ろ</b>に置きます。</p></section>
     <section class="panel"><h3>〇 前から名詞を修飾</h3>${rule('現在分詞（1語）＋ 名詞')}
     ${beEx('Look at the <b>singing</b> <u>woman</u>.','その［歌っている］女性を見てください。')}
-    <p class="small muted">分詞1語だけのときは、名詞の<b>前</b>に置きます。</p></section>` },
+    <p class="small muted">分詞1語だけのときは、基本的に名詞の<b>前</b>に置きます。ただし the people <b>involved</b>（関係している人々）のように、1語でも後ろに置くことがあります。</p></section>` },
   { id:'23-2', t:'現在分詞例文', sub:'〜している（名詞）', plan:['ptpEJp','ptpEJp','ptpEJp','ptpP','ptpP'], body:()=>`
     <section class="panel"><h3>後ろから修飾</h3>${PTP_S.filter(x=>x[2]==='p'&&x[3]==='post').map(ptpEx).join('')}</section>
     <section class="panel"><h3>前から修飾</h3>${PTP_S.filter(x=>x[2]==='p'&&x[3]==='pre').map(ptpEx).join('')}</section>` },
   { id:'23-3', t:'過去分詞 形容詞的用法', sub:'〜される・〜された（名詞）', plan:['ptpPP','ptpPP','ptpPoPP','ptpPoPP','ptpPP'], body:()=>`
     <section class="panel"><h3>基本文</h3>${beEx('This is a guitar <b>used by John</b>.','これはジョンによって使われたギターです。')}${beEx('This is a <b>used</b> guitar.','これは中古のギターです。')}</section>
-    <section class="panel"><h3>過去分詞</h3>${rule('過去分詞 →「〜される」「〜された」<br>形容詞と同じように、名詞・代名詞を修飾する')}
+    <section class="panel"><h3>過去分詞</h3>${rule('他動詞の過去分詞 →「〜される」「〜された」（受け身・結果の状態）<br>一部の自動詞の過去分詞 →「〜した」「〜してしまった」（完了・結果の状態）')}
     <p class="small muted">受動態や現在完了で使った過去分詞にも、名詞を修飾する働きがあります。</p></section>
     <section class="panel"><h3>〇 後ろから名詞を修飾</h3>${rule('名詞 ＋ 過去分詞 ＋ 語（句）')}
     ${beEx('This is a <u>guitar</u> <b>used by John</b>.','これは［ジョンによって使われた］ギターです。')}</section>
     <section class="panel"><h3>〇 前から名詞を修飾</h3>${rule('過去分詞（1語）＋ 名詞')}
     ${beEx('This is a <b>used</b> <u>guitar</u>.','これは［中古の］ギターです。（「使われた」→「中古の」）')}</section>
     <section class="panel"><h3>現在分詞と過去分詞</h3>
-    <table class="dtab"><tr><th></th><th>意味</th><th>例</th></tr><tr><td>現在分詞</td><td>〜している</td><td>a <b>sleeping</b> baby<br>眠っている赤ちゃん</td></tr><tr><td>過去分詞</td><td>〜される<br>〜された</td><td><b>broken</b> glass<br>割れた（割られた）ガラス</td></tr></table></section>` },
+    <table class="dtab"><tr><th></th><th>意味</th><th>例</th></tr><tr><td>現在分詞</td><td>〜している</td><td>a <b>sleeping</b> baby<br>眠っている赤ちゃん</td></tr><tr><td>過去分詞（他動詞）</td><td>〜される<br>〜された</td><td>a <b>broken</b> window<br>割れた（割られた）窓</td></tr><tr><td>過去分詞（自動詞）</td><td>〜した<br>〜してしまった</td><td><b>fallen</b> leaves<br>落ちた葉（落ち葉）</td></tr></table>
+    <p class="small muted">fall（落ちる）は目的語をとらない自動詞なので、fallen は「落とされた」ではなく「落ちた・落ちてしまった」という完了・結果の状態を表します。</p></section>` },
   { id:'23-4', t:'過去分詞例文', sub:'〜される・〜された（名詞）', plan:['ptpEJpp','ptpEJpp','ptpMix','ptpMix','ptpMix'], body:()=>`
     <section class="panel"><h3>後ろから修飾</h3>${PTP_S.filter(x=>x[2]==='pp'&&x[3]==='post').map(ptpEx).join('')}</section>
     <section class="panel"><h3>前から修飾</h3>${PTP_S.filter(x=>x[2]==='pp'&&x[3]==='pre').map(ptpEx).join('')}
@@ -5052,9 +5069,9 @@ const REL_S = [
   ['h','s','I have a friend □ lives in Canada.','私にはカナダに住んでいる友達がいます。','a friend','I have a friend.','He lives in Canada.','I have a friend □ he lives in Canada.'],
   ['h','s','She is a teacher □ teaches English.','彼女は英語を教える先生です。','a teacher','She is a teacher.','She teaches English.','She is a teacher □ she teaches English.'],
   ['h','s','The boy □ helped me was Ken.','私を助けてくれた男の子はケンでした。','The boy','The boy was Ken.','He helped me.','The boy □ he helped me was Ken.'],
-  ['n','s','The dog □ helped me was very big.','私を助けた犬はとても大きかった。','The dog','The dog was very big.','It helped me.','The dog □ it helped me was very big.'],
+  ['n','s','The box □ arrived today was very big.','今日届いた箱はとても大きかった。','The box','The box was very big.','It arrived today.','The box □ it arrived today was very big.'],
   ['n','s','This is a word □ makes us happy.','これは私たちを幸せにする言葉です。','a word','This is a word.','It makes us happy.','This is a word □ it makes us happy.'],
-  ['n','s','I have a cat □ has blue eyes.','私は青い目をしたねこを飼っています。','a cat','I have a cat.','It has blue eyes.','I have a cat □ it has blue eyes.'],
+  ['n','s','I have a bag □ has two pockets.','私はポケットが2つあるかばんを持っています。','a bag','I have a bag.','It has two pockets.','I have a bag □ it has two pockets.'],
   ['n','s','This is the bus □ goes to the station.','これは駅へ行くバスです。','the bus','This is the bus.','It goes to the station.','This is the bus □ it goes to the station.'],
   ['n','s','Look at the house □ stands on the hill.','丘の上に建っている家を見て。','the house','Look at the house.','It stands on the hill.','Look at the house □ it stands on the hill.'],
   ['h','s','This is the singer □ is the most popular among us.','この人は私たちの間で最も人気のある歌手です。','the singer','This is the singer.','She is the most popular among us.','This is the singer □ she is the most popular among us.'],
@@ -5109,8 +5126,8 @@ const REL_LESSONS = [
     ${beEx('I know <u>the man</u> <b>who</b> wrote this song.','<u>先行詞</u>　＋　<b>関係代名詞</b> ＋ 節（先行詞を説明する）')}</section>
     <section class="panel"><h3>主格と目的格</h3>
     <table class="dtab" style="font-size:.85rem"><tr><th>先行詞</th><th>主格<br><span class="small">あとに動詞</span></th><th>目的格<br><span class="small">あとに主語＋動詞</span></th></tr>
-    <tr><td>人</td><td>who・that</td><td>that</td></tr><tr><td>人以外</td><td>which・that</td><td>which・that</td></tr></table>
-    <p class="small muted">主格：節の中で主語の働き。目的格：節の中で目的語の働き。</p></section>` },
+    <tr><td>人</td><td>who・that</td><td>who・whom・that</td></tr><tr><td>人以外</td><td>which・that</td><td>which・that</td></tr></table>
+    <p class="small muted">主格：節の中で主語の働き。目的格：節の中で目的語の働き。<br>これは、コンマを使わない（制限用法の）基本の表です。人の目的格は who・whom・that のどれも使え、省略もできます。</p></section>` },
   { id:'24-2', t:'主格の関係代名詞 who', sub:'先行詞が人', plan:['relWho','relWho','relWho','relCombS','relCombS'], body:()=>`
     <section class="panel"><h3>主格の関係代名詞 who</h3>${rule('先行詞が「人」のとき → who<br>人 ＋ who ＋ 動詞 …')}
     ${beEx('I know the man.　＋　<b>He</b> wrote this song.','私は（その）男性を知っています。＋ 彼はこの歌を書きました。')}<p style="text-align:center">↓ He を who にかえて、the man のすぐあとに置く</p>
@@ -5120,14 +5137,15 @@ const REL_LESSONS = [
     <section class="panel"><h3>主格の関係代名詞 which</h3>${rule('先行詞が「人以外」（動物・もの・こと）のとき → which<br>人以外 ＋ which ＋ 動詞 …')}
     ${beEx('The dog was very big.　＋　<b>It</b> helped me.','その犬はとても大きかった。＋ それは私を助けました。')}<p style="text-align:center">↓ It を which にかえて、The dog のすぐあとに置く</p>
     ${beEx('<u>The dog</u> <b>which</b> helped me was very big.','［私を助けた］犬はとても大きかった。')}
-    ${beEx('This is <u>a word</u> <b>which</b> makes us happy.','これは［私たちを幸せにする］言葉です。')}</section>
+    ${beEx('This is <u>a word</u> <b>which</b> makes us happy.','これは［私たちを幸せにする］言葉です。')}<p class="small muted">動物はふつう which で受けますが、ペットなどを人のように親しみをこめて言うときは who を使うこともあります（The dog who helped me …）。</p></section>
     <section class="panel"><h3>例文</h3>${REL_S.filter(x=>x[0]==='n'&&x[1]==='s').slice(2,5).map(x=>relEx(x)+relMk(x)).join('')}</section>` },
   { id:'24-4', t:'主格の関係代名詞 that', sub:'先行詞が何でも使える', plan:['relThat','relThat','relThat','relWho','relEJ'], body:()=>`
     <section class="panel"><h3>主格の関係代名詞 that</h3>${rule('that は、先行詞が人でも人以外でも使える')}
     ${beEx('This is <u>the singer</u> <b>that</b> is the most popular among us.','この人は［私たちの間で最も人気のある］歌手です。（先行詞：人）')}
     ${beEx('This is <u>the song</u> <b>that</b> is the most popular among us.','これは［私たちの間で最も人気のある］歌です。（先行詞：人以外）')}
     <table class="dtab"><tr><th>関係代名詞</th><th>先行詞</th></tr><tr><td>who</td><td>人</td></tr><tr><td>which</td><td>人以外</td></tr><tr><td><b>that</b></td><td><b>すべて</b></td></tr></table>
-    <p class="small muted">先行詞に最上級・the first・all・the only などがつくときは、that がよく使われます。</p></section>` },
+    <p class="small muted">先行詞に最上級・the first・all・the only などがつくときは、that がよく使われます。</p>
+    <p class="small muted">ただし、My father, <b>who</b> lives in Osaka, …のようにコンマを使う（非制限用法の）文では、that は使えません（高校で学習）。</p></section>` },
   { id:'24-5', t:'目的格の関係代名詞 which', sub:'人以外 ＋ which ＋ 主語 ＋ 動詞', plan:['relObjW','relObjW','relObjW','relCombO','relCombO'], body:()=>`
     <section class="panel"><h3>目的格の関係代名詞 which</h3>${rule('先行詞が「人以外」で、節の中で目的語の働き → which<br>人以外 ＋ which ＋ 主語 ＋ 動詞 …')}
     ${beEx('This is the book.　＋　I bought <b>it</b> yesterday.','これはその本です。＋ 私は昨日それを買いました。')}<p style="text-align:center">↓ it を which にかえて、the book のすぐあとに置く</p>
@@ -5138,29 +5156,30 @@ const REL_LESSONS = [
     <section class="panel"><h3>目的格の関係代名詞 that</h3>${rule('that は、先行詞が人でも人以外でも使える<br>先行詞 ＋ that ＋ 主語 ＋ 動詞 …')}
     ${beEx('The girl was kind.　＋　I met <b>her</b> yesterday.','その女の子は親切でした。＋ 私は昨日彼女に会いました。')}<p style="text-align:center">↓</p>
     ${beEx('<u>The girl</u> <b>that</b> I met yesterday was kind.','［昨日私が会った］女の子は親切でした。（先行詞：人）')}
-    ${beEx('This is <u>the book</u> <b>that</b> I bought yesterday.','これは［私が昨日買った］本です。（先行詞：人以外）')}</section>
+    ${beEx('This is <u>the book</u> <b>that</b> I bought yesterday.','これは［私が昨日買った］本です。（先行詞：人以外）')}<p class="small muted">先行詞が人のときは、that のほかに who・whom も使えます（The girl <b>who(m)</b> I met yesterday was kind.）。</p></section>
     <section class="panel"><h3>主格か、目的格か</h3>
     <table class="dtab" style="font-size:.85rem"><tr><th>主格</th><th>目的格</th></tr><tr><td>関係代名詞 ＋ <b>動詞</b></td><td>関係代名詞 ＋ <b>主語 ＋ 動詞</b></td></tr>
     <tr><td style="text-align:left">the man <b>that wrote</b> this song</td><td style="text-align:left">the girl <b>that I met</b></td></tr></table></section>` },
   { id:'24-7', t:'関係代名詞の省略', sub:'目的格は省略できる', plan:['relOmit','relOmit','relOmit','relEJo','relEJo'], body:()=>`
-    <section class="panel"><h3>関係代名詞の省略</h3>${rule('目的格の関係代名詞（which・that）は省略できる<br>名詞 ＋ 主語 ＋ 動詞 …')}
+    <section class="panel"><h3>関係代名詞の省略</h3>${rule('目的格の関係代名詞（who・whom・which・that）は省略できる<br>名詞 ＋ 主語 ＋ 動詞 …')}
     ${beEx('This is the book <s>(which)</s> I bought yesterday.','これは私が昨日買った本です。')}<p style="text-align:center">↓</p>
     ${beEx('This is <u>the book</u> <b>I bought</b> yesterday.','これは［私が昨日買った］本です。')}
     ${beEx('<u>The girl</u> <b>I met</b> yesterday was kind.','［昨日私が会った］女の子は親切でした。')}
     <p class="small muted">名詞のすぐあとに〈主語＋動詞〉が続いていたら、関係代名詞が省略されています。</p></section>
     <section class="panel"><h3>主格は省略できない</h3>
-    ${beEx('I know the man <b>who</b> wrote this song.','×I know the man wrote this song.')}</section>` },
+    ${beEx('I know the man <b>who</b> wrote this song.','私はこの歌を書いた男性を知っています。')}<p class="small">「この歌を書いた男性を知っている」という意味で <b style="color:var(--bad)">×</b> I know the man wrote this song. とは言えません（主格の who は省略できない）。</p><p class="small muted">ただし I know (that) the man wrote this song. と読めば、「その男性がこの歌を書いたことを知っている」という別の意味の正しい文になります（that の省略）。</p>
+    <p class="small muted">ほかにも、コンマを使う（非制限用法の）文の関係代名詞や、前置詞の直後の whom・which（the girl <b>with whom</b> I talked）は省略できません。</p></section>` },
   { id:'24-8', t:'例文', sub:'主格・目的格', plan:['relEJ','relEJ','relEJ','relCase','relOmit'], body:()=>`
     <section class="panel"><h3>主格（人）</h3>${REL_S.filter(x=>x[0]==='h'&&x[1]==='s').map(x=>relEx(x)).join('')}</section>
     <section class="panel"><h3>主格（人以外）</h3>${REL_S.filter(x=>x[0]==='n'&&x[1]==='s').map(x=>relEx(x)).join('')}</section>
     <section class="panel"><h3>目的格</h3>${REL_S.filter(x=>x[1]==='o').map(x=>relEx(x)).join('')}
-    <p class="small muted">目的格の which・that は省略することもできます。</p></section>` },
+    <p class="small muted">目的格の who・whom・which・that は省略することもできます。</p></section>` },
 ];
 
 
 /* ===== 英語 文法 💧4 分詞・関係代名詞 ===== */
 const RV5 = [
-  ['I have a dog □ runs very fast.',['who','which'],'which','私はとても速く走る犬を飼っています。','先行詞 a dog は動物（人以外）→ which。'],
+  ['I have a car □ runs very fast.',['who','which'],'which','私はとても速く走る車を持っています。','先行詞 a car は物（人以外）→ which。'],
   ['Do you know the boy □ is swimming in the river?',['who','which'],'who','川で泳いでいる男の子を知っていますか。','先行詞 the boy は人 → who。'],
   ['The cake □ my sister made was delicious.',['who','that'],'that','姉が作ったケーキはおいしかった。','目的格。人以外 → that（which）。'],
   ['Look at the □ baby.',['sleeping','slept'],'sleeping','眠っている赤ちゃんを見て。','「〜している」→ 現在分詞。1語なので名詞の前。'],
@@ -5183,7 +5202,7 @@ const RV5 = [
   ['The language □ in Brazil is Portuguese.',['speaking','spoken'],'spoken','ブラジルで話されている言語はポルトガル語です。','「話されている」→ 過去分詞 spoken。'],
   ['Who is the boy □ the guitar?',['playing','played'],'playing','ギターをひいている男の子はだれですか。','「〜している」→ 現在分詞。'],
   ['I know a girl □ Yui.',['calling','called'],'called','私はユイと呼ばれている女の子を知っています。','「呼ばれている」→ 過去分詞 called。'],
-  ['I saw a cat □ a long tail.',['who has','which has'],'which has','私は長いしっぽのねこを見ました。','先行詞 a cat は動物 → which。'],
+  ['I saw a house □ a red roof.',['who has','which has'],'which has','私は赤い屋根の家を見ました。','先行詞 a house は物 → which。'],
   ['The movie □ we saw yesterday was funny.',['who','which'],'which','昨日私たちが見た映画はおもしろかった。','目的格。人以外 → which。'],
   ['The man □ is standing over there is my uncle.',['who','which'],'who','向こうに立っている男性は私のおじです。','先行詞 the man は人 → who。'],
   ['This is a bus that □ to the airport.',['go','goes'],'goes','これは空港へ行くバスです。','先行詞 a bus は単数 → goes。'],
@@ -5200,11 +5219,12 @@ Object.assign(G, {
 const RV5_LESSONS = [
   { id:'4-1', t:'ランダム問題', sub:'分詞・関係代名詞の総まとめ', test:true, plan:Array(20).fill('rv5Mix'), body:()=>`
     <section class="panel"><h3>分詞のポイント</h3>
-    <div class="kwl"><div><b>現在分詞（〜ing）</b><span>〜している</span></div><div><b>過去分詞</b><span>〜される・〜された</span></div></div>
-    <p>分詞1語 → 名詞の<b>前</b>（a <b>sleeping</b> baby）<br>分詞 ＋ 語句 → 名詞の<b>後ろ</b>（a guitar <b>used by John</b>）</p></section>
+    <div class="kwl"><div><b>現在分詞（〜ing）</b><span>〜している</span></div><div><b>過去分詞（他動詞）</b><span>〜される・〜された（a <b>broken</b> window）</span></div><div><b>過去分詞（一部の自動詞）</b><span>〜した・〜してしまった（<b>fallen</b> leaves 落ち葉）</span></div></div>
+    <p>基本：分詞1語 → 名詞の<b>前</b>（a <b>sleeping</b> baby）<br>分詞 ＋ 語句 → 名詞の<b>後ろ</b>（a guitar <b>used by John</b>）</p><p class="small muted">the people <b>involved</b>（関係している人々）のように、1語でも後ろに置くことがあります。</p></section>
     <section class="panel"><h3>関係代名詞のポイント</h3>
     <table class="dtab" style="font-size:.85rem"><tr><th>先行詞</th><th>主格<br><span class="small">＋動詞</span></th><th>目的格<br><span class="small">＋主語＋動詞</span></th></tr>
-    <tr><td>人</td><td>who・that</td><td>that</td></tr><tr><td>人以外</td><td>which・that</td><td>which・that</td></tr></table>
+    <tr><td>人</td><td>who・that</td><td>who・whom・that</td></tr><tr><td>人以外</td><td>which・that</td><td>which・that</td></tr></table>
+    <p class="small muted">コンマを使わない（制限用法の）基本の表です。ペットなどの動物を人のように扱うときは who を使うこともあります。</p>
     <p>目的格は省略できる（the bag <b>I bought</b>）。主格のあとの動詞は先行詞に合わせる（a bus that <b>goes</b>）。</p>
     <p class="small muted">23章・24章の問題と、2〜3つから選ぶ問題から、毎回ちがう20問がランダムに出ます。</p></section>` },
 ];
@@ -5314,10 +5334,11 @@ const IQ_LESSONS = [
     ${beEx('You aren’t busy, are you? — <b>Yes, I am.</b>','あなたは忙しくないですね。— いいえ、忙しいです。')}
     ${beEx('You aren’t busy, are you? — <b>No, I’m not.</b>','あなたは忙しくないですね。— はい、忙しくないです。')}
     <p class="small muted">否定文の付加疑問では、日本語の「はい・いいえ」と Yes・No が逆になるので注意。</p></section>
-    <section class="panel"><h3>〇 命令文</h3>${rule('命令文, will you?（依頼）→「〜してくれませんか」')}
+    <section class="panel"><h3>〇 命令文</h3>${rule('命令文, will you?（依頼）→「〜してくれませんか」<br>（基本の形として will you? を覚えよう）')}<p class="small muted">命令文の付加疑問は will you? のほかに、won’t you?・can you?・could you?・would you? なども使えます。</p>
     ${beEx('Sing this song for me, <b>will you?</b>','私のためにこの歌を歌ってくれませんか。')}</section>
     <section class="panel"><h3>〇 誘う文</h3>${rule('Let’s 〜, shall we?（勧誘）→「〜しましょうよ」')}
-    ${beEx('Let’s sing this song, <b>shall we?</b>','この歌を歌いましょうよ。')}</section>` },
+    ${beEx('Let’s sing this song, <b>shall we?</b>','この歌を歌いましょうよ。')}</section>
+    <section class="panel"><h3>〇 注意したい形</h3>${beEx('I <b>am</b> right, <b>aren’t I?</b>','私は正しいですよね。（I am の付加疑問はふつう aren’t I?）')}${beEx('He <b>never</b> eats breakfast, <b>does he?</b>','彼は決して朝食を食べませんよね。（never は否定の意味なので、付加疑問は肯定形）')}</section>` },
   { id:'25-4', t:'付加疑問文例文', sub:'肯定文・否定文・命令文・誘う文', plan:['tqEJ','tqEJ','tqTag','tqTag','tqAns'], body:()=>[['p','肯定文'],['n','否定文'],['i','命令文'],['l','誘う文']].map(([t,h])=>`
     <section class="panel"><h3>${h}</h3>${TQ_S.filter(x=>x[3]===t).map(tqEx).join('')}</section>`).join('') },
 ];
@@ -5348,7 +5369,7 @@ const BI_S = [
   ['We heard the baby □.','cry','私たちは赤ちゃんが泣くのが聞こえました。','hear','heard'],
 ];
 const BI_V = { clean:['cleaned','cleans','cleaning'], read:['read','reads','reading'], cry:['cried','cries','crying'], laugh:['laughed','laughs','laughing'], use:['used','uses','using'], help:['helped','helps','helping'], introduce:['introduced','introduces','introducing'], go:['went','goes','going'], fix:['fixed','fixes','fixing'], call:['called','calls','calling'], bring:['brought','brings','bringing'], carry:['carried','carries','carrying'], do:['did','does','doing'], wash:['washed','washes','washing'], cross:['crossed','crosses','crossing'], run:['ran','runs','running'], rise:['rose','rises','rising'], play:['played','plays','playing'] };
-const BI_M = { make:'make ＋ 人 ＋ 原形「（強制的に）〜させる」', let:'let ＋ 人 ＋ 原形「（許可して）〜させてあげる」', have:'have ＋ 人 ＋ 原形「（依頼して）〜してもらう」', help:'help ＋ 人 ＋ (to) 原形「〜するのを手伝う」', see:'see ＋ 人・もの ＋ 原形「〜するのを見る」', hear:'hear ＋ 人・もの ＋ 原形「〜するのが聞こえる」' };
+const BI_M = { make:'make ＋ 人 ＋ 原形「〜させる」「〜する原因になる」（強制とはかぎらない）', let:'let ＋ 人 ＋ 原形「（許可して）〜させてあげる」', have:'have ＋ 人 ＋ 原形「（依頼・手配・指示して）〜してもらう」', help:'help ＋ 人 ＋ (to) 原形「〜するのを手伝う」', see:'see ＋ 人・もの ＋ 原形「〜するのを見る」', hear:'hear ＋ 人・もの ＋ 原形「〜するのが聞こえる」' };
 const biJ = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
 const biF = x => x[0].replace('□', x[1]);
 const biForm = L => { const x=pick(L), v=BI_V[x[1]], c=uniq([x[1], x[3]==='help'?v[0]:'to '+x[1], v[0], v[1]]);
@@ -5360,7 +5381,7 @@ Object.assign(G, {
   biVerb(){ const x=pick(BI_S.filter(x=>/make|let|have/.test(x[3]))), w=x[4], f=biF(x), q=f.replace(new RegExp('\\b'+w+'\\b'),'□'),
       c=w==='Let'?['Let','Make','Have']:w==='have'?['have','make','let']:['made','let','had'];
     return { prompt:'□ に入る語は？', expr:q+biJ(x[2]), enExpr:true, en:true, words:true, choices:c, answer:w,
-      hint:'make「させる（強制）」、let「させてあげる（許可）」、have「してもらう（依頼）」', explain:`${f.replace(new RegExp('\\b'+w+'\\b'),'<b>'+w+'</b>')}<br>${BI_M[x[3]]}`, viz:null }; },
+      hint:'make「させる・〜する原因になる」、let「させてあげる（許可）」、have「してもらう（依頼・手配）」', explain:`${f.replace(new RegExp('\\b'+w+'\\b'),'<b>'+w+'</b>')}<br>${BI_M[x[3]]}`, viz:null }; },
   biHelp(){ const x=pick(BI_S.filter(x=>x[3]==='help')), v=BI_V[x[1]], ok=biF(x);
     const c=[ok, x[0].replace('□',v[2]), x[0].replace('□',v[0]), x[0].replace('□','for '+x[1])];
     return { prompt:'正しい英文は？', expr:x[2], en:true, words:true, choices:shuffle(c), answer:ok, hint:'help ＋ 人 ＋ (to) 原形', explain:`${ok}<br>＝ ${x[0].replace('□','to '+x[1])}<br>help のあとは、to があってもなくてもよい。`, viz:null }; },
@@ -5384,12 +5405,12 @@ const BI_LESSONS = [
   { id:'26-2', t:'使役動詞・準使役動詞', sub:'make・let・have・help', plan:['biVerb','biVerb','biVerb','biHelp','biHelp'], body:()=>`
     <section class="panel"><h3>〇 make ／ let ／ have ＋ 人 ＋ 原形</h3>
     <table class="dtab" style="font-size:.85rem"><tr><th>動詞</th><th>意味</th><th>ニュアンス</th></tr>
-    <tr><td><b>make</b></td><td>〜させる</td><td><b>強制</b><br>相手がいやでもさせる</td></tr>
+    <tr><td><b>make</b></td><td>〜させる<br>〜する原因になる</td><td><b>強制・原因</b><br>相手にさせる／ものごとが原因でそうなる</td></tr>
     <tr><td><b>let</b></td><td>〜させてあげる</td><td><b>許可</b><br>相手がしたいことを許す</td></tr>
-    <tr><td><b>have</b></td><td>〜してもらう</td><td><b>依頼</b><br>たのんでしてもらう</td></tr></table>
-    ${beEx('My mother <b>made</b> me <b>clean</b> my room.','母は私に部屋をそうじさせました。（強制）')}
+    <tr><td><b>have</b></td><td>〜してもらう</td><td><b>依頼・手配・指示</b><br>たのんだり、仕事として指示したりしてしてもらう</td></tr></table>
+    ${beEx('My mother <b>made</b> me <b>clean</b> my room.','母は私に部屋をそうじさせました。（強制）')}${beEx('The movie <b>made</b> me <b>cry</b>.','その映画を見て私は泣きました。（映画が原因で泣いた：強制ではない）')}${beEx('His joke <b>made</b> everyone <b>laugh</b>.','彼の冗談でみんなが笑いました。（原因・きっかけ）')}
     ${beEx('My father <b>let</b> me <b>use</b> his car.','父は私に車を使わせてくれました。（許可）')}
-    ${beEx('I <b>had</b> my brother <b>fix</b> my bike.','私は兄に自転車を直してもらいました。（依頼）')}
+    ${beEx('I <b>had</b> my brother <b>fix</b> my bike.','私は兄に自転車を直してもらいました。（依頼）')}${beEx('She <b>had</b> the waiter <b>bring</b> some water.','彼女はウェイターに水を持ってきてもらいました。（手配・指示）')}
     <p class="small muted">let の過去形は let（形は同じ）。Let me 〜. は「私に〜させてください」。</p></section>
     <section class="panel"><h3>〇 help ＋ 人 ＋ (to) 原形</h3>${rule('help ＋ 人 ＋ (to) 原形 →「〜するのを手伝う」<br>to があってもなくてもよい')}
     ${beEx('I <b>helped</b> him <b>carry</b> the box.','私は彼が箱を運ぶのを手伝いました。')}${beEx('I <b>helped</b> him <b>to carry</b> the box.','（同じ意味）')}</section>` },
@@ -5398,8 +5419,9 @@ const BI_LESSONS = [
     <table class="dtab" style="font-size:.85rem"><tr><th>動詞</th><th>意味</th></tr><tr><td><b>see</b> ＋ 人 ＋ 原形</td><td>〜するのを見る</td></tr><tr><td><b>hear</b> ＋ 人 ＋ 原形</td><td>〜するのが聞こえる</td></tr></table>
     ${beEx('I <b>saw</b> him <b>cross</b> the road.','私は彼が道路を渡るのを見ました。')}
     ${beEx('I <b>heard</b> her <b>play</b> the piano.','私は彼女がピアノをひくのが聞こえました。')}
-    <p class="small muted">「人」のところには、もの・動物もきます（She saw <b>the sun rise</b>.）。<br>watch（じっと見る）・listen to（聞く）・feel（感じる）も同じ形で使えます。</p></section>` },
-  { id:'26-4', t:'例文', sub:'使役・準使役・知覚', plan:['biEJ','biEJ','biEJ','biVerb','biPerc'], body:()=>[['make','make（強制）'],['let','let（許可）'],['have','have（依頼）'],['help','help'],['see','see'],['hear','hear']].map(([t,h])=>`
+    <p class="small muted">「人」のところには、もの・動物もきます（She saw <b>the sun rise</b>.）。<br>watch（じっと見る）・listen to（聞く）・feel（感じる）も同じ形で使えます。</p></section>
+    <section class="panel"><h3>原形と ing 形のちがい</h3>${beEx('I saw him <b>cross</b> the road.','私は彼が道路を渡るのを見ました。（渡り始めから渡り終わりまで、一連の動作を見た）')}${beEx('I saw him <b>crossing</b> the road.','私は彼が道路を渡っているところを見ました。（進行中の場面を見た）')}<p class="small muted">知覚動詞のあとは、原形も ing 形も正しい英文です。「原形不定詞を使って」と指定がある問題では原形を書きます。</p></section>` },
+  { id:'26-4', t:'例文', sub:'使役・準使役・知覚', plan:['biEJ','biEJ','biEJ','biVerb','biPerc'], body:()=>[['make','make（強制・原因）'],['let','let（許可）'],['have','have（依頼・手配）'],['help','help'],['see','see'],['hear','hear']].map(([t,h])=>`
     <section class="panel"><h3>${h}</h3>${BI_S.filter(x=>x[3]===t).map(biEx).join('')}</section>`).join('') },
 ];
 
@@ -5407,25 +5429,25 @@ const BI_LESSONS = [
 /* ===== 英語 文法 27章 仮定法 ===== */
 // [If節, 主節, 日本語, If節の動詞, 誤り選択肢, 主節の助動詞, 現実, 誤った現実]
 const SJ_IF = [
-  ['If I were a bird,','I could fly around the world.','もし私が鳥だったら、世界中を飛び回れるのに。','were',['am','be','is'],'could','私は鳥ではないので、世界中を飛び回れない。','私は鳥なので、世界中を飛び回れる。'],
-  ['If I were rich,','I would buy the building.','もし私がお金持ちなら、その建物を買うだろう。','were',['am','be','is'],'would','私はお金持ちではないので、その建物を買わない。','私はお金持ちなので、その建物を買う。'],
-  ['If I practiced hard,','I could win the game.','もし一生懸命練習したなら、その試合に勝つことができるのに。','practiced',['practice','practices','will practice'],'could','私は一生懸命練習していないので、試合に勝てない。','私は一生懸命練習しているので、試合に勝てる。'],
-  ['If I studied every day,','I could pass the exam.','もし毎日勉強したなら、試験に合格することができるのに。','studied',['study','studies','will study'],'could','私は毎日勉強していないので、試験に合格できない。','私は毎日勉強しているので、試験に合格できる。'],
-  ['If I were not busy,','I could go shopping with him.','もし私が忙しくなかったら、彼と買い物に行けるのに。','were',['am','be','is'],'could','私は忙しいので、彼と買い物に行けない。','私は忙しくないので、彼と買い物に行ける。'],
-  ['If I were a dog,','I would play in the park all day.','もし私がイヌだったら、一日中公園で遊ぶのに。','were',['am','be','is'],'would','私はイヌではないので、一日中公園で遊ぶことはない。','私はイヌなので、一日中公園で遊ぶ。'],
-  ['If I had a lot of money,','I could travel to space.','もし私がたくさんのお金を持っていたら、宇宙へ旅行することができるのに。','had',['have','has','will have'],'could','私はたくさんのお金を持っていないので、宇宙へ旅行できない。','私はたくさんのお金を持っているので、宇宙へ旅行できる。'],
-  ['If it snowed a lot today,','we would make a snowman.','もし今日たくさん雪が降れば、私たちは雪だるまを作るのに。','snowed',['snow','snows','will snow'],'would','今日は雪がたくさん降らないので、雪だるまを作らない。','今日は雪がたくさん降るので、雪だるまを作る。'],
-  ['If my mother helped me,','I would bake a cake.','もし母が手伝ってくれるなら、ケーキを焼くのに。','helped',['help','helps','will help'],'would','母は手伝ってくれないので、ケーキを焼かない。','母が手伝ってくれるので、ケーキを焼く。'],
-  ['If I knew his address,','I would send him a letter.','もし彼の住所を知っていたら、手紙を送るのに。','knew',['know','knows','will know'],'would','私は彼の住所を知らないので、手紙を送らない。','私は彼の住所を知っているので、手紙を送る。'],
-  ['If I could go to the future,','I would see new technology.','もし未来に行くことができたら、私は新しい技術を見るだろう。','could',['can','will','am'],'would','私は未来に行けないので、新しい技術を見ることはない。','私は未来に行けるので、新しい技術を見る。'],
-  ['If you were here,','we could talk more.','もしあなたがここにいたら、もっと話せるのに。','were',['are','be','is'],'could','あなたはここにいないので、もっと話せない。','あなたはここにいるので、もっと話せる。'],
+  ['If I were a bird,','I could fly around the world.','もし私が鳥だったら、世界中を飛び回れるのに。','were',['am','be','is'],'could','話し手は鳥ではない。','話し手は鳥である。'],
+  ['If I were rich,','I would buy the building.','もし私がお金持ちなら、その建物を買うだろう。','were',['am','be','is'],'would','話し手はお金持ちではない。','話し手はお金持ちである。'],
+  ['If I practiced hard,','I could win the game.','もし一生懸命練習したなら、その試合に勝つことができるのに。','practiced',['practice','practices','will practice'],'could','話し手は（実際は）一生懸命練習していない。','話し手は（実際に）一生懸命練習している。'],
+  ['If I studied every day,','I could pass the exam.','もし毎日勉強したなら、試験に合格することができるのに。','studied',['study','studies','will study'],'could','話し手は（実際は）毎日勉強していない。','話し手は（実際に）毎日勉強している。'],
+  ['If I were not busy,','I could go shopping with him.','もし私が忙しくなかったら、彼と買い物に行けるのに。','were',['am','be','is'],'could','話し手は（今）忙しい。','話し手は（今）忙しくない。'],
+  ['If I were a dog,','I would play in the park all day.','もし私がイヌだったら、一日中公園で遊ぶのに。','were',['am','be','is'],'would','話し手はイヌではない。','話し手はイヌである。'],
+  ['If I had a lot of money,','I could travel to space.','もし私がたくさんのお金を持っていたら、宇宙へ旅行することができるのに。','had',['have','has','will have'],'could','話し手はたくさんのお金を持っていない。','話し手はたくさんのお金を持っている。'],
+  ['If it snowed a lot today,','we would make a snowman.','もし今日たくさん雪が降れば、私たちは雪だるまを作るのに。','snowed',['snow','snows','will snow'],'would','今日は雪がたくさん降っていない（降りそうにない）。','今日は雪がたくさん降っている。'],
+  ['If my mother helped me,','I would bake a cake.','もし母が手伝ってくれるなら、ケーキを焼くのに。','helped',['help','helps','will help'],'would','母は手伝ってくれそうにない。','母は手伝ってくれることになっている。'],
+  ['If I knew his address,','I would send him a letter.','もし彼の住所を知っていたら、手紙を送るのに。','knew',['know','knows','will know'],'would','話し手は彼の住所を知らない。','話し手は彼の住所を知っている。'],
+  ['If I could go to the future,','I would see new technology.','もし未来に行くことができたら、私は新しい技術を見るだろう。','could',['can','will','am'],'would','話し手は（実際には）未来に行けない。','話し手は（実際に）未来に行ける。'],
+  ['If you were here,','we could talk more.','もしあなたがここにいたら、もっと話せるのに。','were',['are','be','is'],'could','あなたは（今）ここにいない。','あなたは（今）ここにいる。'],
 ];
 // [□つき英文, 答え, 誤り選択肢, 日本語, 現実, 誤った現実]
 const SJ_W = [
   ['I wish I □ swim.','could',['can','will'],'私が泳げればいいのになあ。','実際は泳げない。','実際は泳げる。'],
-  ['I wish I □ younger.','were',['am','will be'],'私がもっと若ければいいのになあ。','実際は若くない。','実際は若い。'],
+  ['I wish I □ younger.','were',['am','will be'],'私がもっと若ければいいのになあ。','実際は今より若いわけではない（今の年齢より若くなりたい）。','実際は今より若い。'],
   ['I wish I □ a sister or a brother.','had',['have','has'],'私にお姉さんかお兄さんがいたらいいのになあ。','実際は兄弟姉妹がいない。','実際は兄弟姉妹がいる。'],
-  ['I wish it □ snow on Christmas.','would',['will','does'],'クリスマスに雪が降ればいいのになあ。','実際は雪が降りそうにない。','実際は雪が降りそうだ。'],
+  ['I wish it □ snow on Christmas.','would',['will','does'],'クリスマスに雪が降ればいいのになあ。','話し手は雪が降ることを願っている（降るかどうかはわからない）。','話し手は雪が降らないことを願っている。'],
   ['I wish she □ here to help me.','were',['is','be'],'彼女が私を手伝うためにここにいたらいいのになあ。','実際は彼女はここにいない。','実際は彼女はここにいる。'],
   ['I wish I □ a high school student.','were',['am','be'],'私が高校生だったらいいのになあ。','実際は高校生ではない。','実際は高校生だ。'],
   ['I wish it □ sunny today.','were',['is','be'],'今日晴れだったらいいのになあ。','実際は今日は晴れていない。','実際は今日は晴れている。'],
@@ -5446,10 +5468,10 @@ Object.assign(G, {
       hint:'仮定法の後半は〈would［could・might］＋ 動詞の原形〉。', explain:`${x[0]} ${x[1].replace(x[5],'<b>'+x[5]+'</b>')}<br>${x[5]==='could'?'「〜できるのに」→ could':'「〜するのに・〜するだろう」→ would'}`, viz:null }; },
   sjWish(){ const x=pick(SJ_W);
     return { prompt:'□ に入る語は？', expr:x[0]+sjJ(x[3]), enExpr:true, en:true, words:true, choices:shuffle([x[1],...x[2]]), answer:x[1],
-      hint:'I wish のあとは過去形（be動詞は were、can は could）。', explain:`${x[0].replace('□','<b>'+x[1]+'</b>')}<br>かなわない願いなので、過去形 ${x[1]}。`, viz:null }; },
+      hint:'I wish のあとは過去形（be動詞は were、can は could）。', explain:`${x[0].replace('□','<b>'+x[1]+'</b>')}<br>${x[1]==='would'?'将来の変化を願うときは wish ＋ would。':`現在の事実とちがう願いなので、過去形 ${x[1]}。`}`, viz:null }; },
   sjFact(){ const w=Math.random()<.4, x=w?pick(SJ_W):pick(SJ_IF), s=w?x[0].replace('□',x[1]):sjF(x), ok=w?x[4]:x[6], ng=w?x[5]:x[7];
     return { prompt:'この文からわかる「現実」は？', expr:s, enExpr:true, en:true, words:true, choices:shuffle([ok,ng]), answer:ok,
-      hint:'仮定法は、現実とはちがうことを言う表現。', explain:`${s}<br>→ ${w?x[3]:x[2]}<br>現実：${ok}`, viz:null }; },
+      hint:'仮定法は、現実とちがうこと・可能性が低いことを仮に述べる表現。If の部分（条件）が現実とどうちがうかを考えよう。', explain:`${s}<br>→ ${w?x[3]:x[2]}<br>現実：${ok}`, viz:null }; },
   sjEJ(){ const all=[...SJ_IF.map(x=>[sjF(x),x[2]]), ...SJ_W.map(x=>[x[0].replace('□',x[1]),x[3]])], x=pick(all), ws=shuffle(all.filter(y=>y!==x)).slice(0,3).map(y=>y[1]);
     return { prompt:'日本語の意味は？', expr:x[0], enExpr:true, words:true, choices:shuffle([x[1],...ws]), answer:x[1], hint:'If 〜 過去形「もし〜なら…のに」、I wish 〜 過去形「〜ならいいのになあ」', explain:`${x[0]}<br>→ ${x[1]}`, viz:null }; },
 });
@@ -5458,12 +5480,13 @@ const sjWx = x => beEx(x[0].replace('wish','<b>wish</b>').replace('□','<b>'+x[
 const SJ_LESSONS = [
   { id:'27-1', t:'仮定法とは', sub:'現実とはちがうことを言う', plan:['sjFact','sjFact','sjFact','sjEJ','sjEJ'], body:()=>`
     <section class="panel"><h3>基本文</h3>${beEx('If I <b>were</b> a bird, I <b>could</b> fly around the world.','もし私が鳥だったら、世界中を飛び回れるのに。')}${beEx('I <b>wish</b> I <b>could</b> swim.','私が泳げればいいのになあ。')}</section>
-    <section class="panel"><h3>仮定法</h3>${rule('現実とは異なること・現実にはありえないことを<br>仮定したり願ったりするとき →「仮定法」<br>動詞を<b>過去形</b>にする（意味は今のこと）')}</section>
+    <section class="panel"><h3>仮定法</h3>${rule('現実と異なること・可能性が低いことを<br>仮に述べたり願ったりするとき →「仮定法」<br>動詞を<b>過去形</b>にする（意味は今のこと）')}</section>
     <section class="panel"><h3>ふつうの if の文との違い</h3>
     ${beEx('If it <b>is</b> sunny tomorrow, I <b>will</b> go fishing.','もし明日晴れたら、私は釣りに行きます。（本当に起こるかもしれない）')}
     ${beEx('If I <b>were</b> a bird, I <b>could</b> fly.','もし私が鳥だったら、飛べるのに。（現実にはありえない）')}
-    <table class="dtab" style="font-size:.85rem"><tr><th></th><th>ふつうの if</th><th>仮定法</th></tr><tr><td>内容</td><td>起こりうること</td><td>現実とちがうこと</td></tr><tr><td>動詞</td><td>現在形</td><td>過去形</td></tr><tr><td>後半</td><td>will など</td><td>would・could など</td></tr></table>
-    <p class="small muted">仮定法の文からは「現実」がわかります。If I were a bird … → 現実は「鳥ではないので、飛べない」。</p></section>` },
+    <table class="dtab" style="font-size:.85rem"><tr><th></th><th>ふつうの if</th><th>仮定法</th></tr><tr><td>内容</td><td>起こりうること</td><td>現実とちがうこと・可能性が低いこと</td></tr><tr><td>動詞</td><td>現在形</td><td>過去形</td></tr><tr><td>後半</td><td>will など</td><td>would・could など</td></tr></table>
+    <p class="small muted">仮定法の文からは、話し手が「現実はそうではない（可能性が低い）」と考えていることがわかります。If I were a bird … → 現実は「話し手は鳥ではない」。</p>
+    <p class="small"><b style="color:var(--bad)">注意！</b> If I studied every day, I could pass the exam. は「毎日勉強していない」ことを示していますが、「だから合格できない」とまでは断定していません。仮定法で確実にわかるのは、ふつう If の部分（条件）が現実とちがうということです。</p></section>` },
   { id:'27-2', t:'If ＋ 過去形 〜, would ＋ 原形', sub:'もし〜なら…するのに', plan:['sjIfV','sjIfV','sjAux','sjAux','sjFact'], body:()=>`
     <section class="panel"><h3>If ＋ 主語 ＋ 動詞の過去形 〜, 主語 ＋ would［could / might］＋ 動詞の原形 ….</h3>
     ${rule('「もし〜なら、…するのに（できるのに）」<br>be動詞は、主語が何でも基本的に <b>were</b>')}
@@ -5476,11 +5499,12 @@ const SJ_LESSONS = [
     <p class="small muted">if の部分を後ろに置くときは、コンマは不要です。</p></section>` },
   { id:'27-3', t:'I wish ＋ 過去形', sub:'〜ならいいのになあ', plan:['sjWish','sjWish','sjWish','sjWish','sjFact'], body:()=>`
     <section class="panel"><h3>I wish ＋ 主語 ＋ 動詞の過去形（were）〜.</h3>
-    ${rule('実現できないこと・かなわない願いを言うとき<br>→「〜ならいいのになあ」<br>be動詞は基本的に <b>were</b>、can は <b>could</b>')}
+    ${rule('wish ＋ 過去形 → 現在の状況とちがうことを願う<br>→「〜ならいいのになあ」<br>be動詞は基本的に <b>were</b>、can は <b>could</b>')}
     ${beEx('I wish I <b>could</b> swim.','私が泳げればいいのになあ。（現実：泳げない）')}
-    ${beEx('I wish I <b>were</b> younger.','私がもっと若ければいいのになあ。（現実：若くない）')}
+    ${beEx('I wish I <b>were</b> younger.','私がもっと若ければいいのになあ。（現実：今より若いわけではない）')}
     ${beEx('I wish I <b>had</b> a sister or a brother.','私にお姉さんかお兄さんがいたらいいのになあ。（現実：いない）')}
-    ${beEx('I wish it <b>would</b> snow on Christmas.','クリスマスに雪が降ればいいのになあ。')}</section>
+    ${beEx('I wish it <b>would</b> snow on Christmas.','クリスマスに雪が降ればいいのになあ。（将来の変化を願う wish ＋ would。実現する可能性もある）')}
+    <p class="small muted">中学では were を標準の形として覚えましょう。会話では I wish I <b>was</b> 〜. と言うこともあり、were の指定がない場合は文法的な誤りとは言えません。</p></section>
     <section class="panel"><h3>hope との違い</h3>
     ${beEx('I <b>hope</b> it <b>will be</b> sunny tomorrow.','明日晴れるといいな。（実現しそうな願い）')}
     ${beEx('I <b>wish</b> it <b>were</b> sunny today.','今日晴れだったらいいのになあ。（現実：晴れていない）')}</section>` },
