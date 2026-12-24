@@ -1897,8 +1897,8 @@ const gvDo = x => gv3(x) ? 'does' : 'do';
 const gvNeg = x => `${x[0]} ${gv3(x)?"doesn't":"don't"} ${x[1]} ${x[3]}`;
 const gvQs = x => `${capFirst(gvDo(x))} ${gvSub(x[0])} ${x[1]} ${x[3].replace(/\.$/,'?')}`;
 const gvBe = x => x[0]==='I'?'am':gv3(x)?'is':'are';
-const gvWhy = x => gv3(x) ? `主語の ${x[0]} は 三人称単数現在（I・you 以外の1人・1つ）なので、動詞に s・es を付けて ${x[2]}。` : `主語が ${x[0]} なので、動詞はそのままの形（原形）の ${x[1]}。`;
-const gvRule = v => v==='have'?'have は特別に has。':/(s|x|ch|sh|o)$/.test(v)?'s・x・ch・sh・o で終わる語は es を付ける。':/[^aeiou]y$/.test(v)?'子音字＋y で終わる語は y を i にかえて es。':'ふつうは s を付ける。';
+const gvWhy = x => gv3(x) ? (x[1]==='have' ? `主語の ${x[0]} は 三人称単数現在（I・you 以外の1人・1つ）。have は不規則に変化し、三人称単数現在形では has になる。` : `主語の ${x[0]} は 三人称単数現在（I・you 以外の1人・1つ）なので、動詞に s・es を付けて ${x[2]}。`) : `主語が ${x[0]} なので、動詞はそのままの形（原形）の ${x[1]}。`;
+const gvRule = v => v==='have'?'have は不規則に変化し、三人称単数現在形では has になる。':/(s|x|ch|sh|o)$/.test(v)?'s・x・ch・sh・o で終わる語は es を付ける。':/[^aeiou]y$/.test(v)?'子音字＋y で終わる語は y を i にかえて es。':'ふつうは s を付ける。';
 
 Object.assign(G, {
   gvKind(){ const x=pick(GV_S), s=gvSen(x), ws=shuffle(BE_S.map(x=>beSen(x))).slice(0,3);
@@ -1949,7 +1949,7 @@ const GV_LESSONS = [
     <tr><td>状態<br><span class="small">「〜です」<br>「〜しています」</span></td><td style="text-align:left">I <b>like</b> apples.<br><span class="small muted">私はリンゴが好きです。</span><br>I <b>live</b> in Hokkaido.<br><span class="small muted">私は北海道に住んでいます。</span></td></tr></table></section>
     <section class="panel"><h3>文の形</h3>${rule('主語（だれが）→ 一般動詞（どうする）→ 何を')}
     ${beEx('I <b>play</b> tennis.','私はテニスをします。')}</section>
-    <section class="panel"><h3>be動詞といっしょに使わない</h3>
+    <section class="panel"><h3>be動詞といっしょに使わない</h3>${rule('一般動詞を用いた単純現在形の文では、一般動詞の原形や三人称単数現在形の前に be動詞を置かない')}
     <p><b style="color:var(--bad)">×</b> I am like apples.<br><b style="color:var(--good)">〇</b> I <b>like</b> apples.</p>
     <p class="small muted">「好き<b>です</b>」の「です」につられて am を付けないようにしよう。</p></section>` },
   { id:'2-2', t:'例文', sub:'一般動詞の文を読もう', plan:['gvEJ','gvEJ','gvEJ','gvForm','gvForm'], body:()=>`
@@ -1977,7 +1977,7 @@ const GV_LESSONS = [
     <p><b style="color:var(--bad)">×</b> He doesn’t plays soccer.<br><b style="color:var(--good)">〇</b> He doesn’t <b>play</b> soccer.</p></section>
     <section class="panel"><h3>be動詞の否定文とくらべよう</h3>
     <table class="dtab"><tr><th>be動詞</th><th>一般動詞</th></tr><tr><td>He <b>isn’t</b> a teacher.</td><td>He <b>doesn’t</b> play soccer.</td></tr></table>
-    <p class="small muted"><b style="color:var(--bad)">×</b> He isn’t play soccer.　一般動詞の文に be動詞は使いません。</p></section>` },
+    <p class="small muted"><b style="color:var(--bad)">×</b> He isn’t play soccer.　一般動詞を用いた単純現在形の文では、一般動詞の原形や三人称単数現在形の前に be動詞を置きません。</p></section>` },
   { id:'2-5', t:'疑問文', sub:'Do・Does ＋ 主語 ＋ 動詞の原形', plan:['gvQ','gvQ','gvAns','gvAns','gvAns'], body:()=>`
     <section class="panel"><h3>ルール</h3>${rule('文の最初に Do（三人称単数現在なら Does）<br>動詞は原形、最後に ?<br>→「〜しますか」')}
     ${beEx('You play tennis.','あなたはテニスをします。')}<p style="text-align:center">↓</p>${beEx('<b>Do</b> you play tennis?','あなたはテニスをしますか。')}
