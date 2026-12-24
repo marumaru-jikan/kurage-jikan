@@ -6784,7 +6784,9 @@ Object.assign(G, {
         ['n²−1<br>＝□','(n+1)(n−1)',['(n−1)²','(n+1)²','n(n−1)']],
         ['(n+1)(n−1) は □ だから、<br>中央の数の2乗から1をひいた数は、両はしの数の積になる。','両はしの数の積',['中央の数の2乗','連続する2つの数の和','3つの数の和']] ]] ];
     const [title, steps]=pick(T), bi=ri(0,steps.length-1), [line,ans,wr]=steps[bi];
-    const body = steps.map(([l,a],i)=> i===bi ? `<div class="pf-now">${l.replace('□','<span class="blank">？</span>')}</div>` : `<div>${l.replace('□', a)}</div>`).join('');
+    /* ほかの行に空欄の答えがそのまま書かれていると答えが見えてしまうので、その部分も「？」にする */
+    const hide = t => t.split(ans).join('<span class="blank">？</span>');
+    const body = steps.map(([l,a],i)=> i===bi ? `<div class="pf-now">${l.replace('□','<span class="blank">？</span>')}</div>` : `<div>${hide(l.replace('□', a))}</div>`).join('');
     return mq(title, `<div class="pf mth"><div class="pf-h">［証明］</div>${body}</div>`, ans, wr,
       'n を使った式を、順番に計算していこう。前後の行がヒントになります。', `<span class="mth">${line.replace('□', `<b class="pf-ans">${ans}</b>`)}</span>`, { words:true, proof:true }); },
   m3Proof(){ const Q=[
@@ -9999,7 +10001,7 @@ Object.assign(G, {
     while(pool.length<2){ const a=pick([2,3,5,6,7,10,11,13,15,17,19]); add(rtH(a),Math.sqrt(a)); }
     while(pool.length<3){ const a=pick([2,3,5,6,7,8,10,13]); add('−'+rtH(a),-Math.sqrt(a)); }
     while(pool.length<4){ const k=pick([0,-1,-2,-3,1,2,3,4]); add(k<0?'−'+(-k):String(k),k); }
-    const it=shuffle(pool), asc=[...it].sort((a,b)=>a.v-b.v), J=a=>a.map(p=>p.h).join('，');
+    const asc=[...pool].sort((a,b)=>a.v-b.v), J=a=>a.map(p=>p.h).join('，'); let it=shuffle(pool); for(let k=0;k<10&&J(it)===J(asc);k++) it=shuffle(pool); /* 最初から小さい順に並んでいると答えが見えてしまう */
     return mq2('次の数を、小さい方から順に並べなさい。', J(it), J(asc), [J([...asc].reverse()), J([...it].sort((a,b)=>Math.abs(a.v)-Math.abs(b.v))), J([...asc.filter(p=>p.v<0)].reverse().concat(asc.filter(p=>p.v>=0))), J([...it].sort((a,b)=>b.v-a.v).filter((_, i)=>i<2).reverse().concat(asc.slice(0,2)))], '負の数 ＜ 0 ＜ 正の数。負の数どうしは、絶対値が大きい方が小さい。', `小さい順に ${J(asc)} です。`, { words:true }); },
   m2Nat(){ const t=ri(0,3), a='<i>a</i>';
     if(t===0){ const k=ri(2,9), c=2*k;
