@@ -2420,17 +2420,17 @@ const PR_CASE = ['〜は（が）','〜の','〜を（に）','〜のもの','�
 const PR_REP = [['Ken','he','ケン','kind','親切です'],['My brother','he','私の兄','tall','背が高いです'],['Mr. Sato','he','佐藤先生','busy','忙しいです'],['Yui','she','ユイ','kind','親切です'],['My mother','she','私の母','busy','忙しいです'],['Ms. Brown','she','ブラウン先生','from Canada','カナダ出身です'],['This book','it','この本','interesting','おもしろいです'],['My dog','it','私の犬','cute','かわいいです'],['Ken and Yui','they','ケンとユイ','classmates','クラスメイトです'],['These apples','they','これらのリンゴ','red','赤いです'],['My parents','they','私の両親','doctors','医者です'],['Yui and I','we','ユイと私','good friends','仲よしです']];
 const PR_IND = [
   ['I didn’t eat □ this morning.','私はけさ何も食べませんでした。','anything','t'],
-  ['Do you have □ to eat?','あなたは何か食べるものを持っていますか。','anything','t'],
+  ['Do you have □ to eat?','あなたは何か食べるものを持っていますか。','anything','t',['something']],
   ['I want □ to drink.','私は何か飲み物がほしいです。','something','t'],
   ['I know □ about him.','私は彼について何も知りません。','nothing','t'],
   ['□ is ready.','すべて準備ができています。','Everything','t'],
   ['□ is at the door.','だれかが玄関にいます。','Someone','o'],
-  ['Do you know □ in this class?','あなたはこのクラスのだれかを知っていますか。','anyone','o'],
+  ['Do you know □ in this class?','あなたはこのクラスのだれかを知っていますか。','anyone','o',['someone']],
   ['I didn’t see □ in the park.','私は公園でだれも見ませんでした。','anyone','o'],
   ['□ knows his name.','みんな彼の名前を知っています。','Everyone','o'],
   ['□ went to the shop.','だれもその店に行きませんでした。','Nobody','o'],
   ['I have □ questions.','私はいくつか質問があります。','some','a'],
-  ['Do you have □ questions?','あなたは何か質問がありますか。','any','a'],
+  ['Do you have □ questions?','あなたは何か質問がありますか。','any','a',['some']],
   ['I don’t have □ money.','私はお金を少しも持っていません。','any','a'],
   ['□ student has a tablet.','すべての生徒がタブレットを持っています。','Every','a'],
   ['I have □ money.','私はお金を全く持っていません。','no','a'],
@@ -2475,7 +2475,7 @@ Object.assign(G, {
     const ws=shuffle([...new Set(PR.filter(x=>x!==r&&x[1]!=='it').map(x=>x[k]))].filter(x=>x!==ans)).slice(0,3);
     return { prompt:`${r[1]}（${r[0]}）の「${PR_CASE[k-1]}」の形は？`, expr:`${r[1]} → □`, enExpr:true, en:true, choices:shuffle([ans,...ws]), answer:ans,
       hint:'代名詞の表を思い出そう。', explain:`${r[1]} - ${r[2]} - ${r[3]} - ${r[4]} - ${r[5]}`, viz:null }; },
-  prInd(){ const x=pick(PR_IND), g=PR_INDG[x[3]], cap=/^□/.test(x[0]), ch=g.map(w=>cap?capFirst(w):w);
+  prInd(){ const x=pick(PR_IND), g=PR_INDG[x[3]].filter(w=>!(x[4]||[]).includes(w)) /* 文法的に成り立つ別の語は選択肢から外す */, cap=/^□/.test(x[0]), ch=g.map(w=>cap?capFirst(w):w);
     return { prompt:'□ に入る語は？', expr:x[0]+prJ(x[1]), enExpr:true, en:true, choices:ch, answer:x[2],
       hint:'some〜 は肯定文、any〜 は疑問文・否定文、no〜 は「何も（だれも）〜ない」、every〜 は「すべて・みんな」。', explain:`「${x[1]}」なので ${x[2]}。${x[2]==='anything'||x[2]==='anyone'||x[2]==='any'?(/\?/.test(x[0])?'疑問文なので any〜。':'否定文なので any〜（「何も・だれも」）。'):x[2]==='Every'?'every の後ろは単数形。':''}${/^(Everyone|Everything|Nobody|Someone)$/.test(x[2])?' 主語のときは三人称単数あつかい。':''}`, viz:null }; },
   prEJ(){ const x=pick(PR_EX), ws=shuffle(PR_EX.filter(y=>y!==x)).slice(0,3).map(y=>y[1]);
@@ -2492,7 +2492,7 @@ const PR_LESSONS = [
     <table class="dtab"><tr><th>指すもの</th><th>代名詞</th></tr>
     <tr><td>男性1人（Ken・my father）</td><td><b>he</b></td></tr><tr><td>女性1人（Yui・my mother）</td><td><b>she</b></td></tr>
     <tr><td>もの・動物1つ（this book）</td><td><b>it</b></td></tr><tr><td>2人・2つ以上（Ken and Yui）</td><td><b>they</b></td></tr>
-    <tr><td>「私」をふくむ2人以上（Yui and I）</td><td><b>we</b></td></tr></table></section>
+    <tr><td>「私」をふくむ2人以上（Yui and I）</td><td><b>we</b></td></tr></table><p class="small muted">動物には一般に it を用いるが、性別が分かっているペットなどには he・she を用いることもある。（例：My dog is Pochi. <b>He</b> is cute.）</p></section>
     <section class="panel"><h3>働きで形が変わる</h3>${rule('I（私は）― my（私の）― me（私を）― mine（私のもの）― myself（私自身）')}
     ${beEx('<b>I</b> like music.','私は音楽が好きです。（〜は）')}${beEx('This is <b>my</b> bag.','これは私のかばんです。（〜の）')}${beEx('Ken knows <b>me</b>.','ケンは私を知っています。（〜を）')}${beEx('This bag is <b>mine</b>.','このかばんは私のものです。（〜のもの）')}${beEx('I made it <b>myself</b>.','私は自分でそれを作りました。（〜自身）')}</section>` },
   { id:'4-2', t:'代名詞表', sub:'I・my・me・mine・myself', plan:['prTbl','prTbl','prFill','prFill','prFill'], body:()=>`
@@ -2519,7 +2519,7 @@ const PR_LESSONS = [
     <section class="panel"><h3>注意</h3>
     <p>・no と every は形容詞で、後ろに名詞が来ます（<b>every</b> student、<b>no</b> money）。</p>
     <p>・every の後ろの名詞は単数形。everyone・everything なども三人称単数あつかい（Everyone know<b>s</b>）。</p>
-    <p>・not 〜 any ＝ no：I don’t have any money. ＝ I have no money.</p></section>` },
+    <p>・not 〜 any ＝ no：I don’t have any money. ＝ I have no money.</p><p>・<b>例外</b>：申し出や依頼の疑問文では some を使うことがある。<br>　Would you like <b>some</b> tea?（紅茶はいかがですか。）</p><p>・肯定文でも「どれでも」「だれでも」という意味で any を使う。<br>　<b>Anyone</b> can do it.（だれでもそれができます。）</p></section>` },
   { id:'4-4', t:'例文', sub:'代名詞の文を読もう', plan:['prEJ','prEJ','prEJ','prFill','prFill'], body:()=>`
     <section class="panel"><h3>基本文</h3>
     ${beEx('<b>My</b> aunt has three children.','私のおばには子どもが3人います。')}${beEx('Give <b>me</b> a glass of milk.','私にコップ1杯の牛乳をください。')}
