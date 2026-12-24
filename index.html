@@ -1800,7 +1800,7 @@ Object.assign(G, {
     const dd=p==='they'||p==='I'?'do':'does'; const wbe=p==='they'?'is':'are';
     const opts = yes ? [ok, `Yes, ${p} ${dd}.`, `Yes, ${p} ${wbe}.`, (p==='I'?'Yes, you are.':`Yes, ${x[1]} ${p}.`)] : [ok, `No, ${p} ${dd==='do'?"don't":"doesn't"}.`, `No, ${p} ${wbe} not.`, `No, ${p} not.`];
     return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle([...new Set(opts)]), answer:ok,
-      hint:'答えの文でも be動詞を使います。主語は he・she・it・they などの代名詞にします。', explain:`${x[0]==='You'?'you でたずねられたら I で答えます。':`${x[0]} は代名詞 ${p} にします。`}答えは ${ok}`, viz:null }; },
+      hint:'答えの文でも be動詞を使います。主語は he・she・it・they などの代名詞にします。', explain:`${x[0]==='You'?'you でたずねられたら、1人（あなた）なら I、2人以上（あなたたち）なら we で答えます。ここでは「あなた」なので I。':`${x[0]} は代名詞 ${p} にします。`}答えは ${ok}`, viz:null }; },
 });
 
 const beEx = (en, jp) => `<div class="bex" style="margin:2px 0 8px"><p class="en">${en}</p><p class="small muted">${jp}</p></div>`;
@@ -1936,7 +1936,7 @@ Object.assign(G, {
     const wb=p==='I'?'am':p==='they'?'are':'is', wd=d==='do'?'does':'do';
     const opts = yes ? [ok, `Yes, ${p} ${wb}.`, `Yes, ${p} ${wd}.`, `Yes, ${p} ${x[2]}.`] : [ok, `No, ${p} ${p==='I'?"'m not":wb+"n't"}.`.replace(" 'm","'m"), `No, ${p} ${wd==='do'?"don't":"doesn't"}.`, `No, ${p} not.`];
     return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:gvQs(x), enExpr:true, en:true, words:true, choices:shuffle([...new Set(opts)]), answer:ok,
-      hint:'Do でたずねられたら do、Does でたずねられたら does で答えます。', explain:`${x[0]==='You'?'you でたずねられたら I で答えます。':`${x[0]} は代名詞 ${p} にします。`}${capFirst(gvDo(x))} の文なので ${d} を使って ${ok}`, viz:null }; },
+      hint:'Do でたずねられたら do、Does でたずねられたら does で答えます。', explain:`${x[0]==='You'?'you でたずねられたら、1人（あなた）なら I、2人以上（あなたたち）なら we で答えます。ここでは「あなた」なので I。':`${x[0]} は代名詞 ${p} にします。`}${capFirst(gvDo(x))} の文なので ${d} を使って ${ok}`, viz:null }; },
 });
 
 const GV_LESSONS = [
@@ -2256,11 +2256,11 @@ Object.assign(G, {
       const ok=yes?`Yes, ${p} ${b}.`:`No, ${p} ${b}n't.`;
       const opts=yes?[ok,`Yes, ${p} did.`,`Yes, ${p} ${b==='was'?'were':'was'}.`,`Yes, ${p} is.`]:[ok,`No, ${p} didn't.`,`No, ${p} ${b==='was'?'weren':'wasn'}'t.`,`No, ${p} not.`];
       return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle(opts), answer:ok,
-        hint:'Was・Were でたずねられたら was・were で答えます。', explain:`${x[0]==='You'?'you でたずねられたら I で答えます。':''}答えは ${ok}`, viz:null }; }
+        hint:'Was・Were でたずねられたら was・were で答えます。', explain:`${x[0]==='You'?'you でたずねられたら、1人（あなた）なら I、2人以上（あなたたち）なら we で答えます。ここでは「あなた」なので I。':''}答えは ${ok}`, viz:null }; }
     const x=pick(PG_S.filter(y=>y[5])), p=x[5], q=`Did ${ptSub(x[0])} ${x[1]} ${x[3].replace(/\.$/,'?')}`, ok=yes?`Yes, ${p} did.`:`No, ${p} didn't.`;
     const opts=yes?[ok,`Yes, ${p} was.`,`Yes, ${p} does.`,`Yes, ${p} ${x[2]}.`]:[ok,`No, ${p} wasn't.`,`No, ${p} doesn't.`,`No, ${p} not.`];
     return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle(opts), answer:ok,
-      hint:'Did でたずねられたら did・didn’t で答えます。', explain:`${x[0]==='You'?'you でたずねられたら I で答えます。':''}答えは ${ok}`, viz:null }; },
+      hint:'Did でたずねられたら did・didn’t で答えます。', explain:`${x[0]==='You'?'you でたずねられたら、1人（あなた）なら I、2人以上（あなたたち）なら we で答えます。ここでは「あなた」なので I。':''}答えは ${ok}`, viz:null }; },
 });
 
 const PT_LESSONS = [
@@ -2558,12 +2558,15 @@ const pgPl = x => /^(You|We|They|The children|Ken and Yui)$/.test(x[0]);
 const pgBeOf = (x,t) => t==='p' ? (x[0]==='I'?'am':pgPl(x)?'are':'is') : (pgPl(x)?'were':'was');
 const pgJp = (x,t) => t==='p' ? x[4] : x[4].replace(/います。$/,'いました。');
 const pgJpS = (x,t) => t==='p' ? x[6] : x[6].replace(/ます。$/,'ました。');
+/* 和訳を選ぶ問題用：現在形「ふだん〜します」と現在進行形「今〜しているところです」をはっきり区別する */
+const pgJpHab = (x,t) => t==='p' ? x[6].replace('は','はふだん') : pgJpS(x,t);
+const pgJpNow = (x,t) => t==='p' ? x[4].replace('は','は今').replace(/([てで])います。$/,'$1いるところです。') : pgJp(x,t);
 const pgJpNeg = (x,t) => t==='p' ? x[4].replace(/います。$/,'いません。') : x[4].replace(/います。$/,'いませんでした。');
 const pgSub = s => /^(I|Ken|Yui)/.test(s) ? s : lowFirst(s);
 const pgJ = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
 const pgWhen = t => t==='p' ? ' now' : ' then';
 const pgR = (x,t) => x[3].replace(/\.$/, pgWhen(t)+'.');
-const pgIngRule = b => /(swim|run|sit|get|put|stop|cut|begin|shop)$/.test(b) ? 'パターン③ 語尾が〈短母音＋子音字〉→ 最後の1字を重ねて ing。' : /e$/.test(b) ? 'パターン② 語尾が e → e をとって ing。' : 'パターン① そのまま ing。';
+const pgIngRule = b => /(swim|run|sit|get|put|stop|cut|begin|shop)$/.test(b) ? 'パターン③ 語尾が〈短母音＋子音字〉で、最後の音節を強く読む語 → 最後の1字を重ねて ing。' : /ie$/.test(b) ? 'ie で終わる語 → ie を y にかえて ing（lie → lying）。' : /ee$/.test(b) ? 'ee で終わる語は e をとらずに ing（see → seeing）。' : /e$/.test(b) ? 'パターン② 語尾が e → e をとって ing。' : /(listen|visit|open|enter|happen|fix|mix|snow)$/.test(b) ? 'パターン① そのまま ing。（短母音＋子音字でも、最後の音節を強く読まない語や x・w・y で終わる語は重ねない）' : 'パターン① そのまま ing。';
 const pgBeWhy = (x,t) => t==='p' ? (x[0]==='I'?'主語が I なので am。':pgPl(x)?`主語の ${x[0]} は you か2人以上なので are。`:`主語の ${x[0]} は1人（1つ）なので is。`) : (pgPl(x)?`主語の ${x[0]} は you か2人以上なので were。`:(x[0]==='I'?'主語が I なので was。':`主語の ${x[0]} は三人称単数なので was。`)+'（I または三人称単数は was。you は単数・複数にかかわらず were）');
 
 // 時間のグラフ
@@ -2584,12 +2587,12 @@ function pgGen(t){ return {
   be(){ const x=pick(PRG_S), b=pgBeOf(x,t), ch=t==='p'?['am','is','are','was']:['was','were','is','are'];
     return { prompt:'□ に入る be動詞は？', expr:`${x[0]} □ ${x[2]} ${pgR(x,t)}`+pgJ(pgJp(x,t)), enExpr:true, en:true, choices:ch, answer:b,
       hint:t==='p'?'今していること → am・is・are ＋ ing。':'過去にしていたこと → was・were ＋ ing。', explain:`${pgBeWhy(x,t)}<br>${x[0]} ${b} ${x[2]} ${pgR(x,t)}`, viz:null }; },
-  kind(){ const x=pick(PRG_S), prog=Math.random()<.5, en=prog?`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`:`${x[0]} ${t==='p'?x[8]:x[7]} ${x[3]}`, a=prog?pgJp(x,t):pgJpS(x,t);
-    return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:shuffle([pgJp(x,t),pgJpS(x,t)]), answer:a,
+  kind(){ const x=pick(PRG_S), prog=Math.random()<.5, en=prog?`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`:`${x[0]} ${t==='p'?x[8]:x[7]} ${x[3]}`, a=prog?pgJpNow(x,t):pgJpHab(x,t);
+    return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:shuffle([pgJpNow(x,t),pgJpHab(x,t)]), answer:a,
       hint:`be動詞＋ing は「${t==='p'?'（今）〜している':'（その時）〜していた'}」。`, explain:prog?`be動詞＋ing の進行形なので「${a}」。`:`${t==='p'?'現在形':'過去形'}なので「${a}」。`, viz:null }; },
-  ej(){ const x=pick(PRG_S), en=`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`, ws=shuffle(PRG_S.filter(y=>y!==x)).slice(0,2).map(y=>pgJp(y,t));
-    return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:shuffle([pgJp(x,t),pgJpS(x,t),...ws]), answer:pgJp(x,t),
-      hint:'進行形は「〜している（いた）」。', explain:`${en}<br>→ ${pgJp(x,t)}`, viz:null }; },
+  ej(){ const x=pick(PRG_S), en=`${x[0]} ${pgBeOf(x,t)} ${x[2]} ${x[3]}`, ws=shuffle(PRG_S.filter(y=>y!==x)).slice(0,2).map(y=>pgJpNow(y,t));
+    return { prompt:'日本語の意味は？', expr:en, enExpr:true, words:true, choices:shuffle([pgJpNow(x,t),pgJpHab(x,t),...ws]), answer:pgJpNow(x,t),
+      hint:'進行形は「〜している（いた）」。', explain:`${en}<br>→ ${pgJpNow(x,t)}`, viz:null }; },
   fill(){ const x=pick(PRG_S), b=pgBeOf(x,t), ok=`${b} ${x[2]}`, ob=t==='p'?(pgPl(x)?'were':'was'):(x[0]==='I'?'am':pgPl(x)?'are':'is');
     return { prompt:'□ に入るのは？', expr:`${x[0]} □ ${pgR(x,t)}<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">（${x[1]}）${pgJp(x,t)}</span>`, enExpr:true, en:true, words:true, choices:shuffle([...new Set([ok, `${b} ${x[1]}`, x[2], `${ob} ${x[2]}`])]), answer:ok,
       hint:`${t==='p'?'am・is・are':'was・were'} ＋ 動詞の ing 形。`, explain:`${pgBeWhy(x,t)} 動詞は ing 形の ${x[2]}。`, viz:null }; },
@@ -2619,7 +2622,7 @@ function pgGen(t){ return {
     const d=t==='p'?(p==='I'||p==='they'?'do':'does'):'did', wb={am:'is',is:'are',are:'is',was:'were',were:'was'}[b];
     const opts = yes ? [ok, `Yes, ${p} ${d}.`, `Yes, ${p} ${wb}.`, `Yes, ${p} ${x[2]}.`] : [ok, `No, ${p} ${d==='do'?"don't":d==='does'?"doesn't":"didn't"}.`, `No, ${p} not.`, `No, ${p} ${wb}n't.`];
     return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle([...new Set(opts)]), answer:ok,
-      hint:'be動詞でたずねられたら、be動詞で答えます。', explain:`${x[0]==='You'?'you でたずねられたら I で答えます。':''}答えは ${ok}`, viz:null }; },
+      hint:'be動詞でたずねられたら、be動詞で答えます。', explain:`${x[0]==='You'?'you でたずねられたら、1人（あなた）なら I、2人以上（あなたたち）なら we で答えます。ここでは「あなた」なので I。':''}答えは ${ok}`, viz:null }; },
 }; }
 const PRG_P = pgGen('p'), PRG_X = pgGen('x');
 Object.assign(G, {
@@ -2648,6 +2651,13 @@ const PRG_LESSONS = [
     <tr><td>パターン②<br><span class="small">語尾が e</span></td><td>e をとって <b>ing</b></td><td>make → mak<b>ing</b></td></tr>
     <tr><td>パターン③<br><span class="small">短母音＋子音字</span></td><td>最後の1字を重ねて <b>ing</b></td><td>swim → swim<b>ming</b></td></tr></table>
     <p class="small muted">ほとんどの動詞はパターン①です。パターン③になる動詞は、下の一覧で確認しておきましょう。</p></section>
+    <section class="panel"><h3>例外・条件に注意</h3>
+    <table class="dtab"><tr><th>ルール</th><th>例</th></tr>
+    <tr><td>ee で終わる語は e をとらない</td><td>see → see<b>ing</b></td></tr>
+    <tr><td>ie で終わる語は ie を y にかえて ing</td><td>lie → l<b>ying</b></td></tr>
+    <tr><td>最後の音節を強く読まない語は重ねない</td><td>listen → listen<b>ing</b><br>visit → visit<b>ing</b></td></tr>
+    <tr><td>x・w・y で終わる語は重ねない</td><td>fix → fix<b>ing</b></td></tr></table>
+    <p class="small muted">子音字を重ねるのは、〈短母音＋子音字〉で終わり、最後の音節を強く読む語（swim・run・begin など）です。</p></section>
     <section class="panel"><h3>パターン③の動詞</h3>
     <div class="kwl">${PRG_ING.filter(v=>/(swim|run|sit|get|put|stop|cut|begin|shop)$/.test(v[0])).map(v=>`<div><b>${v[0]}</b><span>→ <b>${v[1]}</b></span></div>`).join('')}</div></section>
     <section class="panel"><h3>よく使う動詞の ing 形</h3>
@@ -2796,7 +2806,7 @@ Object.assign(G, {
       return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle(opts), answer:ok, hint:'Will でたずねられたら will・won’t で答えます。', explain:ok, viz:null }; }
     const b=ftBe(x), q=`${capFirst(b)} ${s} going to ${x[1]} ${r}`, ab=p==='I'?'am':p==='they'?'are':'is', ok=yes?`Yes, ${p} ${ab}.`:(ab==='am'?"No, I’m not.":`No, ${p} ${ab}n't.`);
     const opts=yes?[ok,`Yes, ${p} will.`,`Yes, ${p} ${p==='I'||p==='they'?'do':'does'}.`,`Yes, ${p} going.`]:[ok,`No, ${p} won't.`,`No, ${p} ${p==='I'||p==='they'?"don't":"doesn't"}.`,`No, ${p} not going.`];
-    return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle(opts), answer:ok, hint:'be going to の疑問文には be動詞で答えます。', explain:`${x[0]==='You'?'you でたずねられたら I で答えます。':''}${ok}`, viz:null }; },
+    return { prompt:`${yes?'「はい」':'「いいえ」'}で答えると？`, expr:q, enExpr:true, en:true, words:true, choices:shuffle(opts), answer:ok, hint:'be going to の疑問文には be動詞で答えます。', explain:`${x[0]==='You'?'you でたずねられたら、1人（あなた）なら I、2人以上（あなたたち）なら we で答えます。ここでは「あなた」なので I。':''}${ok}`, viz:null }; },
 });
 
 const FT_LESSONS = [
