@@ -7283,9 +7283,9 @@ const m1Dc = v => String(Math.round(v*100)/100);
 Object.assign(G,{
   m1NL(){ if(Math.random()<.55){ const k=ri(1,29); if(k%10===0) return G.m1NL(); const v=k/10;
       return mq2('点Aが表す数は？', m1NLsvg(v), m1Dc(v), [m1Dc(v+.1), m1Dc(Math.max(.1,v-.1)), m1Dc(k%10>=5?Math.floor(v)+.5:v+1), String(k), m1Dc(v+1)], '1目もりは 0.1 です。', `1目もりは 0.1。A は ${Math.floor(v)} から ${k%10} 目もり右なので ${m1Dc(v)}。`); }
-    const pool=shuffle([[3,10],[1,2],[3,2],[6,5],[11,5],[7,4],[1,4],[9,10],[5,2],[2,5]]).slice(0,3).map(([n,d])=>({s:frH(n,d),v:n/d}));
+    const pool=shuffle([[3,10],[1,2],[3,2],[6,5],[11,5],[7,4],[1,4],[9,10],[5,2],[2,5]]).slice(0,2).map(([n,d])=>({s:frH(n,d),v:n/d}));
     const decs=shuffle([0.6,1.2,0.4,2.3,1.7,0.8,2.6]).slice(0,2).map(v=>({s:String(v),v}));
-    const all=pool.concat(decs).filter((o,i,a)=>a.findIndex(p=>p.v===o.v)===i); const mn=all.reduce((a,b)=>a.v<b.v?a:b), mx=all.reduce((a,b)=>a.v>b.v?a:b);
+    const all=shuffle(pool.concat(decs)); if(new Set(all.map(o=>o.v)).size<4) return G.m1NL(); const mn=all.reduce((a,b)=>a.v<b.v?a:b), mx=all.reduce((a,b)=>a.v>b.v?a:b);
     const big=Math.random()<.5, A=big?mx:mn;
     return mq2(big?'いちばん大きい数は？':'いちばん小さい数は？', all.map(o=>o.s).join('，　'), A.s, all.filter(o=>o!==A).map(o=>o.s), '分数を小数に直してくらべよう（分子÷分母）。', all.map(o=>`${o.s} ＝ ${m1Dc(o.v)}`).join('<br>')); },
   m1Ineq0(){ const P=[[3,'2.9'],[2,frH(9,4),2,9/4],[frH(7,10),'0.8',.7,.8],[frH(5,3),frH(5,4),5/3,5/4],['0.5',frH(1,2),.5,.5],[frH(3,4),'0.75',.75,.75],['1.2',frH(6,5),1.2,1.2],[frH(2,3),'0.6',2/3,.6],['2.5',frH(9,4),2.5,2.25],[frH(4,5),frH(5,6),.8,5/6],['0.3',frH(1,3),.3,1/3],[frH(7,8),'1',7/8,1]];
