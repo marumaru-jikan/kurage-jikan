@@ -1221,7 +1221,7 @@ const G = {
       hint:'絶対値は、数直線で 0 からの距離。距離なので符号はつきません。', explain:`${fmt(n)} は 0 から ${A} 離れているので、絶対値は ${A} です。`, viz:null }; },
   add(){ const a=nz(-9,9), b=nz(-9,9), s=a+b;
     return { prompt:'計算しよう', expr:`${sg(a)} ＋ ${sg(b)}`, choices:makeChoices(s,[a-b,-s,Math.abs(a)+Math.abs(b)]), answer:fmt(s),
-      hint:'同じ符号 → 絶対値を足す。違う符号 → 大きいほうから小さいほうを引いて、大きいほうの符号。', explain:addReason(a,b), viz:arrowLine(a,b) }; },
+      hint:'同じ符号 → 絶対値を足す。違う符号 → 大きいほうから小さいほうを引いて、大きいほうの符号（絶対値が同じなら 0）。', explain:addReason(a,b), viz:arrowLine(a,b) }; },
   sub(){ const a=nz(-9,9), b=nz(-9,9), s=a-b;
     return { prompt:'計算しよう', expr:`${sg(a)} − ${sg(b)}`, choices:makeChoices(s,[a+b,-s,s+2]), answer:fmt(s),
       hint:'引く数の符号を変えて、足し算に直しましょう。', explain:`引く数の符号を変えて ${sg(a)} ＋ ${sg(-b)} にします。${addReason(a,-b)}`, viz:arrowLine(a,-b) }; },
