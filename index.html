@@ -2199,7 +2199,7 @@ const ptIrr = b => PT_IRR.some(v=>v[0]===b);
 const ptJpNeg = jp => /でした。$/.test(jp) ? jp.replace(/でした。$/,'ではありませんでした。') : /かったです。$/.test(jp) ? jp.replace(/かったです。$/,'くありませんでした。') : jp.replace(/ました。$/,'ませんでした。');
 const ptJpQ = jp => jp.replace(/。$/,'か。');
 const ptSub = s => /^(I|Ken|Yui|John|Mr\.)/.test(s) ? s : lowFirst(s);
-const ptBeWhy = x => x[1]==='was' ? `主語の ${x[0]} は I か、1人（1つ）なので was。` : x[0]==='You' ? '主語が you なので were。' : `主語の ${x[0]} は2人（2つ）以上なので were。`;
+const ptBeWhy = x => x[1]==='was' ? (x[0]==='I'?'主語が I なので was。':`主語の ${x[0]} は三人称単数なので was。`)+'（I または三人称単数は was。you は単数・複数にかかわらず were）' : x[0]==='You' ? '主語が you なので were。' : `主語の ${x[0]} は2人（2つ）以上なので were。`;
 const ptRule = (b,p) => ptIrr(b) ? `${b} は不規則動詞。過去形は ${p}。` : /[^aeiou]y$/.test(b) ? '語尾が〈子音字＋y〉→ y を i にかえて ed。' : /e$/.test(b) ? '語尾が e → d だけを付ける。' : 'ふつうは ed を付ける。';
 const ptJ = jp => `<br><span class="small muted" style="font-family:var(--f-body);font-weight:400">${jp}</span>`;
 
@@ -2208,7 +2208,7 @@ Object.assign(G, {
     return { prompt:'□ に入るのは？', expr:`${x[0]} □ ${x[2]}`+ptJ(x[3]), enExpr:true, en:true, choices:['was','were','is','are'], answer:x[1],
       hint:'過去の文。I と1人（1つ）→ was、you と2人以上 → were。', explain:ptBeWhy(x), viz:null }; },
   ptKind(){ const all=[...PB_S.map(x=>`${x[0]} ${x[1]} ${x[2]}`),...PG_S.map(x=>`${x[0]} ${x[2]} ${x[3]}`)], ok=pick(all);
-    const ws=shuffle([...BE_S.map(x=>beSen(x)),...GV_S.map(x=>gvSen(x))]).slice(0,3);
+    const ws=shuffle([...BE_S.map(x=>beSen(x)),...GV_S.map(x=>gvSen(x))].filter(t=>!/\b(read|put|cut|hit|set|let|hurt|cost|shut)\b/.test(t)) /* 原形と過去形が同じ動詞の現在の文は過去の文とも読めるので外す */).slice(0,3);
     return { prompt:'過去の文はどれ？', expr:'was・were や過去形の動詞を探そう', en:true, words:true, choices:shuffle([ok,...ws]), answer:ok,
       hint:'be動詞なら was・were、一般動詞なら過去形（ed など）になっている文です。', explain:`${ok} が過去の文です。ほかの文は現在の文です。`, viz:null }; },
   ptEJ(){ const b=Math.random()<.4, x=b?pick(PB_S):pick(PG_S), en=b?`${x[0]} ${x[1]} ${x[2]}`:`${x[0]} ${x[2]} ${x[3]}`, jp=b?x[3]:x[4];
@@ -2285,11 +2285,11 @@ const PT_LESSONS = [
     <table class="dtab"><tr><th></th><th>付け方</th><th>例</th></tr>
     <tr><td>パターン①</td><td>原形＋<b>ed</b></td><td>play → play<b>ed</b></td></tr>
     <tr><td>パターン②<br><span class="small">語尾が e</span></td><td>原形＋<b>d</b></td><td>like → like<b>d</b></td></tr>
-    <tr><td>パターン③<br><span class="small">子音字＋y</span></td><td>y → <b>ied</b></td><td>study → stud<b>ied</b></td></tr></table>
+    <tr><td>パターン③<br><span class="small">子音字＋y</span></td><td>y → <b>ied</b></td><td>study → stud<b>ied</b></td></tr><tr><td>パターン④<br><span class="small">短母音＋子音字</span></td><td>最後の子音字を重ねて <b>ed</b></td><td>stop → stop<b>ped</b><br>plan → plan<b>ned</b><br>drop → drop<b>ped</b></td></tr></table>
     <p class="small"><b style="color:var(--bad)">注意！</b> play → <b>played</b>（a＋y は母音字＋y なので、そのまま ed）</p></section>
-    <section class="panel"><h3>パターン④　不規則動詞</h3>${rule('ed を付けずに、不規則に形が変わる')}
+    <section class="panel"><h3>パターン⑤　不規則動詞</h3>${rule('ed を付けずに、不規則に形が変わる')}
     ${beEx('He <b>wrote</b> a song.','彼は曲を書きました。（write → wrote）')}${beEx('She <b>took</b> a picture.','彼女は写真をとりました。（take → took）')}
-    <p class="small muted">「不規則」といっても、ある程度のパターンはあります。英単語の「不規則変化」でも練習できます。</p></section>
+    <p class="small"><b style="color:var(--bad)">注意！</b> read（読む）は、原形と過去形のつづりが同じ（read → read）ですが、発音がちがいます。原形は「リード」、過去形は「レッド」。</p><p class="small muted">「不規則」といっても、ある程度のパターンはあります。英単語の「不規則変化」でも練習できます。</p></section>
     <section class="panel"><h3>よく使う不規則動詞</h3>
     <table class="dtab"><tr><th>原形</th><th>過去形</th><th>意味</th></tr>
     ${PT_IRR.map(v=>`<tr><td>${v[0]}</td><td><b>${v[1]}</b></td><td style="text-align:left">${v[2]}</td></tr>`).join('')}</table></section>` },
@@ -2564,7 +2564,7 @@ const pgJ = jp => `<br><span class="small muted" style="font-family:var(--f-body
 const pgWhen = t => t==='p' ? ' now' : ' then';
 const pgR = (x,t) => x[3].replace(/\.$/, pgWhen(t)+'.');
 const pgIngRule = b => /(swim|run|sit|get|put|stop|cut|begin|shop)$/.test(b) ? 'パターン③ 語尾が〈短母音＋子音字〉→ 最後の1字を重ねて ing。' : /e$/.test(b) ? 'パターン② 語尾が e → e をとって ing。' : 'パターン① そのまま ing。';
-const pgBeWhy = (x,t) => t==='p' ? (x[0]==='I'?'主語が I なので am。':pgPl(x)?`主語の ${x[0]} は you か2人以上なので are。`:`主語の ${x[0]} は1人（1つ）なので is。`) : (pgPl(x)?`主語の ${x[0]} は you か2人以上なので were。`:`主語の ${x[0]} は I か1人（1つ）なので was。`);
+const pgBeWhy = (x,t) => t==='p' ? (x[0]==='I'?'主語が I なので am。':pgPl(x)?`主語の ${x[0]} は you か2人以上なので are。`:`主語の ${x[0]} は1人（1つ）なので is。`) : (pgPl(x)?`主語の ${x[0]} は you か2人以上なので were。`:(x[0]==='I'?'主語が I なので was。':`主語の ${x[0]} は三人称単数なので was。`)+'（I または三人称単数は was。you は単数・複数にかかわらず were）');
 
 // 時間のグラフ
 function tlSVG(kind){
