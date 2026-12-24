@@ -1394,10 +1394,10 @@ const M1C2_CARDS = [
   ['式の値','文字に数を代入して計算した結果。'],
   ['項（文字式）','＋で結ばれた1つ1つ。2x−y−3 の項は 2x、−y、−3。'],
   ['係数','文字をふくむ項の数の部分。2x の係数は 2、−y の係数は −1。'],
-  ['1次の項・一次式','文字が1つだけの項が1次の項。1次の項だけ、または1次の項と数の項の和の式が一次式。'],
+  ['1次の項・一次式','文字が1つだけかけられている項が1次の項（3x は1次の項、3x²・3xy は1次の項ではない）。1次の項だけ、または1次の項と数の項の和の式が一次式。'],
   ['項をまとめる','mx＋nx＝(m＋n)x。文字の項どうし、数の項どうしをまとめる。'],
   ['かっこのはずし方','a＋(b＋c)＝a＋b＋c、a−(b＋c)＝a−b−c。'],
-  ['文字式と数の乗除','m(a＋b)＝ma＋mb、(a＋b)÷m＝a/m＋b/m。分数でわるときは逆数をかける。'],
+  ['文字式と数の乗除','m(a＋b)＝ma＋mb、(a＋b)÷m＝a/m＋b/m（m≠0。0でわることはできない）。分数でわるときは逆数をかける。'],
   ['等式','等号＝を使って、2つの数量が等しい関係を表した式。'],
   ['左辺・右辺・両辺','等号（不等号）の左側の式が左辺、右側が右辺、両方をあわせて両辺。'],
   ['不等式','不等号を使って、2つの数量の大小関係を表した式。'],
@@ -6632,13 +6632,13 @@ Object.assign(G, {
   m3NumMul(){ const [v,w]=VP(), p=nz(-6,6), q=nz(-9,9), k2=Math.random()<.5?w:'';
     if(Math.random()<.65){ const k=pick([-6,-5,-4,-3,-2,2,3,4,5,6,7,8]), inner=mk([p,v],[q,k2]), ans=psc(inner,k), ks=k<0?'(−'+(-k)+')':String(k);
       const expr=Math.random()<.5?`${k<0?'−'+(-k):k}${par(inner)}`:`${par(inner)}×${ks}`;
-      return mq('次の計算をしなさい。', expr, pfmt(ans), [pfmt(mk([k*p,v],[q,k2])), pfmt(mk([k*p,v],[-k*q,k2])), ...perturbs(ans)], '分配法則で、かっこの中のすべての項に数をかけます。', `${pfmt(mk([p,v]))}×${ks} と ${q}×${ks} を計算して ${pfmt(ans)} です。`); }
+      return mq('次の計算をしなさい。', expr, pfmt(ans), [pfmt(mk([k*p,v],[q,k2])), pfmt(mk([k*p,v],[-k*q,k2])), ...perturbs(ans)], '分配法則で、かっこの中のすべての項に数をかけます。', `${pfmt(mk([p,v]))}×${ks} と ${pfmt(mk([q,k2]))}×${ks} を計算して ${pfmt(ans)} です。`); }
     let n=ri(1,4), d=ri(2,5); while(gcd(n,d)!==1) { n=ri(1,4); d=ri(2,5); } const s=pick([1,-1]), inner=mk([d*p,v],[d*q,k2]), ans=mk([s*n*p,v],[s*n*q,k2]);
     const fr=s<0?`(−${frH(n,d)})`:frH(n,d);
-    return mq('次の計算をしなさい。', `${par(inner)}×${fr}`, pfmt(ans), [pfmt(psc(ans,-1)), pfmt(mk([s*n*p,v],[s*d*q,k2])), pfmt(psc(inner,s*n)), ...perturbs(ans)], `それぞれの項に ${fr} をかけます。約分を忘れずに。`, `${pfmt(mk([d*p,v]))}×${fr}＝${pfmt(mk([s*n*p,v]))}、${d*q}×${fr}＝${s*n*q}。答えは ${pfmt(ans)} です。`); },
+    return mq('次の計算をしなさい。', `${par(inner)}×${fr}`, pfmt(ans), [pfmt(psc(ans,-1)), pfmt(mk([s*n*p,v],[s*d*q,k2])), pfmt(psc(inner,s*n)), ...perturbs(ans)], `それぞれの項に ${fr} をかけます。約分を忘れずに。`, `${pfmt(mk([d*p,v]))}×${fr}＝${pfmt(mk([s*n*p,v]))}、${pfmt(mk([d*q,k2]))}×${fr}＝${pfmt(mk([s*n*q,k2]))}。答えは ${pfmt(ans)} です。`); },
   m3NumDiv(){ const [v,w]=VP(), p=nz(-6,6), q=nz(-9,9), k2=Math.random()<.5?w:'', base=mk([p,v],[q,k2]);
     if(Math.random()<.5){ const k=pick([-8,-7,-5,-4,-3,-2,2,3,4,5,6,7]), N=psc(base,k), ks=k<0?'(−'+(-k)+')':String(k);
-      return mq('次の計算をしなさい。', `${par(N)}÷${ks}`, pfmt(base), [pfmt(psc(base,-1)), pfmt(mk([p,v],[-q,k2])), pfmt(mk([p,v],[q*k,k2])), ...perturbs(base)], 'それぞれの項を、わる数でわります。', `${pfmt(mk([p*k,v]))}÷${ks}＝${pfmt(mk([p,v]))}、${q*k}÷${ks}＝${q}。答えは ${pfmt(base)} です。`); }
+      return mq('次の計算をしなさい。', `${par(N)}÷${ks}`, pfmt(base), [pfmt(psc(base,-1)), pfmt(mk([p,v],[-q,k2])), pfmt(mk([p,v],[q*k,k2])), ...perturbs(base)], 'それぞれの項を、わる数でわります。', `${pfmt(mk([p*k,v]))}÷${ks}＝${pfmt(mk([p,v]))}、${pfmt(mk([q*k,k2]))}÷${ks}＝${pfmt(mk([q,k2]))}。答えは ${pfmt(base)} です。`); }
     let n=ri(2,6), d=ri(2,5); while(gcd(n,d)!==1) { n=ri(2,6); d=ri(2,5); } const s=pick([1,-1]), N=psc(base,n), ans=psc(base,s*d), fr=s<0?`(−${frH(n,d)})`:frH(n,d), inv=s<0?`(−${frH(d,n)})`:frH(d,n);
     return mq('次の計算をしなさい。', `${par(N)}÷${fr}`, pfmt(ans), [pfmt(psc(ans,-1)), pfmt(psc(base,s)), pfmt(psc(base,s*n)), ...perturbs(ans)], '分数でわるときは、逆数をかけます。', `${par(N)}×${inv} を計算して ${pfmt(ans)} です。`); },
   /* --- 式の乗法と除法 --- */
@@ -7656,7 +7656,7 @@ const M1C2_LESSONS = [
     <section class="panel"><h3>2つの文字</h3><p><b>x＝3、y＝6 のとき</b></p>${ex('4x＋3y<br>＝ 4×3＋3×6<br>＝ 12＋18<br>＝ 30')}<p><b>a＝−2、b＝4 のとき</b></p>${ex('−7a＋5b<br>＝ (−7)×(−2)＋5×4<br>＝ 14＋20<br>＝ 34')}</section>` },
   { id:'2-1', sec:'2　文字式の計算', t:'項と係数・一次式', sub:'式のしくみ', plan:Array(5).fill('m1Term2'), body:()=>`
     <section class="panel"><h3>項と係数</h3>${rule('＋で結ばれた1つ1つを 項、<br>文字をふくむ項の数の部分を その文字の 係数 という')}${ex('2x−y−3 ＝ 2x＋(−y)＋(−3)<br>項：2x，−y，−3　x の係数 2、y の係数 −1')}${ex(frH('a',2)+'−3b → a の係数 '+frH(1,2)+'、b の係数 −3')}</section>
-    <section class="panel"><h3>一次式</h3>${rule('文字が1つだけの項を 1次の項、<br>1次の項だけ、または1次の項と数の項の和の式を 一次式 という')}<p class="small">例：3x＋1、−4a、2x−5</p></section>` },
+    <section class="panel"><h3>一次式</h3>${rule('文字が1つだけかけられている項を 1次の項、<br>1次の項だけ、または1次の項と数の項の和の式を 一次式 という')}<p class="small">例：3x＋1、−4a、2x−5</p><p class="small muted">⚠ 3x（＝3×x）は1次の項。3x²（＝3×x×x）や 3xy（＝3×x×y）は、文字が2つかけられているので 1次の項ではありません。だから 3x²＋1 や 3xy−2 は一次式ではありません。</p></section>` },
   { id:'2-2', t:'項をまとめて計算する', sub:'mx＋nx＝(m＋n)x', plan:Array(5).fill('m1Like1'), body:()=>`
     <section class="panel"><h3>文字の部分が同じ項</h3>${rule('mx＋nx ＝ (m＋n)x')}${ex('4x＋5x ＝ (4＋5)x ＝ 9x')}${ex('5x＋6＋3x ＝ 5x＋3x＋6 ＝ 8x＋6')}${ex('8x＋4−6x＋1 ＝ (8−6)x＋4＋1 ＝ 2x＋5')}<p class="small muted">文字の項どうし、数の項どうしをそれぞれまとめる。</p></section>` },
   { id:'2-3', t:'かっこをはずす・式のたし算ひき算', sub:'a−(b＋c)＝a−b−c', plan:['m1Paren1','m1Paren1','m1Paren1','w2Lin','w2Lin'], body:()=>`
@@ -7665,7 +7665,7 @@ const M1C2_LESSONS = [
   { id:'2-4', t:'文字式×数、文字式÷数', sub:'係数どうしを計算', plan:Array(5).fill('m1MulM'), body:()=>`
     <section class="panel"><h3>文字式と数の乗除</h3>${ex('4x×6 ＝ 4×6×x ＝ 24x')}${ex('10x÷(−2) ＝ −'+frH('10x',2)+' ＝ −5x')}${ex('15x÷(−'+frH(3,5)+') ＝ 15x×(−'+frH(5,3)+') ＝ −25x')}<p class="small muted">わる数が分数のときは、逆数をかける。</p></section>` },
   { id:'2-5', t:'項が2つの式と数の乗除', sub:'分配法則', plan:['m3NumMul','m3NumMul','m3NumDiv','m3NumDiv','m3NumMul'], body:()=>`
-    <section class="panel"><h3>分配法則</h3>${rule('m(a＋b) ＝ ma＋mb　　'+frH('a＋b','m')+' ＝ '+frH('a','m')+'＋'+frH('b','m'))}${ex('3(2x−4) ＝ 3×2x＋3×(−4) ＝ 6x−12')}${ex('(6x＋15)÷3 ＝ '+frH('6x',3)+'＋'+frH(15,3)+' ＝ 2x＋5')}${ex('(16x−20)÷'+frH(4,3)+' ＝ (16x−20)×'+frH(3,4)+' ＝ 12x−15')}</section>` },
+    <section class="panel"><h3>分配法則</h3>${rule('m(a＋b) ＝ ma＋mb　　'+frH('a＋b','m')+' ＝ '+frH('a','m')+'＋'+frH('b','m')+'（m≠0）')}<p class="small muted">⚠ 0 でわることはできないので、わる数 m は 0 ではない数（m≠0）です。</p>${ex('3(2x−4) ＝ 3×2x＋3×(−4) ＝ 6x−12')}${ex('(6x＋15)÷3 ＝ '+frH('6x',3)+'＋'+frH(15,3)+' ＝ 2x＋5')}${ex('(16x−20)÷'+frH(4,3)+' ＝ (16x−20)×'+frH(3,4)+' ＝ 12x−15')}</section>` },
   { id:'2-6', t:'分数の形の式・かっこがある式', sub:'約分してからかける', plan:['m1FrX','m1FrX','m1PC','m1PC','m1PC'], body:()=>`
     <section class="panel"><h3>分数の形の式 × 数</h3>${ex(frH('2x＋5',3)+'×9 ＝ (2x＋5)×3 ＝ 6x＋15')}<p class="small muted">先に約分して、分子にかっこをつけてから計算。</p></section>
     <section class="panel"><h3>かっこがある式の計算</h3>${ex('4(x−2)＋6(2x＋1)<br>＝ 4x−8＋12x＋6 ＝ 16x−2')}<p class="small muted">かっこをはずしてから、項をまとめる。</p></section>` },
